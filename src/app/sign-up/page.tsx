@@ -11,6 +11,7 @@ import {
 import { signInAnonymously } from "firebase/auth";
 import { auth } from "@/firebase/config";
 import { useRouter } from "next/navigation";
+import { safeNextPath } from "@/lib/safe-next";
 
 export default function SignUp() {
   const [username, setUsername] = useState("");
@@ -31,7 +32,7 @@ export default function SignUp() {
       setUsername("");
       setEmail("");
       setPassword("");
-      router.push("/");
+      router.push(safeNextPath());
     } catch (err) {
       console.error(err);
     }
@@ -45,7 +46,7 @@ export default function SignUp() {
       if (!res || !res.user) {
         throw new Error("Google sign-in failed. Please try again");
       }
-      router.push("/");
+      router.push(safeNextPath());
     } catch (err) {
       console.error("Google sign-in error", err);
     }
@@ -57,7 +58,7 @@ export default function SignUp() {
       const res = await signInAnonymously(auth);
       await updateProfile({ displayName: "Anonymous User" });
       if (!res || !res.user) throw new Error("Anonymous sign-in failed");
-      router.push("/");
+      router.push(safeNextPath());
     } catch (error) {
       console.error("Anonymous sign-in failed:", error);
     }

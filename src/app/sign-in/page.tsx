@@ -9,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@/firebase/config";
 import { useRouter } from "next/navigation";
+import { safeNextPath } from "@/lib/safe-next";
 
 export default function SignIn() {
   const [email, setEmail] = useState("");
@@ -21,7 +22,7 @@ export default function SignIn() {
     try {
       const res = await signInWithEmailAndPassword(email, password);
       if (!res || !res.user) throw new Error("User sign in failed");
-      router.push("/");
+      router.push(safeNextPath());
     } catch (err) {
       console.error("Sign in failed. Please try again", err);
     }
@@ -35,7 +36,7 @@ export default function SignIn() {
       if (!res || !res.user) {
         throw new Error("Google sign-in failed. Please try again");
       }
-      router.push("/");
+      router.push(safeNextPath());
     } catch (err) {
       console.error("Google sign-in error", err);
     }
