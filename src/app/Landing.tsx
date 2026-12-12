@@ -8,6 +8,7 @@ import SaveFavorites from "../components/landing-components/SaveFavorites";
 import TripInsights from "../components/landing-components/TripInsights";
 import TrendingCards from "@/components/landing-components/TrendingCards";
 import TrendingTags from "@/components/TrendingTags";
+import SurpriseMe from "@/components/landing-components/SurpriseMe";
 
 export default function Landing() {
   return (
@@ -19,11 +20,11 @@ export default function Landing() {
 
         <h1
           className="
-            flex justify-center mt-40 font-semibold font-montserrat tracking-tight text-[#ff6f61]
+            flex justify-center mt-40 font-semibold font-montserrat tracking-tight text-coral-text
             text-xl sm:text-3xl md:text-5xl text-center
           "
         >
-          Here&apos;s what we have to offer
+          Here&apos;s what we offer
         </h1>
 
         <SearchDestinations />
@@ -31,7 +32,7 @@ export default function Landing() {
         <SaveFavorites />
         <TripInsights />
 
-        <h2 className="mt-30 ml-20 text-3xl font-semibold text-[#ff6f61] font-montserrat tracking-tight">
+        <h2 className="mt-30 text-center md:text-left md:ml-20 text-3xl font-semibold text-coral-text font-montserrat tracking-tight">
           Trending Destinations
         </h2>
 
@@ -56,30 +57,13 @@ export default function Landing() {
             "Mountains",
             "Adventure",
             "Solo Travel",
-            "Romantic",
+            "Fall Escapes",
             "Luxury",
           ]}
         />
 
-        {/* Surprise Me button */}
-        <div className="flex flex-wrap justify-center pb-24 pt-4">
-          <button
-            className="
-            bg-[#010a46]
-            text-white
-              rounded-2xl 
-              px-18 sm:px-20 md:px-40 lg:px-50 
-              py-2 sm:py-3 
-              text-2xl sm:text-2xl md:text-2xl 
-              font-montserrat font-medium 
-              hover:bg-[#000759] 
-             shadow-md transition transform 
-              hover:-translate-y-1 active:translate-y-0 hover:cursor-pointer
-            "
-          >
-            Surprise Me
-          </button>
-        </div>
+        {/* Surprise Me button: plans a trip somewhere random */}
+        <SurpriseMe />
       </div>
     </div>
   );

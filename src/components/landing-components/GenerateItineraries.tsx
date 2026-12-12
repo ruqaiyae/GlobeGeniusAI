@@ -10,7 +10,7 @@ export default function GenerateItineraries() {
             </h2>
             <p className="text-lg text-gray-700">
               Tell us where and when, and our AI will build the perfect trip
-              plan for you — instantly.
+              plan for you, instantly.
             </p>
           </div>
 
