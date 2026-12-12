@@ -30,8 +30,12 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env.local*
+# env files: ignore every .env file except the empty template
+.env*
+!.env.example
+
+# Figma exports used as design reference (not part of the app)
+/design-ref/
 
 # vercel
 .vercel
