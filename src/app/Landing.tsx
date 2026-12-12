@@ -9,6 +9,7 @@ import TripInsights from "../components/landing-components/TripInsights";
 import TrendingCards from "@/components/landing-components/TrendingCards";
 import TrendingTags from "@/components/TrendingTags";
 import SurpriseMe from "@/components/landing-components/SurpriseMe";
+import { THEMES } from "@/lib/themes";
 
 export default function Landing() {
   return (
@@ -51,16 +52,7 @@ export default function Landing() {
           ]}
         />
 
-        <TrendingTags
-          tags={[
-            "Beaches",
-            "Mountains",
-            "Adventure",
-            "Solo Travel",
-            "Fall Escapes",
-            "Luxury",
-          ]}
-        />
+        <TrendingTags tags={THEMES} />
 
         {/* Surprise Me button: plans a trip somewhere random */}
         <SurpriseMe />

@@ -38,8 +38,11 @@ export async function getExploreDestinations(options: {
     const currency =
       typeof options?.currency === "string" && /^[A-Z]{3}$/.test(options.currency) ? options.currency : "USD";
 
+    // The AI sometimes repeats a place it was told to skip, so ask for a
+    // couple extra when some are already on screen.
+    const ask = exclude.length ? BATCH_SIZE + 2 : BATCH_SIZE;
     const prompt = [
-      `Suggest ${BATCH_SIZE} destinations${tag ? ` for the theme: ${tag}` : " that are popular and well loved by travellers"}.`,
+      `Suggest ${ask} destinations${tag ? ` for the theme: ${tag}` : " that are popular and well loved by travellers"}.`,
       exclude.length ? `Do not include any of these: ${exclude.join("; ")}.` : "",
       `Currency for the budget: ${currency}.`,
     ]

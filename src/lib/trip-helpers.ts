@@ -64,3 +64,18 @@ export function todayIso() {
   const now = new Date();
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
+
+/**
+ * Checks optional trip dates ("YYYY-MM-DD") before leaving a page, so
+ * mistakes show next to the fields. Returns a message, or null if fine.
+ * Both empty is fine (the AI then plans a week). The server checks again.
+ */
+export function checkTripDates(from: string, to: string, maxDays: number): string | null {
+  if (!from && !to) return null;
+  if (!from || !to) return "Please choose both a From date and a To date, or leave both empty.";
+  if (from < todayIso()) return "The From date can't be in the past.";
+  if (to < from) return "The To date must be on or after the From date.";
+  const days = Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1;
+  if (days > maxDays) return `Trips can be up to ${maxDays} days long. Please pick a shorter range.`;
+  return null;
+}

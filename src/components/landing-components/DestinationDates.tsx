@@ -5,27 +5,17 @@ import { useRouter } from "next/navigation";
 import DestinationInput from "../DestinationsInput";
 import { Date } from "../Date";
 import { MAX_TRIP_DAYS } from "@/lib/trip-types";
-import { planUrl, todayIso } from "@/lib/trip-helpers";
+import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
 
 const ERROR_ID = "search-error";
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 /**
  * Checks the search before leaving the page, so mistakes show right here.
- * Dates are optional (the AI then plans a week), but if one is picked the
- * other is needed. The server checks all of this again.
+ * Dates are optional (the AI then plans a week). The server checks again.
  */
-function checkSearch(destination: string, from: string, to: string, today: string) {
+function checkSearch(destination: string, from: string, to: string) {
   if (!destination.trim()) return { field: "destination", message: "Please enter a city or country." } as const;
-  if (!from && !to) return null;
-  if (!from || !to) return { field: "dates", message: "Please choose both a From date and a To date, or leave both empty." } as const;
-  if (from < today) return { field: "dates", message: "The From date can't be in the past." } as const;
-  if (to < from) return { field: "dates", message: "The To date must be on or after the From date." } as const;
-  const days = Math.round((globalThis.Date.parse(to) - globalThis.Date.parse(from)) / DAY_MS) + 1;
-  if (days > MAX_TRIP_DAYS) {
-    return { field: "dates", message: `Trips can be up to ${MAX_TRIP_DAYS} days long. Please pick a shorter range.` } as const;
-  }
-  return null;
+  const dateProblem = checkTripDates(from, to, MAX_TRIP_DAYS);
+  return dateProblem ? ({ field: "dates", message: dateProblem } as const) : null;
 }
 
 export default function DestinationDates() {
@@ -37,7 +27,7 @@ export default function DestinationDates() {
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const problem = checkSearch(destination, from, to, todayIso());
+    const problem = checkSearch(destination, from, to);
     setError(problem);
     if (problem) {
       // Move keyboard focus to the field that needs fixing.
