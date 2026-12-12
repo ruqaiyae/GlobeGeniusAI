@@ -32,7 +32,7 @@ Rules:
 - Each day has a short catchy "title" (e.g. "Love at First Sight") and a one sentence "summary".
 - "highlights" are the 6 most memorable places of the trip.
 - "nearby" are 4 other destinations in the same region worth exploring next.
-- Every "imageQuery" is 2 to 5 English words for a photo search, e.g. "Eiffel Tower Paris".
+- Every "imageQuery" is 2 to 5 English words for a photo search and always ends with the city or region name, e.g. "Eiffel Tower Paris", "Louvre Museum Paris".
 - Weather: typical average daily high in Celsius for all 12 months, January to December.
 - Budget: a realistic low and high estimate for the whole trip per person, excluding international flights, in the requested currency.
 - Never use em dashes. Use commas, hyphens or full stops instead.`;

@@ -19,7 +19,7 @@ Rules:
 - Suggest real, varied destinations from different parts of the world.
 - "name" is the place (city, island, park or region) and "country" is its country.
 - "summary" is one inviting sentence about why it fits the theme.
-- "imageQuery" is 2 to 5 English words for a photo search, e.g. "Moraine Lake Banff".
+- "imageQuery" is 2 to 5 English words for a photo search of the place's most famous view, always including the place name, e.g. "Moraine Lake Banff".
 - Weather: typical average daily high in Celsius for all 12 months, January to December.
 - Budget: a realistic low and high estimate for a 7 day trip per person, excluding international flights, in the requested currency.
 - Never use em dashes. Use commas, hyphens or full stops instead.`;
