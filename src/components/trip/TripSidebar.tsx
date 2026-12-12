@@ -34,7 +34,7 @@ export default function TripSidebar({ basePath }: { basePath: string }) {
 
   if (!open) {
     return (
-      <div className="absolute left-2 top-6 z-20 sm:left-4">
+      <div className="absolute left-2 top-3 z-20 sm:left-4 lg:top-16">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -56,7 +56,7 @@ export default function TripSidebar({ basePath }: { basePath: string }) {
       <nav
         id="trip-sidebar"
         aria-label="Trip pages"
-        className="fixed inset-y-0 left-0 z-40 w-60 shrink-0 bg-charcoal px-6 pb-8 pt-4 lg:static lg:z-auto"
+        className="fixed inset-y-0 left-0 z-40 w-60 shrink-0 bg-charcoal px-6 pb-8 pt-4 lg:static lg:z-auto lg:mt-16"
       >
         <div className="flex justify-end">
           <button

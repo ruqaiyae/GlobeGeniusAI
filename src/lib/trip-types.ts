@@ -39,7 +39,7 @@ export type MonthlyWeather = { month: string; avgHighC: number };
 export type TripInsights = {
   bestTime: { range: string; summary: string };
   weather: MonthlyWeather[]; // 12 months, Jan to Dec
-  budget: { currency: string; low: number; high: number; summary: string };
+  budget: { currency: string; localCurrency: string; low: number; high: number; summary: string };
 };
 
 export type Trip = TripInsights & {
@@ -116,11 +116,12 @@ const insightsProperties = {
     type: "object",
     properties: {
       currency: { type: "string", description: "ISO 4217 code" },
+      localCurrency: { type: "string", description: "ISO 4217 code of the money used at the destination, e.g. JPY for Tokyo" },
       low: { type: "number", description: "Low estimate for the whole trip, per person" },
       high: { type: "number", description: "High estimate for the whole trip, per person" },
       summary: str,
     },
-    required: ["currency", "low", "high", "summary"],
+    required: ["currency", "localCurrency", "low", "high", "summary"],
   },
 };
 
@@ -263,6 +264,11 @@ function parseInsights(o: Record<string, unknown>): TripInsights {
     weather,
     budget: {
       currency: text(budget.currency, "currency", 3).toUpperCase(),
+      // Optional: older saved trips don't have it.
+      localCurrency:
+        typeof budget.localCurrency === "string" && /^[A-Za-z]{3}$/.test(budget.localCurrency)
+          ? budget.localCurrency.toUpperCase()
+          : "",
       low,
       high,
       summary: text(budget.summary, "budget summary", 300),
