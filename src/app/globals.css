@@ -11,12 +11,30 @@
   --font-sans: var(--font-lato);
   --font-mono: var(--font-lato);
   --font-montserrat: var(--font-montserrat);
+  --font-lato: var(--font-lato);
+
+  /* Figma colour palette (Colors page) */
+  --color-navy: #000746;        /* Midnight Navy */
+  --color-coral: #FF6F61;       /* Coral Orange: borders and decoration */
+  --color-pearl: #F7F9FC;       /* Pearl White: page background */
+  --color-charcoal: #565454;    /* Dark Gray: header, footer, sidebar */
+  /* Figma's coral is too light for readable text on the pale background
+     (about 2.6:1). This deeper coral reaches about 4:1, enough for large
+     headings. Change this one value to switch every coral heading. */
+  --color-coral-text: #D9483B;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Figma: body text is Lato */
+  font-family: var(--font-lato), Arial, Helvetica, sans-serif;
+}
+
+/* A clear outline for keyboard users on every focusable element */
+:focus-visible {
+  outline: 3px solid #000746;
+  outline-offset: 2px;
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -1,0 +1,66 @@
+// Small helpers shared by several pages.
+import type { Trip, TripRequest } from "./trip-types";
+
+/** Link to the planning page, e.g. /plan?d=Paris&from=2026-03-01&to=2026-03-04 */
+export function planUrl(request: TripRequest): string {
+  const params = new URLSearchParams();
+  request.destinations.forEach((d) => params.append("d", d));
+  if (request.startDate) params.set("from", request.startDate);
+  if (request.endDate) params.set("to", request.endDate);
+  if (request.tag) params.set("tag", request.tag);
+  return `/plan?${params.toString()}`;
+}
+
+/** Reads a TripRequest back out of the planning page's URL. */
+export function requestFromParams(params: URLSearchParams): TripRequest {
+  return {
+    destinations: params.getAll("d").filter(Boolean),
+    startDate: params.get("from") || undefined,
+    endDate: params.get("to") || undefined,
+    tag: params.get("tag") || undefined,
+  };
+}
+
+/** Every photo search a trip needs, without duplicates. */
+export function photoQueriesFor(trip: Trip): string[] {
+  const queries = [
+    trip.heroImageQuery,
+    ...trip.days.map((d) => d.imageQuery),
+    ...trip.highlights.map((h) => h.imageQuery),
+    ...trip.nearby.map((n) => `${n.name} ${n.country}`),
+  ];
+  return [...new Set(queries.filter(Boolean))];
+}
+
+/** "2026-03-14" -> { weekday: "Saturday", label: "Mar 14, 2026" } */
+export function formatDay(isoDate: string | null) {
+  if (!isoDate) return null;
+  const date = new Date(`${isoDate}T12:00:00Z`);
+  return {
+    weekday: date.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }),
+    label: date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }),
+  };
+}
+
+/** "Mar 14 to Mar 17, 2026" or null when the trip has no dates */
+export function formatRange(start?: string | null, end?: string | null) {
+  if (!start || !end) return null;
+  const a = new Date(`${start}T12:00:00Z`);
+  const b = new Date(`${end}T12:00:00Z`);
+  const short = { month: "short", day: "numeric", timeZone: "UTC" } as const;
+  return `${a.toLocaleDateString("en-US", short)} to ${b.toLocaleDateString("en-US", { ...short, year: "numeric" })}`;
+}
+
+export function formatMoney(amount: number, currency: string) {
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${Math.round(amount)} ${currency}`;
+  }
+}
+
+/** Today's date as "YYYY-MM-DD" in the visitor's own time zone. */
+export function todayIso() {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
