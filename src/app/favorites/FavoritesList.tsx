@@ -16,8 +16,9 @@ const SORTS = {
 };
 type SortKey = keyof typeof SORTS;
 
-// Figma Favorites: "Your Travel Wishlist". Only for signed-in accounts;
-// each person sees only their own trips (the Firestore rules enforce this).
+// Figma Favorites: "Your Travel Wishlist". For anyone signed in, guests
+// (demo accounts) included; each person sees only their own trips (the
+// Firestore rules enforce this).
 export default function FavoritesList() {
   const { user, loading: authLoading } = useAuth();
   const [trips, setTrips] = useState<SavedTrip[]>([]);
@@ -28,10 +29,11 @@ export default function FavoritesList() {
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
 
-  const signedIn = !!user && !user.isAnonymous;
+  const signedIn = !!user;
+  const isGuest = !!user?.isAnonymous;
 
   const load = useCallback(async () => {
-    if (!user || user.isAnonymous) return;
+    if (!user) return;
     setStatus("loading");
     try {
       setTrips(await listTrips(user.uid));
@@ -84,7 +86,7 @@ export default function FavoritesList() {
     );
   }
 
-  // Signed out, or browsing as a guest
+  // Signed out
   if (!signedIn) {
     return (
       <main className="mx-auto min-h-[60vh] max-w-xl px-4 py-16 text-center">
@@ -107,6 +109,16 @@ export default function FavoritesList() {
   return (
     <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-8">
       <PageTitle>Your Travel Wishlist</PageTitle>
+
+      {isGuest && (
+        <p className="mx-auto mt-4 max-w-2xl rounded-xl bg-white px-4 py-3 text-center font-lato text-gray-800 ring-1 ring-black/10">
+          You&apos;re using a guest account. Your saved trips stay in this browser until you sign out.{" "}
+          <Link href="/sign-up?next=%2Ffavorites" className="font-semibold text-navy underline">
+            Create a free account
+          </Link>{" "}
+          to keep trips for good.
+        </p>
+      )}
 
       {status === "loading" && <Spinner label="Loading your favorites" />}
 

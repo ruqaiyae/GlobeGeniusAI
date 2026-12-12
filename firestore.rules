@@ -11,17 +11,14 @@ rules_version = '2';
 // - Anyone with a trip's link can read THAT ONE trip, only while its
 //   "shared" switch is on. Nobody but the owner can list or search trips,
 //   so a shared link never reveals any other trip.
-// - Guests (anonymous sign-in) cannot save trips; they must create an account.
+// - Guests (anonymous sign-in, used for demos) are treated like any account:
+//   they get their own private folder, so no guest can see another's trips.
 // - Everything not listed here is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function isOwner(userId) {
       return request.auth != null && request.auth.uid == userId;
-    }
-
-    function isFullAccount() {
-      return request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
 
     function isValidTrip(trip) {
@@ -41,7 +38,6 @@ service cloud.firestore {
       allow list: if isOwner(userId);
 
       allow create: if isOwner(userId)
-        && isFullAccount()
         && isValidTrip(request.resource.data);
 
       allow update: if isOwner(userId)

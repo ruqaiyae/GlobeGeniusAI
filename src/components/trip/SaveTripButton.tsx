@@ -10,7 +10,8 @@ import { useTrip } from "./TripContext";
 import GuestGate from "./GuestGate";
 
 // "Save for later": saves the trip to the signed-in user's Favorites.
-// Signed-out visitors and guests see the "Unlock complete access" panel.
+// Signed-out visitors see the "Unlock complete access" panel. Guest (demo)
+// accounts can save too; their trips stay with that guest account.
 export default function SaveTripButton({ className = "" }: { className?: string }) {
   const { stored, isOwner, markSaved } = useTrip();
   const { user, loading } = useAuth();
@@ -30,7 +31,7 @@ export default function SaveTripButton({ className = "" }: { className?: string 
 
   async function save() {
     if (loading) return;
-    if (!user || user.isAnonymous) {
+    if (!user) {
       gate.current?.showModal();
       return;
     }
