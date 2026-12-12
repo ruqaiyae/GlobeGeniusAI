@@ -7,6 +7,7 @@ import {
 } from "react-firebase-hooks/auth";
 import Image from "next/image";
 import Link from "next/link";
+import { signInAnonymously } from "firebase/auth";
 import { auth } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { safeNextPath } from "@/lib/safe-next";
@@ -14,17 +15,21 @@ import { safeNextPath } from "@/lib/safe-next";
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const router = useRouter();
 
   const [signInWithEmailAndPassword] = useSignInWithEmailAndPassword(auth);
   async function handleSignIn() {
     try {
+      setError("");
       const res = await signInWithEmailAndPassword(email, password);
       if (!res || !res.user) throw new Error("User sign in failed");
       router.push(safeNextPath());
     } catch (err) {
       console.error("Sign in failed. Please try again", err);
+      setError("Sign in failed. Please check your email and password and try again.");
     }
   }
 
@@ -32,6 +37,7 @@ export default function SignIn() {
   const [signInWithGoogle] = useSignInWithGoogle(auth);
   async function handleGoogleLogin() {
     try {
+      setError("");
       const res = await signInWithGoogle();
       if (!res || !res.user) {
         throw new Error("Google sign-in failed. Please try again");
@@ -39,6 +45,27 @@ export default function SignIn() {
       router.push(safeNextPath());
     } catch (err) {
       console.error("Google sign-in error", err);
+      setError("Google sign-in didn't finish. Please try again.");
+    }
+  }
+
+  // Guest sign-in: look around without an account. Guests can plan trips,
+  // but saving favorites needs a free account.
+  async function handleGuestLogin() {
+    setError("");
+    setBusy(true);
+    try {
+      await signInAnonymously(auth);
+      router.push(safeNextPath());
+    } catch (err) {
+      console.error("Guest sign-in failed", err);
+      const code = (err as { code?: string })?.code;
+      setError(
+        code === "auth/operation-not-allowed"
+          ? "Guest sign-in isn't switched on yet. Please sign in or create an account."
+          : "Guest sign-in failed. Please try again.",
+      );
+      setBusy(false);
     }
   }
 
@@ -112,9 +139,25 @@ export default function SignIn() {
               <p className="ml-3">Continue with Google</p>
             </button>
           </div>
+          {/* Continue as Guest (same as on the sign-up page) */}
+          <div>
+            <button
+              type="button"
+              onClick={handleGuestLogin}
+              disabled={busy}
+              className="w-35 md:w-50 text-sm md:text-base bg-[#000746] text-white p-3 rounded-full my-5 cursor-pointer disabled:opacity-60"
+            >
+              {busy ? "Signing in..." : "Continue as Guest"}
+            </button>
+          </div>
+
+          <p role="alert" className="mx-auto mb-4 w-[80%] text-red-700 empty:hidden">
+            {error}
+          </p>
+
           <p className="mb-10">
             Don&apos;t have an account?{" "}
-            <Link href="sign-up" className="underline">
+            <Link href="/sign-up" className="underline">
               Sign up
             </Link>
           </p>
