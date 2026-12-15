@@ -30,17 +30,28 @@ export async function askGeminiForJson<T>(options: {
   maxOutputTokens?: number;
 }): Promise<T> {
   try {
-    const response = await getClient().models.generateContent({
-      model: process.env.GEMINI_MODEL || DEFAULT_MODEL,
-      contents: options.prompt,
-      config: {
-        systemInstruction: options.system,
-        responseMimeType: "application/json",
-        responseJsonSchema: options.schema,
-        maxOutputTokens: options.maxOutputTokens ?? 8192,
-        temperature: 0.8,
-      },
-    });
+    const request = () =>
+      getClient().models.generateContent({
+        model: process.env.GEMINI_MODEL || DEFAULT_MODEL,
+        contents: options.prompt,
+        config: {
+          systemInstruction: options.system,
+          responseMimeType: "application/json",
+          responseJsonSchema: options.schema,
+          maxOutputTokens: options.maxOutputTokens ?? 8192,
+          temperature: 0.8,
+        },
+      });
+
+    let response;
+    try {
+      response = await request();
+    } catch (err) {
+      // "Busy" (503) errors usually pass in seconds, so try once more quietly.
+      if (!(err instanceof ApiError && err.status === 503)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      response = await request();
+    }
 
     const text = response.text;
     if (!text) throw new InvalidShape("Empty response");

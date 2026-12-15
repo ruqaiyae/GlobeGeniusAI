@@ -1,0 +1,1579 @@
+[
+  {
+    "id": "sample-paris",
+    "request": {
+      "destinations": [
+        "Paris, France"
+      ],
+      "tag": "Romantic",
+      "currency": "USD"
+    },
+    "trip": {
+      "title": "Paris - 7 Day Romantic Escape",
+      "summary": "Immerse yourselves in the timeless charm of the French capital with sunset Seine cruises, intimate bistros, and world class art. Every moment is crafted to bring you closer together in the most romantic city in the world.",
+      "destinations": [
+        "Paris"
+      ],
+      "tags": [
+        {
+          "icon": "❤️",
+          "label": "Romance"
+        },
+        {
+          "icon": "🍷",
+          "label": "Food & Wine"
+        },
+        {
+          "icon": "🎨",
+          "label": "Art & Culture"
+        }
+      ],
+      "heroImageQuery": "Eiffel Tower Paris sunset",
+      "bestTime": {
+        "range": "April to October",
+        "summary": "Spring and autumn offer pleasant weather, blooming gardens, and fewer crowds for romantic strolls."
+      },
+      "weather": [
+        {
+          "month": "Jan",
+          "avgHighC": 7
+        },
+        {
+          "month": "Feb",
+          "avgHighC": 8
+        },
+        {
+          "month": "Mar",
+          "avgHighC": 12
+        },
+        {
+          "month": "Apr",
+          "avgHighC": 16
+        },
+        {
+          "month": "May",
+          "avgHighC": 20
+        },
+        {
+          "month": "Jun",
+          "avgHighC": 23
+        },
+        {
+          "month": "Jul",
+          "avgHighC": 25
+        },
+        {
+          "month": "Aug",
+          "avgHighC": 25
+        },
+        {
+          "month": "Sep",
+          "avgHighC": 21
+        },
+        {
+          "month": "Oct",
+          "avgHighC": 15
+        },
+        {
+          "month": "Nov",
+          "avgHighC": 10
+        },
+        {
+          "month": "Dec",
+          "avgHighC": 7
+        }
+      ],
+      "budget": {
+        "currency": "USD",
+        "localCurrency": "EUR",
+        "low": 1800,
+        "high": 4200,
+        "summary": "Estimated budget per person includes charming boutique hotels, cozy bistro dining, and museum entry tickets."
+      },
+      "days": [
+        {
+          "dayNumber": 1,
+          "date": null,
+          "title": "Love at First Sight",
+          "summary": "Begin your journey along the romantic river banks and marvel at the sparkling Eiffel Tower.",
+          "imageQuery": "Eiffel Tower Paris",
+          "stops": [
+            {
+              "place": "Trocadero Gardens",
+              "lat": 48.8616,
+              "lng": 2.2893,
+              "activities": [
+                {
+                  "time": "14:00",
+                  "description": "Take iconic photos with sweeping views of the Eiffel Tower."
+                }
+              ]
+            },
+            {
+              "place": "Seine River",
+              "lat": 48.8584,
+              "lng": 2.2945,
+              "activities": [
+                {
+                  "time": "18:00",
+                  "description": "Embark on a sunset cruise with champagne."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "date": null,
+          "title": "Artistic Souls",
+          "summary": "Discover masterpieces of the world and enjoy a quiet evening walk in the historic Marais district.",
+          "imageQuery": "Louvre Museum Paris",
+          "stops": [
+            {
+              "place": "Louvre Museum",
+              "lat": 48.8606,
+              "lng": 2.3376,
+              "activities": [
+                {
+                  "time": "09:30",
+                  "description": "Admire legendary art works hand in hand."
+                }
+              ]
+            },
+            {
+              "place": "Le Marais",
+              "lat": 48.8566,
+              "lng": 2.3522,
+              "activities": [
+                {
+                  "time": "15:00",
+                  "description": "Explore quaint medieval streets and boutique shops."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "date": null,
+          "title": "Bohemian Dreams",
+          "summary": "Step into the artistic heart of Montmartre and watch the city lights from the Basilica steps.",
+          "imageQuery": "Montmartre Paris",
+          "stops": [
+            {
+              "place": "Montmartre",
+              "lat": 48.8867,
+              "lng": 2.3431,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Stroll through painters squares and cozy alleyways."
+                }
+              ]
+            },
+            {
+              "place": "Sacre Coeur",
+              "lat": 48.8867,
+              "lng": 2.3431,
+              "activities": [
+                {
+                  "time": "18:30",
+                  "description": "Watch a breathtaking sunset over Paris."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "date": null,
+          "title": "Royal Splendor",
+          "summary": "Escape to the opulent palace and gardens of Versailles for a regal afternoon together.",
+          "imageQuery": "Palace of Versailles",
+          "stops": [
+            {
+              "place": "Palace of Versailles",
+              "lat": 48.8049,
+              "lng": 2.1204,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Tour the Hall of Mirrors and royal apartments."
+                },
+                {
+                  "time": "13:30",
+                  "description": "Rent a rowboat on the grand canal."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "date": null,
+          "title": "Island Romance",
+          "summary": "Unwind in historic gardens and taste the sweetest treats on the central islands.",
+          "imageQuery": "Luxembourg Gardens Paris",
+          "stops": [
+            {
+              "place": "Luxembourg Gardens",
+              "lat": 48.8462,
+              "lng": 2.3372,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Relax in green chairs beside the Medici fountain."
+                }
+              ]
+            },
+            {
+              "place": "Ile Saint Louis",
+              "lat": 48.8516,
+              "lng": 2.3562,
+              "activities": [
+                {
+                  "time": "15:00",
+                  "description": "Share artisan ice cream along the quiet riverbanks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "date": null,
+          "title": "French Elegance",
+          "summary": "Indulge in high fashion and exquisite dining along the grand boulevards.",
+          "imageQuery": "Champs Elysees Paris",
+          "stops": [
+            {
+              "place": "Champs Elysees",
+              "lat": 48.8698,
+              "lng": 2.3078,
+              "activities": [
+                {
+                  "time": "11:00",
+                  "description": "Window shop luxury boutiques and historic cafes."
+                }
+              ]
+            },
+            {
+              "place": "Arc de Triomphe",
+              "lat": 48.8738,
+              "lng": 2.295,
+              "activities": [
+                {
+                  "time": "16:00",
+                  "description": "Climb to the rooftop for panoramic city views."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "date": null,
+          "title": "Farewell Paris",
+          "summary": "Savor one final leisurely French breakfast and a peaceful morning stroll before departure.",
+          "imageQuery": "Paris cafe terrace",
+          "stops": [
+            {
+              "place": "Latin Quarter",
+              "lat": 48.8527,
+              "lng": 2.345,
+              "activities": [
+                {
+                  "time": "09:30",
+                  "description": "Enjoy croissants and cafe au lait at a sidewalk terrace."
+                },
+                {
+                  "time": "11:30",
+                  "description": "Browse historic bookshops like Shakespeare and Company."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Eiffel Tower",
+          "description": "The ultimate symbol of love and romance sparkling against the night sky.",
+          "imageQuery": "Eiffel Tower Paris",
+          "lat": 48.8584,
+          "lng": 2.2945
+        },
+        {
+          "name": "Louvre Museum",
+          "description": "Home to timeless masterpieces and the iconic glass pyramid.",
+          "imageQuery": "Louvre Museum Paris",
+          "lat": 48.8606,
+          "lng": 2.3376
+        },
+        {
+          "name": "Montmartre",
+          "description": "A charming hilltop village known for its winding streets and artistic heritage.",
+          "imageQuery": "Montmartre Paris",
+          "lat": 48.8867,
+          "lng": 2.3431
+        },
+        {
+          "name": "Palace of Versailles",
+          "description": "A breathtaking royal residence featuring lavish halls and grand formal gardens.",
+          "imageQuery": "Palace of Versailles",
+          "lat": 48.8049,
+          "lng": 2.1204
+        },
+        {
+          "name": "Seine River",
+          "description": "The scenic waterway winding through the heart of historic Paris.",
+          "imageQuery": "Seine River Paris sunset",
+          "lat": 48.8566,
+          "lng": 2.3522
+        },
+        {
+          "name": "Luxembourg Gardens",
+          "description": "A tranquil urban park perfect for romantic strolls and quiet reflection.",
+          "imageQuery": "Luxembourg Gardens Paris",
+          "lat": 48.8462,
+          "lng": 2.3372
+        }
+      ],
+      "nearby": [
+        {
+          "name": "Giverny",
+          "country": "France",
+          "reason": "Explore Monet's stunning former home and water lily gardens."
+        },
+        {
+          "name": "Reims",
+          "country": "France",
+          "reason": "Discover the historic capital of the Champagne wine region."
+        },
+        {
+          "name": "Versailles",
+          "country": "France",
+          "reason": "Enjoy a charming royal town just outside the bustling center."
+        },
+        {
+          "name": "Fontainebleau",
+          "country": "France",
+          "reason": "Visit a magnificent royal chateau surrounded by vast forest trails."
+        }
+      ]
+    },
+    "photos": {
+      "Eiffel Tower Paris sunset": {
+        "url": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8ZWlmZmVsJTIwdG93ZXIlMjBwYXJpcyUyMHN1bnNldHxlbnwxfDB8fHwxNzk3MDY4NTEzfDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "Eiffel Tower, Paris France",
+        "photographer": "Chris Karidis",
+        "photographerUrl": "https://unsplash.com/@chriskaridis?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/eiffel-tower-paris-france-nnzkZNYWHaU?utm_source=globegenius&utm_medium=referral"
+      },
+      "Eiffel Tower Paris": {
+        "url": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8ZWlmZmVsJTIwdG93ZXIlMjBwYXJpc3xlbnwxfDB8fHwxNzk3MDQzNDM2fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "Eiffel Tower, Paris France",
+        "photographer": "Chris Karidis",
+        "photographerUrl": "https://unsplash.com/@chriskaridis?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/eiffel-tower-paris-france-nnzkZNYWHaU?utm_source=globegenius&utm_medium=referral"
+      },
+      "Louvre Museum Paris": {
+        "url": "https://images.unsplash.com/photo-1587648415693-4a5362b2ce41?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8bG91dnJlJTIwbXVzZXVtJTIwcGFyaXN8ZW58MXwwfHx8MTc5NzA2ODQ3Nnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "The illuminated Louvre Pyramid reflecting in a pool at night in Paris",
+        "photographer": "Michael Fousert",
+        "photographerUrl": "https://unsplash.com/@michaelfousert?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/louvre-pyramid-at-night-in-paris-9s5MWNVwDXQ?utm_source=globegenius&utm_medium=referral"
+      },
+      "Montmartre Paris": {
+        "url": "https://images.unsplash.com/photo-1623009070764-45002990256e?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8bW9udG1hcnRyZSUyMHBhcmlzfGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "people walking on street near buildings during daytime",
+        "photographer": "Bastien Nvs",
+        "photographerUrl": "https://unsplash.com/@bastien_nvs?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/people-walking-on-street-near-buildings-during-daytime-CKn6fbGPOpE?utm_source=globegenius&utm_medium=referral"
+      },
+      "Palace of Versailles": {
+        "url": "https://images.unsplash.com/photo-1591828353335-197466da2a4e?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8cGFsYWNlJTIwb2YlMjB2ZXJzYWlsbGVzfGVufDF8MHx8fDE3OTcwNjg0NzZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "brown concrete building during daytime",
+        "photographer": "Mathias Reding",
+        "photographerUrl": "https://unsplash.com/@matreding?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/brown-concrete-building-during-daytime-AUDG_Ja0MOU?utm_source=globegenius&utm_medium=referral"
+      },
+      "Luxembourg Gardens Paris": {
+        "url": "https://images.unsplash.com/photo-1638439609367-da96b7921a83?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8bHV4ZW1ib3VyZyUyMGdhcmRlbnMlMjBwYXJpc3xlbnwxfDB8fHwxNzk3MDY4NDc2fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a large grassy field with a clock tower in the background",
+        "photographer": "Yusuf Ak",
+        "photographerUrl": "https://unsplash.com/@yumelih?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-large-grassy-field-with-a-clock-tower-in-the-background-1nj6RcaiwY0?utm_source=globegenius&utm_medium=referral"
+      },
+      "Champs Elysees Paris": {
+        "url": "https://images.unsplash.com/photo-1520939817895-060bdaf4fe1b?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Y2hhbXBzJTIwZWx5c2VlcyUyMHBhcmlzfGVufDF8MHx8fDE3OTcwNjg1MTN8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "aerial view photography of city",
+        "photographer": "Rodrigo Kugnharski",
+        "photographerUrl": "https://unsplash.com/@kugnharski?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/aerial-view-photography-of-city-pdWc5wm1STw?utm_source=globegenius&utm_medium=referral"
+      },
+      "Paris cafe terrace": {
+        "url": "https://images.unsplash.com/photo-1585944285854-d06c019aaca3?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8cGFyaXMlMjBjYWZlJTIwdGVycmFjZXxlbnwxfDB8fHwxNzk3MDY4NDc2fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a city street with a bunch of people walking down it",
+        "photographer": "Marloes Hilckmann",
+        "photographerUrl": "https://unsplash.com/@marloeshilckmann?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-city-street-with-a-bunch-of-people-walking-down-it-EUzxLX8p8IA?utm_source=globegenius&utm_medium=referral"
+      },
+      "Seine River Paris sunset": {
+        "url": "https://images.unsplash.com/photo-1652122966931-35b47f762fa3?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8c2VpbmUlMjByaXZlciUyMHBhcmlzJTIwc3Vuc2V0fGVufDF8MHx8fDE3OTcwNjg1MTN8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a river with a bridge and buildings along it",
+        "photographer": "Edgar López",
+        "photographerUrl": "https://unsplash.com/@edgarlr?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-river-with-a-bridge-and-buildings-along-it-Pts1rLwSalM?utm_source=globegenius&utm_medium=referral"
+      },
+      "Giverny France": {
+        "url": "https://images.unsplash.com/photo-1584109504427-f9b960c94cdb?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Z2l2ZXJueSUyMGZyYW5jZXxlbnwxfDB8fHwxNzk3MDY4NDc2fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "brown and white concrete buildings beside river under white clouds during daytime",
+        "photographer": "Aswathy N",
+        "photographerUrl": "https://unsplash.com/@abnair?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/brown-and-white-concrete-buildings-beside-river-under-white-clouds-during-daytime-PPtF1jiJtA8?utm_source=globegenius&utm_medium=referral"
+      },
+      "Reims France": {
+        "url": "https://images.unsplash.com/photo-1581211653431-310ba15ff9bf?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8cmVpbXMlMjBmcmFuY2V8ZW58MXwwfHx8MTc5NzA2ODQ3Nnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "people walking near brown concrete building during daytime",
+        "photographer": "Reno Laithienne",
+        "photographerUrl": "https://unsplash.com/@renolaithienne?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/people-walking-near-brown-concrete-building-during-daytime-_xAUCK4KtHo?utm_source=globegenius&utm_medium=referral"
+      },
+      "Versailles France": {
+        "url": "https://images.unsplash.com/photo-1595841044697-86e94ea53c77?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8dmVyc2FpbGxlcyUyMGZyYW5jZXxlbnwxfDB8fHwxNzk3MDY4NTEzfDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "brown wooden bench near white and gold concrete building",
+        "photographer": "Jean-Philippe Delberghe",
+        "photographerUrl": "https://unsplash.com/@jipy32?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/brown-wooden-bench-near-white-and-gold-concrete-building-CjpcbF_osZ0?utm_source=globegenius&utm_medium=referral"
+      },
+      "Fontainebleau France": {
+        "url": "https://images.unsplash.com/photo-1615046869299-e49fc2a21e29?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Zm9udGFpbmVibGVhdSUyMGZyYW5jZXxlbnwxfDB8fHwxNzk3MDY4NTEzfDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "white concrete building near body of water during daytime",
+        "photographer": "Stefan K",
+        "photographerUrl": "https://unsplash.com/@stefankst?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/white-concrete-building-near-body-of-water-during-daytime--Bs9McDeW60?utm_source=globegenius&utm_medium=referral"
+      }
+    }
+  },
+  {
+    "id": "sample-kyoto",
+    "request": {
+      "destinations": [
+        "Kyoto, Japan"
+      ],
+      "tag": "Fall Escapes",
+      "currency": "USD"
+    },
+    "trip": {
+      "title": "Kyoto - 7 Day Fall Escape",
+      "summary": "Experience the vibrant autumn foliage of Kyoto through historic temples, tranquil bamboo groves, and traditional tea houses. This carefully curated week balances cultural immersion with serene autumn walks.",
+      "destinations": [
+        "Kyoto, Japan"
+      ],
+      "tags": [
+        {
+          "icon": "🍁",
+          "label": "Fall Foliage"
+        },
+        {
+          "icon": "⛩️",
+          "label": "Temples & Shrines"
+        },
+        {
+          "icon": "🍵",
+          "label": "Tea Culture"
+        }
+      ],
+      "heroImageQuery": "Kyoto fall foliage temples",
+      "bestTime": {
+        "range": "October to November",
+        "summary": "Autumn offers pleasant temperatures and breathtaking red maple leaves across the city."
+      },
+      "weather": [
+        {
+          "month": "Jan",
+          "avgHighC": 9
+        },
+        {
+          "month": "Feb",
+          "avgHighC": 10
+        },
+        {
+          "month": "Mar",
+          "avgHighC": 14
+        },
+        {
+          "month": "Apr",
+          "avgHighC": 20
+        },
+        {
+          "month": "May",
+          "avgHighC": 25
+        },
+        {
+          "month": "Jun",
+          "avgHighC": 28
+        },
+        {
+          "month": "Jul",
+          "avgHighC": 32
+        },
+        {
+          "month": "Aug",
+          "avgHighC": 33
+        },
+        {
+          "month": "Sep",
+          "avgHighC": 28
+        },
+        {
+          "month": "Oct",
+          "avgHighC": 22
+        },
+        {
+          "month": "Nov",
+          "avgHighC": 16
+        },
+        {
+          "month": "Dec",
+          "avgHighC": 11
+        }
+      ],
+      "budget": {
+        "currency": "USD",
+        "localCurrency": "JPY",
+        "low": 1200,
+        "high": 2800,
+        "summary": "Covers comfortable mid-range accommodation, local transit, temple entry fees, and delicious Japanese meals."
+      },
+      "days": [
+        {
+          "dayNumber": 1,
+          "date": null,
+          "title": "Arashiyama Autumn Groves",
+          "summary": "Start your journey wandering through towering bamboo stalks and riverside maple trees in western Kyoto.",
+          "imageQuery": "Arashiyama bamboo grove Kyoto",
+          "stops": [
+            {
+              "place": "Arashiyama Bamboo Grove",
+              "lat": 35.0169,
+              "lng": 135.6712,
+              "activities": [
+                {
+                  "time": "09:00",
+                  "description": "Walk through the iconic towering bamboo paths in the morning light."
+                },
+                {
+                  "time": "11:00",
+                  "description": "Visit Tenryu-ji Temple and enjoy its stunning autumn garden."
+                }
+              ]
+            },
+            {
+              "place": "Togetsukyo Bridge",
+              "lat": 35.0136,
+              "lng": 135.6778,
+              "activities": [
+                {
+                  "time": "13:00",
+                  "description": "Savor a traditional tofu lunch near the river."
+                },
+                {
+                  "time": "15:00",
+                  "description": "Stroll across Togetsukyo Bridge to view the colorful mountain slopes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "date": null,
+          "title": "Golden Pavilions and Zen Gardens",
+          "summary": "Marvel at glittering temple architecture and peaceful Zen rock gardens framed by autumn colors.",
+          "imageQuery": "Kinkaku-ji temple Kyoto",
+          "stops": [
+            {
+              "place": "Kinkaku-ji",
+              "lat": 35.0394,
+              "lng": 135.7292,
+              "activities": [
+                {
+                  "time": "08:30",
+                  "description": "Admire the brilliant reflection of the Golden Pavilion on the pond."
+                }
+              ]
+            },
+            {
+              "place": "Ryoan-ji",
+              "lat": 35.0346,
+              "lng": 135.7183,
+              "activities": [
+                {
+                  "time": "10:30",
+                  "description": "Contemplate the famous Zen rock garden and surrounding fall maples."
+                },
+                {
+                  "time": "12:30",
+                  "description": "Enjoy a casual lunch of local udon noodles nearby."
+                }
+              ]
+            },
+            {
+              "place": "Daitoku-ji",
+              "lat": 35.0487,
+              "lng": 135.7441,
+              "activities": [
+                {
+                  "time": "14:30",
+                  "description": "Explore the lesser known sub-temples and quiet autumn courtyards."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "date": null,
+          "title": "Historic Higashiyama Streets",
+          "summary": "Step back in time while walking along preserved wooden lanes lined with craft shops and autumn leaves.",
+          "imageQuery": "Higashiyama streets Kyoto autumn",
+          "stops": [
+            {
+              "place": "Kiyomizu-dera",
+              "lat": 34.995,
+              "lng": 135.785,
+              "activities": [
+                {
+                  "time": "09:00",
+                  "description": "Take in panoramic views of Kyoto from the massive wooden stage of Kiyomizu-dera."
+                }
+              ]
+            },
+            {
+              "place": "Ninenzaka and Sannenzaka",
+              "lat": 35.0001,
+              "lng": 135.7821,
+              "activities": [
+                {
+                  "time": "11:30",
+                  "description": "Stander down the historic stone steps and browse traditional pottery."
+                },
+                {
+                  "time": "13:00",
+                  "description": "Stop for matcha green tea and sweets at a local cafe."
+                }
+              ]
+            },
+            {
+              "place": "Kodai-ji",
+              "lat": 35.0031,
+              "lng": 135.7834,
+              "activities": [
+                {
+                  "time": "15:00",
+                  "description": "Walk through the bamboo grove and maple gardens which feature evening illuminations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "date": null,
+          "title": "Fushimi Torii and Uji Tea",
+          "summary": "Walk through thousands of vibrant vermilion gates and discover the birthplace of Japanese green tea.",
+          "imageQuery": "Fushimi Inari shrine Kyoto",
+          "stops": [
+            {
+              "place": "Fushimi Inari Shrine",
+              "lat": 34.9671,
+              "lng": 135.7727,
+              "activities": [
+                {
+                  "time": "08:00",
+                  "description": "Hike through the endless tunnel of bright red torii gates early in the morning."
+                }
+              ]
+            },
+            {
+              "place": "Byodoin Temple",
+              "lat": 34.8894,
+              "lng": 135.8081,
+              "activities": [
+                {
+                  "time": "11:30",
+                  "description": "Take a short train to Uji and visit the Phoenix Hall depicted on the coin."
+                },
+                {
+                  "time": "13:30",
+                  "description": "Taste authentic matcha soft serve ice cream and lunch along Uji river."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "date": null,
+          "title": "Philosopher's Path and Silver Pavilion",
+          "summary": "Stroll along a tranquil canal lined with cherry and maple trees leading to stunning Zen grounds.",
+          "imageQuery": "Philosophers path Kyoto autumn",
+          "stops": [
+            {
+              "place": "Ginkaku-ji",
+              "lat": 35.0272,
+              "lng": 135.7982,
+              "activities": [
+                {
+                  "time": "09:00",
+                  "description": "Tour the Silver Pavilion and its immaculately raked sand gardens."
+                }
+              ]
+            },
+            {
+              "place": "Philosopher's Path",
+              "lat": 35.0211,
+              "lng": 135.7952,
+              "activities": [
+                {
+                  "time": "10:30",
+                  "description": "Walk the stone path beside the canal enjoying brilliant autumn foliage."
+                },
+                {
+                  "time": "12:30",
+                  "description": "Enjoy a cozy lunch at a nearby artisanal noodle shop."
+                }
+              ]
+            },
+            {
+              "place": "Nanzen-ji",
+              "lat": 35.0118,
+              "lng": 135.7937,
+              "activities": [
+                {
+                  "time": "14:00",
+                  "description": "Explore the vast temple grounds and the historic brick aqueduct."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "date": null,
+          "title": "Gion Geisha District and Markets",
+          "summary": "Immerse yourself in Kyoto's culinary scene and traditional entertainment quarters.",
+          "imageQuery": "Gion district Kyoto at night",
+          "stops": [
+            {
+              "place": "Nishiki Market",
+              "lat": 35.0049,
+              "lng": 135.7677,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Taste various local street foods and seasonal delicacies at Nishiki Market."
+                }
+              ]
+            },
+            {
+              "place": "Pontocho Alley",
+              "lat": 35.0051,
+              "lng": 135.7709,
+              "activities": [
+                {
+                  "time": "12:30",
+                  "description": "Walk down the narrow alleyway along the Kamogawa River."
+                },
+                {
+                  "time": "14:00",
+                  "description": "Relax with a coffee in a converted traditional townhouse."
+                }
+              ]
+            },
+            {
+              "place": "Gion District",
+              "lat": 35.0037,
+              "lng": 135.7757,
+              "activities": [
+                {
+                  "time": "17:30",
+                  "description": "Spot traditional machiya architecture and catch a glimpse of geiko in Gion."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "date": null,
+          "title": "Imperial Palaces and Departure",
+          "summary": "Conclude your autumn adventure with a peaceful park stroll before heading home.",
+          "imageQuery": "Kyoto Imperial Palace park",
+          "stops": [
+            {
+              "place": "Kyoto Imperial Palace",
+              "lat": 35.0254,
+              "lng": 135.7621,
+              "activities": [
+                {
+                  "time": "09:30",
+                  "description": "Walk through the sprawling gravel courtyards and park grounds."
+                }
+              ]
+            },
+            {
+              "place": "Kyoto Station",
+              "lat": 34.9858,
+              "lng": 135.7588,
+              "activities": [
+                {
+                  "time": "11:30",
+                  "description": "Pick up last-minute souvenirs and bento boxes for your journey."
+                },
+                {
+                  "time": "13:00",
+                  "description": "Depart Kyoto with unforgettable memories of autumn."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Fushimi Inari Shrine",
+          "description": "Thousands of bright red torii gates winding up the sacred mountain.",
+          "imageQuery": "Fushimi Inari torii gates Kyoto",
+          "lat": 34.9671,
+          "lng": 135.7727
+        },
+        {
+          "name": "Kiyomizu-dera",
+          "description": "Historic temple offering sweeping valley views framed by brilliant autumn foliage.",
+          "imageQuery": "Kiyomizu-dera autumn Kyoto",
+          "lat": 34.995,
+          "lng": 135.785
+        },
+        {
+          "name": "Arashiyama Bamboo Grove",
+          "description": "A tranquil path winding through towering green bamboo stalks.",
+          "imageQuery": "Arashiyama bamboo Kyoto",
+          "lat": 35.0169,
+          "lng": 135.6712
+        },
+        {
+          "name": "Kinkaku-ji",
+          "description": "The striking Golden Pavilion mirrored in a peaceful pond.",
+          "imageQuery": "Golden Pavilion Kyoto",
+          "lat": 35.0394,
+          "lng": 135.7292
+        },
+        {
+          "name": "Philosopher's Path",
+          "description": "A scenic stone canal path surrounded by colorful autumn maple trees.",
+          "imageQuery": "Philosophers path Kyoto",
+          "lat": 35.0211,
+          "lng": 135.7952
+        },
+        {
+          "name": "Gion District",
+          "description": "Historic entertainment district famous for preserved wooden machiya houses.",
+          "imageQuery": "Gion Kyoto historic street",
+          "lat": 35.0037,
+          "lng": 135.7757
+        }
+      ],
+      "nearby": [
+        {
+          "name": "Osaka",
+          "country": "Japan",
+          "reason": "A vibrant culinary city known for street food and modern energy just a short train ride away."
+        },
+        {
+          "name": "Nara",
+          "country": "Japan",
+          "reason": "Home to free-roaming deer and magnificent ancient wooden temples."
+        },
+        {
+          "name": "Uji",
+          "country": "Japan",
+          "reason": "The historic center of Japanese green tea culture and scenic river views."
+        },
+        {
+          "name": "Himeji",
+          "country": "Japan",
+          "reason": "Home to Japan's most spectacular and pristine original castle."
+        }
+      ]
+    },
+    "photos": {
+      "Kyoto fall foliage temples": {
+        "url": "https://images.unsplash.com/photo-1707474893587-a37a9cf1b555?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8a3lvdG8lMjBmYWxsJTIwZm9saWFnZSUyMHRlbXBsZXN8ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a pagoda on top of a hill with trees in the foreground",
+        "photographer": "Omkar Jori",
+        "photographerUrl": "https://unsplash.com/@ojori?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-pagoda-on-top-of-a-hill-with-trees-in-the-foreground-YbcX7QktfjA?utm_source=globegenius&utm_medium=referral"
+      },
+      "Arashiyama bamboo grove Kyoto": {
+        "url": "https://images.unsplash.com/photo-1632923754832-60642c12a7ed?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8YXJhc2hpeWFtYSUyMGJhbWJvbyUyMGdyb3ZlJTIwa3lvdG98ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a group of people walking through a bamboo forest",
+        "photographer": "Thuy Duong Nguyen",
+        "photographerUrl": "https://unsplash.com/@duonguyen?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-group-of-people-walking-through-a-bamboo-forest-fsJ0basri8U?utm_source=globegenius&utm_medium=referral"
+      },
+      "Kinkaku-ji temple Kyoto": {
+        "url": "https://images.unsplash.com/photo-1578469645742-46cae010e5d4?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8a2lua2FrdS1qaSUyMHRlbXBsZSUyMGt5b3RvfGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "people near pagoda under white and blue sky",
+        "photographer": "Cosmin Georgian",
+        "photographerUrl": "https://unsplash.com/@cosmingeorgian?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/people-near-pagoda-under-white-and-blue-sky-gd3ysFyrsTQ?utm_source=globegenius&utm_medium=referral"
+      },
+      "Higashiyama streets Kyoto autumn": {
+        "url": "https://images.unsplash.com/photo-1593765685878-219345a88f7b?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8aGlnYXNoaXlhbWElMjBzdHJlZXRzJTIwa3lvdG8lMjBhdXR1bW58ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "blue train in the middle of the forest",
+        "photographer": "Bbb xzh",
+        "photographerUrl": "https://unsplash.com/@bbbxzh?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/blue-train-in-the-middle-of-the-forest-0q9YhC5oZbY?utm_source=globegenius&utm_medium=referral"
+      },
+      "Fushimi Inari shrine Kyoto": {
+        "url": "https://images.unsplash.com/photo-1539036982489-398455e43248?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8ZnVzaGltaSUyMGluYXJpJTIwc2hyaW5lJTIwa3lvdG98ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "Shinto Gate during daytime",
+        "photographer": "Jezael Melgoza",
+        "photographerUrl": "https://unsplash.com/@jezar?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/shinto-gate-during-daytime-poA1y52Nav0?utm_source=globegenius&utm_medium=referral"
+      },
+      "Philosophers path Kyoto autumn": {
+        "url": "https://images.unsplash.com/photo-1671170378099-17a7243769b8?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8cGhpbG9zb3BoZXJzJTIwcGF0aCUyMGt5b3RvJTIwYXV0dW1ufGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a stone path leading to a building with a clock tower in the background",
+        "photographer": "Caleb Jack",
+        "photographerUrl": "https://unsplash.com/@hitthetrailjack?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-stone-path-leading-to-a-building-with-a-clock-tower-in-the-background-jUxMsNZZCJ8?utm_source=globegenius&utm_medium=referral"
+      },
+      "Gion district Kyoto at night": {
+        "url": "https://images.unsplash.com/photo-1597730763269-c49ab9f9db0f?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Z2lvbiUyMGRpc3RyaWN0JTIwa3lvdG8lMjBhdCUyMG5pZ2h0fGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "man in black jacket and black pants standing beside red suv during daytime",
+        "photographer": "Jay",
+        "photographerUrl": "https://unsplash.com/@jmanalog?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/man-in-black-jacket-and-black-pants-standing-beside-red-suv-during-daytime-tZI6nYEwWag?utm_source=globegenius&utm_medium=referral"
+      },
+      "Kyoto Imperial Palace park": {
+        "url": "https://images.unsplash.com/photo-1712238513263-d36aeeb5fb9b?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8a3lvdG8lMjBpbXBlcmlhbCUyMHBhbGFjZSUyMHBhcmt8ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a white flower is growing on a tree",
+        "photographer": "Dmitry Romanoff",
+        "photographerUrl": "https://unsplash.com/@dm8ryphotos?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-white-flower-is-growing-on-a-tree-LkXl6L8L8ik?utm_source=globegenius&utm_medium=referral"
+      },
+      "Fushimi Inari torii gates Kyoto": {
+        "url": "https://images.unsplash.com/photo-1558862107-d49ef2a04d72?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8ZnVzaGltaSUyMGluYXJpJTIwdG9yaWklMjBnYXRlcyUyMGt5b3RvfGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "A stone path through a tunnel of orange torii gates in Kyoto, Japan",
+        "photographer": "David Emrich",
+        "photographerUrl": "https://unsplash.com/@davidemrich?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/torii-gates-in-kyoto-EJvGBYjrwEA?utm_source=globegenius&utm_medium=referral"
+      },
+      "Kiyomizu-dera autumn Kyoto": {
+        "url": "https://images.unsplash.com/photo-1522623349500-de37a56ea2a5?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8a2l5b21penUtZGVyYSUyMGF1dHVtbiUyMGt5b3RvfGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "silhouette of man near outside",
+        "photographer": "Masaaki Komori",
+        "photographerUrl": "https://unsplash.com/@gaspanik?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/silhouette-of-man-near-outside-qwPSnBvdhtI?utm_source=globegenius&utm_medium=referral"
+      },
+      "Arashiyama bamboo Kyoto": {
+        "url": "https://images.unsplash.com/photo-1632923754832-60642c12a7ed?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8YXJhc2hpeWFtYSUyMGJhbWJvbyUyMGt5b3RvfGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a group of people walking through a bamboo forest",
+        "photographer": "Thuy Duong Nguyen",
+        "photographerUrl": "https://unsplash.com/@duonguyen?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-group-of-people-walking-through-a-bamboo-forest-fsJ0basri8U?utm_source=globegenius&utm_medium=referral"
+      },
+      "Golden Pavilion Kyoto": {
+        "url": "https://images.unsplash.com/photo-1607871740538-8253889972e0?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Z29sZGVuJTIwcGF2aWxpb24lMjBreW90b3xlbnwxfDB8fHwxNzk3Mzc4MzI2fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "white and brown concrete house near body of water during daytime",
+        "photographer": "KWON JUNHO",
+        "photographerUrl": "https://unsplash.com/@juno1412?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/white-and-brown-concrete-house-near-body-of-water-during-daytime-Kro1_koLYHk?utm_source=globegenius&utm_medium=referral"
+      },
+      "Philosophers path Kyoto": {
+        "url": "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8cGhpbG9zb3BoZXJzJTIwcGF0aCUyMGt5b3RvfGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "gray pathway between red and black wooden pillar",
+        "photographer": "Lin Mei",
+        "photographerUrl": "https://unsplash.com/@mytinyatlas?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/gray-pathway-between-red-and-black-wooden-pillar-NYyCqdBOKwc?utm_source=globegenius&utm_medium=referral"
+      },
+      "Gion Kyoto historic street": {
+        "url": "https://images.unsplash.com/photo-1775908709640-d4915b24bbfb?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Z2lvbiUyMGt5b3RvJTIwaGlzdG9yaWMlMjBzdHJlZXR8ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "Traditional japanese pagoda overlooking a town at dusk",
+        "photographer": "Delano Ramdas",
+        "photographerUrl": "https://unsplash.com/@delanodzr?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/traditional-japanese-pagoda-overlooking-a-town-at-dusk-fI65-Bfb5jM?utm_source=globegenius&utm_medium=referral"
+      },
+      "Osaka Japan": {
+        "url": "https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8b3Nha2ElMjBqYXBhbnxlbnwxfDB8fHwxNzk3Mzc4MzI2fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "people walking on street during daytime",
+        "photographer": "Nomadic Julien",
+        "photographerUrl": "https://unsplash.com/@nomadicjulien?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/people-walking-on-street-during-daytime-uBfK5i6j1B8?utm_source=globegenius&utm_medium=referral"
+      },
+      "Nara Japan": {
+        "url": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8bmFyYSUyMGphcGFufGVufDF8MHx8fDE3OTczNzgzMjZ8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "two women in purple and pink kimono standing on street",
+        "photographer": "Sorasak",
+        "photographerUrl": "https://unsplash.com/@boontohhgraphy?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/two-women-in-purple-and-pink-kimono-standing-on-street-_UIN-pFfJ7c?utm_source=globegenius&utm_medium=referral"
+      },
+      "Uji Japan": {
+        "url": "https://images.unsplash.com/photo-1531330969550-7e8a9b2fb3df?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8dWppJTIwamFwYW58ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "man walking towards brown house",
+        "photographer": "Weichao Deng",
+        "photographerUrl": "https://unsplash.com/@juniperphoton?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/man-walking-towards-brown-house-zqFe7AIlKIo?utm_source=globegenius&utm_medium=referral"
+      },
+      "Himeji Japan": {
+        "url": "https://images.unsplash.com/photo-1528164344705-47542687000d?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8aGltZWppJTIwamFwYW58ZW58MXwwfHx8MTc5NzM3ODMyNnww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "The Chureito Pagoda overlooking the city of Fujiyoshida and Mount Fuji in Japan",
+        "photographer": "Manuel Cosentino",
+        "photographerUrl": "https://unsplash.com/@manucosen?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/chureito-pagoda-and-mount-fuji-n--CMLApjfI?utm_source=globegenius&utm_medium=referral"
+      }
+    }
+  },
+  {
+    "id": "sample-bali",
+    "request": {
+      "destinations": [
+        "Bali, Indonesia"
+      ],
+      "tag": "Beaches",
+      "currency": "USD"
+    },
+    "trip": {
+      "title": "Bali - 7 Day Tropical Beach Escape",
+      "summary": "Experience the ultimate coastal getaway across Bali with pristine sands, crystal clear waters, and breathtaking sunset views. Enjoy relaxing beach clubs, world class surfing spots, and vibrant seaside dining.",
+      "destinations": [
+        "Bali"
+      ],
+      "tags": [
+        {
+          "icon": "🏖️",
+          "label": "Beaches"
+        },
+        {
+          "icon": "🌅",
+          "label": "Sunsets"
+        },
+        {
+          "icon": "🏄",
+          "label": "Surfing"
+        }
+      ],
+      "heroImageQuery": "tropical beach Bali",
+      "bestTime": {
+        "range": "April to October",
+        "summary": "The dry season offers the best weather for beach hopping, sunbathing, and outdoor water activities."
+      },
+      "weather": [
+        {
+          "month": "Jan",
+          "avgHighC": 31
+        },
+        {
+          "month": "Feb",
+          "avgHighC": 31
+        },
+        {
+          "month": "Mar",
+          "avgHighC": 32
+        },
+        {
+          "month": "Apr",
+          "avgHighC": 32
+        },
+        {
+          "month": "May",
+          "avgHighC": 32
+        },
+        {
+          "month": "Jun",
+          "avgHighC": 31
+        },
+        {
+          "month": "Jul",
+          "avgHighC": 30
+        },
+        {
+          "month": "Aug",
+          "avgHighC": 30
+        },
+        {
+          "month": "Sep",
+          "avgHighC": 31
+        },
+        {
+          "month": "Oct",
+          "avgHighC": 32
+        },
+        {
+          "month": "Nov",
+          "avgHighC": 32
+        },
+        {
+          "month": "Dec",
+          "avgHighC": 31
+        }
+      ],
+      "budget": {
+        "currency": "USD",
+        "localCurrency": "IDR",
+        "low": 450,
+        "high": 1200,
+        "summary": "Estimates cover mid range beachfront accommodation, local meals, scooter rentals, and beach club entries."
+      },
+      "days": [
+        {
+          "dayNumber": 1,
+          "date": null,
+          "title": "Welcome to Seminyak Shores",
+          "summary": "Kick off your tropical trip by relaxing on the golden sands of Seminyak and enjoying a gorgeous beach club sunset.",
+          "imageQuery": "Seminyak beach Bali",
+          "stops": [
+            {
+              "place": "Seminyak Beach",
+              "lat": -8.6913,
+              "lng": 115.1537,
+              "activities": [
+                {
+                  "time": "14:00",
+                  "description": "Check in to your hotel and take a refreshing stroll along Seminyak Beach."
+                },
+                {
+                  "time": "16:30",
+                  "description": "Sip fresh coconut water while lounging on a beanbag by the shore."
+                }
+              ]
+            },
+            {
+              "place": "Potato Head Beach Club",
+              "lat": -8.6835,
+              "lng": 115.1477,
+              "activities": [
+                {
+                  "time": "17:30",
+                  "description": "Watch the famous Bali sunset with ambient music and signature cocktails."
+                },
+                {
+                  "time": "20:00",
+                  "description": "Enjoy a delicious seaside dinner featuring local seafood."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "date": null,
+          "title": "Canggu Surf and Sand",
+          "summary": "Spend the day catching waves and exploring the trendy beachfront cafes of Canggu.",
+          "imageQuery": "Canggu beach Bali",
+          "stops": [
+            {
+              "place": "Echo Beach",
+              "lat": -8.6534,
+              "lng": 115.1322,
+              "activities": [
+                {
+                  "time": "09:00",
+                  "description": "Take a morning surf lesson on the gentle waves of Echo Beach."
+                },
+                {
+                  "time": "11:30",
+                  "description": "Relax on the black sand beach and watch the local surfers."
+                }
+              ]
+            },
+            {
+              "place": "Sand Bar Canggu",
+              "lat": -8.659,
+              "lng": 115.135,
+              "activities": [
+                {
+                  "time": "14:00",
+                  "description": "Lunch at a beachfront cafe overlooking the ocean."
+                },
+                {
+                  "time": "17:00",
+                  "description": "Gather on the sand for an iconic Canggu beach party atmosphere at sunset."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "date": null,
+          "title": "Cliffside Views of Uluwatu",
+          "summary": "Discover dramatic limestone cliffs, hidden cove beaches, and ancient cliffside temples in the south.",
+          "imageQuery": "Uluwatu cliff Bali",
+          "stops": [
+            {
+              "place": "Padang Padang Beach",
+              "lat": -8.8139,
+              "lng": 115.1054,
+              "activities": [
+                {
+                  "time": "09:30",
+                  "description": "Walk through the unique rock cave entrance to reach the stunning turquoise waters of Padang Padang."
+                },
+                {
+                  "time": "12:00",
+                  "description": "Swim and sunbathe in this picturesque sheltered cove."
+                }
+              ]
+            },
+            {
+              "place": "Uluwatu Temple",
+              "lat": -8.8291,
+              "lng": 115.0844,
+              "activities": [
+                {
+                  "time": "16:30",
+                  "description": "Explore the majestic sea temple perched high on a steep cliff."
+                },
+                {
+                  "time": "18:00",
+                  "description": "Watch the traditional Kecak fire dance performance against the backdrop of the setting sun."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "date": null,
+          "title": "Hidden Coves of Jimbaran",
+          "summary": "Explore secluded southern shores and feast on a romantic beachside barbecue dinner.",
+          "imageQuery": "Jimbaran bay Bali",
+          "stops": [
+            {
+              "place": "Melasti Beach",
+              "lat": -8.8475,
+              "lng": 115.1611,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Admire the towering white limestone carved road leading down to pristine Melasti Beach."
+                },
+                {
+                  "time": "12:30",
+                  "description": "Wade in the calm, crystal clear rock pools along the shore."
+                }
+              ]
+            },
+            {
+              "place": "Jimbaran Bay",
+              "lat": -8.7683,
+              "lng": 115.168,
+              "activities": [
+                {
+                  "time": "17:00",
+                  "description": "Arrive in Jimbaran Bay as fishing boats line up on the horizon."
+                },
+                {
+                  "time": "18:30",
+                  "description": "Indulge in a candlelit seafood dinner with tables directly on the sand."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 5,
+          "date": null,
+          "title": "Island Hopping to Nusa Lembongan",
+          "summary": "Take a quick boat trip to a nearby island known for untouched white sand beaches and clear blue sea.",
+          "imageQuery": "Nusa Lembongan beach",
+          "stops": [
+            {
+              "place": "Dream Beach",
+              "lat": -8.6811,
+              "lng": 115.4455,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Take a speedboat from Sanur and head straight to the gorgeous Dream Beach."
+                },
+                {
+                  "time": "12:00",
+                  "description": "Relax on the powdery white sand and admire the dramatic cliff drops."
+                }
+              ]
+            },
+            {
+              "place": "Devil's Tear",
+              "lat": -8.6829,
+              "lng": 115.4419,
+              "activities": [
+                {
+                  "time": "14:30",
+                  "description": "Watch powerful ocean waves crash into the limestone blowhole formations."
+                },
+                {
+                  "time": "16:00",
+                  "description": "Enjoy a refreshing drink at a cliffside shack before heading back to the mainland."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 6,
+          "date": null,
+          "title": "Sanur Sunrise and Relaxation",
+          "summary": "Experience the peaceful side of Bali with a tranquil morning sunrise and a leisurely beach cycle ride.",
+          "imageQuery": "Sanur beach Bali",
+          "stops": [
+            {
+              "place": "Sanur Beach",
+              "lat": -8.6705,
+              "lng": 115.2628,
+              "activities": [
+                {
+                  "time": "06:00",
+                  "description": "Wake up early to catch the breathtaking sunrise over the calm waters of Sanur."
+                },
+                {
+                  "time": "08:00",
+                  "description": "Rent a bicycle and ride along the scenic paved coastal pathway."
+                }
+              ]
+            },
+            {
+              "place": "Mertasari Beach",
+              "lat": -8.7041,
+              "lng": 115.2635,
+              "activities": [
+                {
+                  "time": "11:00",
+                  "description": "Try paddleboarding in the calm, reef protected lagoon."
+                },
+                {
+                  "time": "14:00",
+                  "description": "Unwind with a traditional Balinese massage right on the beach."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayNumber": 7,
+          "date": null,
+          "title": "Final Sunset in Kuta",
+          "summary": "Conclude your tropical beach journey with classic Bali vibes and final sunset memories.",
+          "imageQuery": "Kuta beach Bali",
+          "stops": [
+            {
+              "place": "Kuta Beach",
+              "lat": -8.7184,
+              "lng": 115.1686,
+              "activities": [
+                {
+                  "time": "10:00",
+                  "description": "Stroll down the historic and lively stretch of Kuta Beach."
+                },
+                {
+                  "time": "12:00",
+                  "description": "Shop for local beachwear crafts and souvenirs nearby."
+                }
+              ]
+            },
+            {
+              "place": "Beachwalk Shopping Center",
+              "lat": -8.7171,
+              "lng": 115.1704,
+              "activities": [
+                {
+                  "time": "16:30",
+                  "description": "Enjoy an open air sunset view from the upper deck gardens overlooking the ocean."
+                },
+                {
+                  "time": "19:00",
+                  "description": "Have a farewell Indonesian dinner to celebrate your unforgettable week."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "name": "Seminyak Beach",
+          "description": "A vibrant stretch of golden sand lined with chic beach clubs and luxury resorts.",
+          "imageQuery": "Seminyak beach sunset Bali",
+          "lat": -8.6913,
+          "lng": 115.1537
+        },
+        {
+          "name": "Echo Beach",
+          "description": "Popular surf hotspot in Canggu known for its dark volcanic sand and energetic vibe.",
+          "imageQuery": "Echo beach Canggu Bali",
+          "lat": -8.6534,
+          "lng": 115.1322
+        },
+        {
+          "name": "Padang Padang Beach",
+          "description": "A stunning hidden cove framed by towering cliffs and turquoise waters.",
+          "imageQuery": "Padang Padang beach Bali",
+          "lat": -8.8139,
+          "lng": 115.1054
+        },
+        {
+          "name": "Uluwatu Temple",
+          "description": "An iconic sea temple perched dramatically on a steep cliff edge.",
+          "imageQuery": "Uluwatu Temple cliff Bali",
+          "lat": -8.8291,
+          "lng": 115.0844
+        },
+        {
+          "name": "Jimbaran Bay",
+          "description": "Famous for its calm waters and romantic beachside seafood barbecues.",
+          "imageQuery": "Jimbaran bay sunset Bali",
+          "lat": -8.7683,
+          "lng": 115.168
+        },
+        {
+          "name": "Dream Beach",
+          "description": "A breathtaking powdery white sand beach located on Nusa Lembongan island.",
+          "imageQuery": "Dream beach Nusa Lembongan",
+          "lat": -8.6811,
+          "lng": 115.4455
+        }
+      ],
+      "nearby": [
+        {
+          "name": "Lombok",
+          "country": "Indonesia",
+          "reason": "Neighboring island featuring pristine beaches and the majestic Mount Rinjani."
+        },
+        {
+          "name": "Gili Islands",
+          "country": "Indonesia",
+          "reason": "Tiny tropical paradises offering crystal clear waters and vibrant marine life without motorized vehicles."
+        },
+        {
+          "name": "Flores",
+          "country": "Indonesia",
+          "reason": "Gateway to Komodo National Park with pink sand beaches and dramatic island landscapes."
+        },
+        {
+          "name": "Java",
+          "country": "Indonesia",
+          "reason": "Neighboring cultural heartland featuring ancient temples and volcanic landscapes."
+        }
+      ]
+    },
+    "photos": {
+      "tropical beach Bali": {
+        "url": "https://images.unsplash.com/photo-1654159148138-bf64a2278cf7?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8dHJvcGljYWwlMjBiZWFjaCUyMGJhbGl8ZW58MXwwfHx8MTc5NzM3ODMyN3ww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "an aerial view of a beach and a forested area",
+        "photographer": "David Gor",
+        "photographerUrl": "https://unsplash.com/@davidgor?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/an-aerial-view-of-a-beach-and-a-forested-area-MfazH2xXUNQ?utm_source=globegenius&utm_medium=referral"
+      },
+      "Seminyak beach Bali": {
+        "url": "https://images.unsplash.com/photo-1592411777021-f840022c6292?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8c2VtaW55YWslMjBiZWFjaCUyMGJhbGl8ZW58MXwwfHx8MTc5NzM3ODMyN3ww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "body of water during sunset",
+        "photographer": "SHAHEN",
+        "photographerUrl": "https://unsplash.com/@hsahin13?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/body-of-water-during-sunset-8WlZ2F4z9d4?utm_source=globegenius&utm_medium=referral"
+      },
+      "Canggu beach Bali": {
+        "url": "https://images.unsplash.com/photo-1546484458-6904289cd4f0?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Y2FuZ2d1JTIwYmVhY2glMjBiYWxpfGVufDF8MHx8fDE3OTczNzgzMjd8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "people in swimming pool",
+        "photographer": "Cassie Gallegos",
+        "photographerUrl": "https://unsplash.com/@theadventurebitch?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/people-in-swimming-pool-6wCWCPwmRJY?utm_source=globegenius&utm_medium=referral"
+      },
+      "Uluwatu cliff Bali": {
+        "url": "https://images.unsplash.com/photo-1664918706173-6349ca225dd0?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8dWx1d2F0dSUyMGNsaWZmJTIwYmFsaXxlbnwxfDB8fHwxNzk3Mzc4MzI3fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a cliff with flowers and a body of water below",
+        "photographer": "Tom Donders",
+        "photographerUrl": "https://unsplash.com/@tomsnauticalmiles?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-cliff-with-flowers-and-a-body-of-water-below-QFSI5iUeZ-E?utm_source=globegenius&utm_medium=referral"
+      },
+      "Jimbaran bay Bali": null,
+      "Nusa Lembongan beach": {
+        "url": "https://images.unsplash.com/photo-1540962241940-9f2272231de5?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8bnVzYSUyMGxlbWJvbmdhbiUyMGJlYWNofGVufDF8MHx8fDE3OTczNzgzMjd8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "brown boat parked on seashore",
+        "photographer": "Joël de Vriend",
+        "photographerUrl": "https://unsplash.com/@joeldevriend?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/brown-boat-parked-on-seashore-Zu0r03qUesU?utm_source=globegenius&utm_medium=referral"
+      },
+      "Sanur beach Bali": {
+        "url": "https://images.unsplash.com/photo-1733281120655-8da3dc371514?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8c2FudXIlMjBiZWFjaCUyMGJhbGl8ZW58MXwwfHx8MTc5NzM3ODMyN3ww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "A sunset view of a body of water with a mountain in the background",
+        "photographer": "Didi Suprapta",
+        "photographerUrl": "https://unsplash.com/@balipixie?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-sunset-view-of-a-body-of-water-with-a-mountain-in-the-background-eXiZpmVTgYk?utm_source=globegenius&utm_medium=referral"
+      },
+      "Kuta beach Bali": {
+        "url": "https://images.unsplash.com/photo-1666873536534-7b1a5a333d24?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8a3V0YSUyMGJlYWNoJTIwYmFsaXxlbnwxfDB8fHwxNzk3Mzc4MzI3fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a crowd of people at a beach",
+        "photographer": "Lachlan Rennie",
+        "photographerUrl": "https://unsplash.com/@rennielachlan?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-crowd-of-people-at-a-beach-p1aFK6ayTYg?utm_source=globegenius&utm_medium=referral"
+      },
+      "Seminyak beach sunset Bali": {
+        "url": "https://images.unsplash.com/photo-1592411777021-f840022c6292?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8c2VtaW55YWslMjBiZWFjaCUyMHN1bnNldCUyMGJhbGl8ZW58MXwwfHx8MTc5NzM3ODMyN3ww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "body of water during sunset",
+        "photographer": "SHAHEN",
+        "photographerUrl": "https://unsplash.com/@hsahin13?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/body-of-water-during-sunset-8WlZ2F4z9d4?utm_source=globegenius&utm_medium=referral"
+      },
+      "Echo beach Canggu Bali": null,
+      "Padang Padang beach Bali": {
+        "url": "https://images.unsplash.com/photo-1651157630480-f77cc6a73afe?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8cGFkYW5nJTIwcGFkYW5nJTIwYmVhY2glMjBiYWxpfGVufDF8MHx8fDE3OTczNzgzMjd8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a beach with rocks and trees",
+        "photographer": "Anton Rymarev",
+        "photographerUrl": "https://unsplash.com/@fortutony?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-beach-with-rocks-and-trees-nQ1UfV9ny4M?utm_source=globegenius&utm_medium=referral"
+      },
+      "Uluwatu Temple cliff Bali": {
+        "url": "https://images.unsplash.com/photo-1636619306699-2d27a100605e?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8dWx1d2F0dSUyMHRlbXBsZSUyMGNsaWZmJTIwYmFsaXxlbnwxfDB8fHwxNzk3Mzc4MzI3fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a scenic view of the ocean and a cliff",
+        "photographer": "Alexandra Smielova",
+        "photographerUrl": "https://unsplash.com/@sashasmelova?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-scenic-view-of-the-ocean-and-a-cliff-4euu6M6opno?utm_source=globegenius&utm_medium=referral"
+      },
+      "Jimbaran bay sunset Bali": null,
+      "Dream beach Nusa Lembongan": null,
+      "Lombok Indonesia": {
+        "url": "https://images.unsplash.com/photo-1594235206666-19245d362ffa?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8bG9tYm9rJTIwaW5kb25lc2lhfGVufDF8MHx8fDE3OTczNzgzMjd8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "people on beach during daytime",
+        "photographer": "Süleyman Coskun",
+        "photographerUrl": "https://unsplash.com/@sulox32?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/people-on-beach-during-daytime-G3-0DMg4aUI?utm_source=globegenius&utm_medium=referral"
+      },
+      "Gili Islands Indonesia": {
+        "url": "https://images.unsplash.com/photo-1650621886779-19747038a1f7?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8Z2lsaSUyMGlzbGFuZHMlMjBpbmRvbmVzaWF8ZW58MXwwfHx8MTc5NzM3ODMyN3ww&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "boats in the water",
+        "photographer": "Andrea Huls Pareja",
+        "photographerUrl": "https://unsplash.com/@andreahuls?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/boats-in-the-water-ADgssHQ6ceI?utm_source=globegenius&utm_medium=referral"
+      },
+      "Flores Indonesia": {
+        "url": "https://images.unsplash.com/photo-1702564502101-ff72bea956e9?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8ZmxvcmVzJTIwaW5kb25lc2lhfGVufDF8MHx8fDE3OTczNzgzMjd8MA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "a view of a beach with a body of water",
+        "photographer": "Marisca Kadharmestan",
+        "photographerUrl": "https://unsplash.com/@marisca_kadharmestan?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/a-view-of-a-beach-with-a-body-of-water-3KOLIgWjbWk?utm_source=globegenius&utm_medium=referral"
+      },
+      "Java Indonesia": {
+        "url": "https://images.unsplash.com/photo-1505993597083-3bd19fb75e57?ixid=M3wxMTYwMzczfDB8MXxzZWFyY2h8MXx8amF2YSUyMGluZG9uZXNpYXxlbnwxfDB8fHwxNzk3Mzc4MzI3fDA&ixlib=rb-4.1.0&w=1200&q=75&fm=jpg&fit=max",
+        "alt": "silhouette photo volcanoes during golden hour",
+        "photographer": "Pukpik",
+        "photographerUrl": "https://unsplash.com/@pukapika?utm_source=globegenius&utm_medium=referral",
+        "unsplashUrl": "https://unsplash.com/photos/silhouette-photo-volcanoes-during-golden-hour-aB46yUmsMp0?utm_source=globegenius&utm_medium=referral"
+      }
+    }
+  }
+]

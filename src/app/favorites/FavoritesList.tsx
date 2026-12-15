@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import FavoriteCard from "@/components/FavoriteCard";
 import { buttonOutline, buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
 import { deleteTrip, describeDbError, listTrips, type SavedTrip } from "@/lib/trips-db";
+import { isDemoUser, restoreDemoTrips } from "@/lib/demo";
 
 const SORTS = {
   recent: { label: "Most Recent", compare: (a: SavedTrip, b: SavedTrip) => b.createdAt - a.createdAt },
@@ -16,8 +17,8 @@ const SORTS = {
 };
 type SortKey = keyof typeof SORTS;
 
-// Figma Favorites: "Your Travel Wishlist". For anyone signed in, guests
-// (demo accounts) included; each person sees only their own trips (the
+// Figma Favorites: "Your Travel Wishlist". For anyone signed in, the shared
+// demo account included; each person sees only their own trips (the
 // Firestore rules enforce this).
 export default function FavoritesList() {
   const { user, loading: authLoading } = useAuth();
@@ -30,12 +31,14 @@ export default function FavoritesList() {
   const [notice, setNotice] = useState("");
 
   const signedIn = !!user;
-  const isGuest = !!user?.isAnonymous;
+  const isDemo = isDemoUser(user);
 
   const load = useCallback(async () => {
     if (!user) return;
     setStatus("loading");
     try {
+      // Demo account: put back any sample trip a visitor removed.
+      if (isDemoUser(user)) await restoreDemoTrips(user);
       setTrips(await listTrips(user.uid));
       setStatus("ready");
     } catch (err) {
@@ -110,13 +113,14 @@ export default function FavoritesList() {
     <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-8">
       <PageTitle>Your Travel Wishlist</PageTitle>
 
-      {isGuest && (
+      {isDemo && (
         <p className="mx-auto mt-4 max-w-2xl rounded-xl bg-white px-4 py-3 text-center font-lato text-gray-800 ring-1 ring-black/10">
-          You&apos;re using a guest account. Your saved trips stay in this browser until you sign out.{" "}
+          You&apos;re using the shared demo account, so other visitors can see trips saved here. The
+          sample trips come back if they&apos;re removed.{" "}
           <Link href="/sign-up?next=%2Ffavorites" className="font-semibold text-navy underline">
             Create a free account
           </Link>{" "}
-          to keep trips for good.
+          for a private wishlist.
         </p>
       )}
 

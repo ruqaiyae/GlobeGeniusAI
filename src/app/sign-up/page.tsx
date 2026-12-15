@@ -8,10 +8,10 @@ import {
   useUpdateProfile,
   useSignInWithGoogle,
 } from "react-firebase-hooks/auth";
-import { signInAnonymously } from "firebase/auth";
 import { auth } from "@/firebase/config";
 import { useRouter } from "next/navigation";
 import { safeNextPath } from "@/lib/safe-next";
+import GuestButton from "@/components/GuestButton";
 
 export default function SignUp() {
   const [username, setUsername] = useState("");
@@ -49,18 +49,6 @@ export default function SignUp() {
       router.push(safeNextPath());
     } catch (err) {
       console.error("Google sign-in error", err);
-    }
-  }
-
-  // Anonymous sign-in
-  async function handleAnonymousLogin() {
-    try {
-      const res = await signInAnonymously(auth);
-      await updateProfile({ displayName: "Anonymous User" });
-      if (!res || !res.user) throw new Error("Anonymous sign-in failed");
-      router.push(safeNextPath());
-    } catch (error) {
-      console.error("Anonymous sign-in failed:", error);
     }
   }
 
@@ -146,15 +134,8 @@ export default function SignUp() {
             </button>
           </div>
 
-          {/* SignIn with Anonymously */}
-          <div>
-            <button
-              onClick={handleAnonymousLogin}
-              className="w-35 md:w-50 text-sm md:text-base bg-[#000746] text-white p-3 rounded-full my-5 cursor-pointer"
-            >
-              Continue as Guest
-            </button>
-          </div>
+          {/* Continue as Guest: the shared demo account */}
+          <GuestButton />
 
           <p className="mb-10">
             Already have an account?{" "}

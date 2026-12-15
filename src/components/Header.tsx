@@ -1,5 +1,6 @@
 "use client";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { isDemoUser } from "@/lib/demo";
 import {
   faHeart,
   faUser,
@@ -25,13 +26,6 @@ export function Header() {
   const heartIcon = isFavoritesPage ? faHeart : faHeartRegular;
 
   const handleSignOut = async () => {
-    // A guest account can't be signed back into, so its saved trips would be lost.
-    if (
-      user?.isAnonymous &&
-      !window.confirm("Sign out of the guest account? You won't be able to see its saved trips again.")
-    ) {
-      return;
-    }
     try {
       await auth.signOut();
       setIsMenuOpen(false);
@@ -175,7 +169,7 @@ export function Header() {
             {user ? (
               <div className="flex flex-col">
                 <span className="text-left font-montserrat text-sm font-bold text-gray-200 mb-1 p-2">
-                  {user.isAnonymous ? "Guest" : user.displayName || "User"}
+                  {isDemoUser(user) ? "Guest" : user.displayName || "User"}
                 </span>
                 <button
                   onClick={handleSignOut}
