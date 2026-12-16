@@ -19,8 +19,8 @@ export default function SaveTripButton({ className = "" }: { className?: string 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  // Already in this user's favorites
-  if (stored.savedAs && isOwner) {
+  // Already in this person's own favorites (not just the trip owner's)
+  if (user && stored.savedAs?.ownerId === user.uid) {
     return (
       <Link href="/favorites" className={`${buttonOutline} ${className}`}>
         <CheckIcon className="h-5 w-5" aria-hidden="true" />

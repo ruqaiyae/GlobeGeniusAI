@@ -11,6 +11,7 @@ import {
   serverTimestamp,
   Timestamp,
   addDoc,
+  updateDoc,
 } from "firebase/firestore";
 import { db } from "@/firebase/config";
 import type { StoredTrip } from "./trip-store";
@@ -43,6 +44,11 @@ export async function saveTrip(userId: string, stored: StoredTrip): Promise<stri
     photos: plain(stored.photos),
   });
   return ref.id;
+}
+
+/** Turns a trip's link on or off. Only the owner may (see firestore.rules). */
+export async function setTripShared(userId: string, tripId: string, shared: boolean): Promise<void> {
+  await updateDoc(doc(tripsOf(userId), tripId), { shared });
 }
 
 /** All of a user's saved trips, newest first. Only the owner may list them. */

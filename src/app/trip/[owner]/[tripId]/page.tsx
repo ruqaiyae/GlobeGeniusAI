@@ -5,6 +5,7 @@ import { useTrip } from "@/components/trip/TripContext";
 import TripPhoto from "@/components/trip/TripPhoto";
 import TripMap from "@/components/trip/TripMap";
 import SaveTripButton from "@/components/trip/SaveTripButton";
+import ShareTripButton from "@/components/trip/ShareTripButton";
 import TripInsightsPanel from "@/components/trip/TripInsightsPanel";
 import Tags from "@/components/Tags";
 import { PageTitle, SectionTitle } from "@/components/ui/ui";
@@ -34,6 +35,7 @@ export default function TripOverviewPage() {
             >
               See the full itinerary
             </Link>
+            <ShareTripButton />
             <SaveTripButton />
           </div>
         </div>

@@ -3,10 +3,10 @@
 import { forwardRef, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookmarkIcon, LockClosedIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { BookmarkIcon, LockClosedIcon, ShareIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 // Figma ItineraryPage-5: the "Unlock complete access" panel shown to people
-// who are signed out (or browsing as a guest) when they try to save.
+// who are signed out when they try to save or share.
 // A native <dialog> gives us focus trapping and Escape-to-close for free.
 const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) {
   const pathname = usePathname();
@@ -41,6 +41,10 @@ const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) 
           <li className="flex gap-3">
             <BookmarkIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
             Save and revisit your favorite trips anytime
+          </li>
+          <li className="flex gap-3">
+            <ShareIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
+            Share a trip with friends by link
           </li>
         </ul>
 

@@ -3,6 +3,7 @@
 import { useTrip } from "@/components/trip/TripContext";
 import TripPhoto from "@/components/trip/TripPhoto";
 import SaveTripButton from "@/components/trip/SaveTripButton";
+import ShareTripButton from "@/components/trip/ShareTripButton";
 import Tags from "@/components/Tags";
 import { PageTitle } from "@/components/ui/ui";
 import { formatDay } from "@/lib/trip-helpers";
@@ -75,7 +76,8 @@ export default function TripItineraryPage() {
         })}
       </ol>
 
-      <div className="mt-12 flex justify-center">
+      <div className="mt-12 flex flex-wrap justify-center gap-4">
+        <ShareTripButton className="w-full max-w-xs" />
         <SaveTripButton className="w-full max-w-xs" />
       </div>
     </article>
