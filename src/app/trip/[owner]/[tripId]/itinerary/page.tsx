@@ -65,7 +65,7 @@ export default function TripItineraryPage() {
           <h2
             ref={heading}
             tabIndex={-1}
-            className="scroll-mt-40 font-montserrat text-2xl font-semibold text-black outline-none md:text-4xl"
+            className="scroll-mt-40 font-montserrat text-2xl font-semibold text-navy outline-none md:text-4xl"
           >
             {trip.title}
           </h2>
@@ -76,7 +76,7 @@ export default function TripItineraryPage() {
           />
         </div>
         <Tags tags={trip.tags} />
-        <p className="mt-5 font-montserrat text-lg leading-relaxed text-black">{trip.summary}</p>
+        <p className="mt-5 font-montserrat text-lg leading-relaxed text-navy">{trip.summary}</p>
       </header>
 
       <ol className="mt-10 space-y-8">
@@ -90,14 +90,14 @@ export default function TripItineraryPage() {
             <TripPhoto
               photo={photos[day.imageQuery]}
               loading={photosLoading}
-              className="aspect-[21/9] w-full rounded-3xl ring-1 ring-black/20 print:aspect-square print:ring-0 xl:aspect-square"
+              className="aspect-[21/9] w-full rounded-3xl ring-1 ring-line print:aspect-square print:ring-0 xl:aspect-square"
               sizes="(max-width: 1280px) 100vw, 240px"
             />
           </li>
         ))}
       </ol>
 
-      <p className="mt-8 hidden text-center font-lato text-sm text-gray-700 print:block">Planned with GlobeGenius</p>
+      <p className="mt-8 hidden text-center font-lato text-sm text-muted print:block">Planned with GlobeGenius</p>
 
       <div className="mt-12 flex flex-wrap justify-center gap-4 print:hidden">
         {isOwner && (

@@ -26,7 +26,7 @@ export default function TripPhoto({
   link?: { href: string; label: string };
 }) {
   const box = (
-    <div className={`relative overflow-hidden bg-gray-200 ${className}`}>
+    <div className={`relative overflow-hidden bg-sky ${className}`}>
       {photo ? (
         // unoptimized: Unsplash already serves a resized image, and this
         // avoids using up Vercel's free image optimisation allowance.
@@ -37,7 +37,7 @@ export default function TripPhoto({
           role={link ? undefined : "img"}
           aria-label={link ? undefined : loading ? "Photo loading" : "No photo available"}
         >
-          <PhotoIcon className="h-12 w-12 text-gray-400" aria-hidden="true" />
+          <PhotoIcon className="h-12 w-12 text-field" aria-hidden="true" />
         </div>
       )}
       {overlayText && (

@@ -20,18 +20,18 @@ export default function TripOverviewPage() {
   return (
     <article className="mx-auto max-w-6xl">
       <PageTitle>Your Journey At A Glance</PageTitle>
-      <h2 className="mt-4 text-center font-montserrat text-2xl font-semibold text-black md:text-3xl">{trip.title}</h2>
-      {dates && <p className="mt-1 text-center text-gray-700">{dates}</p>}
+      <h2 className="mt-4 text-center font-montserrat text-2xl font-semibold text-navy md:text-3xl">{trip.title}</h2>
+      {dates && <p className="mt-1 text-center text-muted">{dates}</p>}
 
       {/* Summary and hero photo */}
       <section className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_280px]">
         <div>
           <Tags tags={trip.tags} />
-          <p className="mt-4 font-montserrat text-lg leading-relaxed text-black">{trip.summary}</p>
+          <p className="mt-4 font-montserrat text-lg leading-relaxed text-navy">{trip.summary}</p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
               href={`${basePath}/itinerary`}
-              className="inline-flex items-center justify-center rounded-full border border-navy px-6 py-2.5 font-montserrat font-medium text-navy hover:bg-gray-100"
+              className="inline-flex items-center justify-center rounded-full border border-navy px-6 py-2.5 font-montserrat font-medium text-navy hover:bg-sky"
             >
               See the full itinerary
             </Link>
@@ -42,7 +42,7 @@ export default function TripOverviewPage() {
         <TripPhoto
           photo={photos[trip.heroImageQuery]}
           loading={photosLoading}
-          className="aspect-[4/5] w-full rounded-2xl ring-1 ring-black/20"
+          className="aspect-[4/5] w-full rounded-2xl ring-1 ring-line"
           sizes="280px"
         />
       </section>
@@ -58,10 +58,10 @@ export default function TripOverviewPage() {
           <ol className="mt-4 space-y-4">
             {trip.days.map((day) => (
               <li key={day.dayNumber}>
-                <h3 className="font-montserrat text-xl font-semibold text-black">
+                <h3 className="font-montserrat text-xl font-semibold text-navy">
                   Day {day.dayNumber}: {day.title}
                 </h3>
-                <p className="mt-1 font-montserrat leading-relaxed text-black">{day.summary}</p>
+                <p className="mt-1 font-montserrat leading-relaxed text-navy">{day.summary}</p>
               </li>
             ))}
           </ol>
@@ -91,7 +91,7 @@ export default function TripOverviewPage() {
                     href: planUrl({ destinations: [`${place.name}, ${place.country}`] }),
                     label: `Plan a trip to ${place.name}, ${place.country}. ${place.reason}`,
                   }}
-                  className="aspect-[4/5] w-full rounded-3xl ring-1 ring-black/20 transition group-hover:scale-[1.02]"
+                  className="aspect-[4/5] w-full rounded-3xl ring-1 ring-line transition group-hover:scale-[1.02]"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </li>

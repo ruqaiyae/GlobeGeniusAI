@@ -22,7 +22,7 @@ export default function TweakMenu({
   useDismiss(open, () => setOpen(false), box, button);
 
   const choice =
-    "flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left font-montserrat font-medium text-navy hover:bg-gray-100";
+    "flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left font-montserrat font-medium text-navy hover:bg-sky";
 
   return (
     <div ref={box} className={`relative ${className}`}>
@@ -41,7 +41,7 @@ export default function TweakMenu({
       <div
         id="tweak-choices"
         hidden={!open}
-        className="absolute inset-x-0 bottom-full z-10 mb-2 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/10"
+        className="absolute inset-x-0 bottom-full z-10 mb-2 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line"
       >
         <button type="button" onClick={onEdit} className={choice}>
           <PencilSquareIcon className="h-5 w-5" aria-hidden="true" />

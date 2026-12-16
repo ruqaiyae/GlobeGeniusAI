@@ -11,10 +11,10 @@ import { photoQueriesFor } from "@/lib/trip-helpers";
 import type { Trip } from "@/lib/trip-types";
 import { buttonOutline, buttonPrimary, ErrorMessage, Spinner } from "@/components/ui/ui";
 import { TripContext, type TripSource } from "./TripContext";
-import TripSidebar from "./TripSidebar";
+import TripTabs from "./TripTabs";
 
 // Loads the trip for /trip/[owner]/[tripId]/..., fetches its photos, and
-// wraps the page in the sidebar. owner is "local" for a fresh trip kept in
+// puts the tabs above the page. owner is "local" for a fresh trip kept in
 // this tab, otherwise the Firebase user id of the person who saved it.
 export default function TripShell({ children }: { children: ReactNode }) {
   const params = useParams<{ owner: string; tripId: string }>();
@@ -157,9 +157,9 @@ export default function TripShell({ children }: { children: ReactNode }) {
 
   return (
     <TripContext.Provider value={{ stored, source, basePath, photosLoading, isOwner, markSaved, saveEdits }}>
-      <div className="relative flex min-h-[70vh]">
-        <TripSidebar basePath={basePath} />
-        <main id="trip-content" className="min-w-0 flex-1 px-4 pb-16 pt-16 sm:px-8 lg:px-12 lg:pt-8 print:p-0">
+      <div className="min-h-[70vh] px-4 pb-16 pt-6 sm:px-8 lg:px-12 print:p-0">
+        <TripTabs basePath={basePath} />
+        <main id="trip-content" className="min-w-0 pt-8 print:p-0">
           {children}
         </main>
       </div>

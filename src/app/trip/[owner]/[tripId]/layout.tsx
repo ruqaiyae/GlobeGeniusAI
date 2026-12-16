@@ -7,7 +7,7 @@ import TripShell from "@/components/trip/TripShell";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 // Every page under /trip/[owner]/[tripId]/ (Overview, Detailed Itinerary, ...)
-// shares this layout: TripShell loads the trip once and adds the sidebar.
+// shares this layout: TripShell loads the trip once and adds the tabs.
 export default function TripLayout({ children }: { children: ReactNode }) {
   return <TripShell>{children}</TripShell>;
 }

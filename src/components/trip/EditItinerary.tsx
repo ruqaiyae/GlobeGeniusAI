@@ -48,9 +48,9 @@ function draftFrom(trip: Trip): Draft {
 
 // scroll-mb keeps a box clear of the Save bar when you Tab to it
 const field =
-  "scroll-mb-32 w-full rounded-lg border border-gray-400 bg-white px-3 py-2 font-lato text-black focus:border-navy";
+  "scroll-mb-32 w-full rounded-lg border border-field bg-white px-3 py-2 font-lato text-navy focus:border-navy";
 const iconButton =
-  "scroll-mb-32 inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-navy hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-30";
+  "scroll-mb-32 inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-navy hover:bg-sky disabled:cursor-not-allowed disabled:opacity-30";
 const addButton =
   "scroll-mb-32 inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-2 font-montserrat text-sm font-medium text-navy underline-offset-4 hover:underline";
 
@@ -209,11 +209,11 @@ export default function EditItinerary({ onDone }: { onDone: (message: string) =>
           const n = day.dayNumber;
           const date = formatDay(day.date);
           return (
-            <section key={n} aria-labelledby={`edit-day-${n}`} className="mt-8 border-t border-gray-300 pt-6">
-              <h3 id={`edit-day-${n}`} className="font-lato text-xl uppercase text-black">
+            <section key={n} aria-labelledby={`edit-day-${n}`} className="mt-8 border-t border-field pt-6">
+              <h3 id={`edit-day-${n}`} className="font-lato text-xl uppercase text-navy">
                 Day {n}
                 {date && (
-                  <span className="ml-3 text-base normal-case text-gray-700">
+                  <span className="ml-3 text-base normal-case text-muted">
                     {date.weekday}, {date.label}
                   </span>
                 )}
@@ -244,7 +244,7 @@ export default function EditItinerary({ onDone }: { onDone: (message: string) =>
                 {day.stops.map((stop, i) => {
                   const name = stop.place.trim() || `stop ${i + 1}`;
                   return (
-                    <li key={stop.id} className="rounded-xl bg-pearl p-3 ring-1 ring-black/10 sm:p-4">
+                    <li key={stop.id} className="rounded-xl bg-sky p-3 ring-1 ring-line sm:p-4">
                       <div className="flex flex-wrap items-end gap-1">
                         <label className="w-full font-montserrat sm:w-auto sm:flex-1 text-sm font-medium text-navy">
                           Place
@@ -325,7 +325,7 @@ export default function EditItinerary({ onDone }: { onDone: (message: string) =>
                                   ),
                                 }))
                               }
-                              className={`${field} min-w-0 flex-1 placeholder:text-gray-600`}
+                              className={`${field} min-w-0 flex-1 placeholder:text-muted`}
                             />
                             <button
                               type="button"
@@ -372,8 +372,8 @@ export default function EditItinerary({ onDone }: { onDone: (message: string) =>
       </fieldset>
 
       {/* Stays in view while scrolling, so Save is always within reach */}
-      <div className="sticky bottom-0 -mx-4 -mb-4 mt-8 flex flex-wrap items-center justify-end gap-3 rounded-b-2xl border-t border-gray-300 bg-white px-4 py-3 sm:-mx-8 sm:-mb-8 sm:px-8">
-        <p role="status" className="mr-auto font-lato text-gray-700 empty:hidden">
+      <div className="sticky bottom-0 -mx-4 -mb-4 mt-8 flex flex-wrap items-center justify-end gap-3 rounded-b-2xl border-t border-field bg-white px-4 py-3 sm:-mx-8 sm:-mb-8 sm:px-8">
+        <p role="status" className="mr-auto font-lato text-muted empty:hidden">
           {progress}
         </p>
         <p role="alert" className="mr-auto font-lato text-red-700 empty:hidden">

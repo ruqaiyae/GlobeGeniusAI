@@ -43,7 +43,7 @@ export default function InteractiveLeafletMap({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Polyline positions={points} pathOptions={{ color: "#000746", weight: 3, opacity: 0.5, dashArray: "6 8" }} />
+      <Polyline positions={points} pathOptions={{ color: "#06245C", weight: 3, opacity: 0.5, dashArray: "6 8" }} />
       {stops.map((stop) => (
         <StopMarker key={`${day ?? "all"}-${stop.number}`} stop={stop} />
       ))}
@@ -59,7 +59,7 @@ function StopMarker({ stop }: { stop: MapStop }) {
     // the place name comes from the AI.
     const pin = document.createElement("span");
     pin.className =
-      "flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-navy font-montserrat text-xs font-semibold text-white shadow-md";
+      "flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-ocean font-montserrat text-xs font-semibold text-white shadow-md";
     const number = document.createElement("span");
     number.setAttribute("aria-hidden", "true");
     number.textContent = String(stop.number);
@@ -73,9 +73,9 @@ function StopMarker({ stop }: { stop: MapStop }) {
   return (
     <Marker position={[stop.lat, stop.lng]} icon={icon}>
       <Popup maxWidth={240}>
-        <div className="font-lato text-sm text-gray-800">
+        <div className="font-lato text-sm text-muted">
           <strong className="block font-montserrat text-base text-navy">{stop.place}</strong>
-          <span className="text-gray-600">Day {stop.day}</span>
+          <span className="text-muted">Day {stop.day}</span>
           <ul className="mt-2 space-y-1">
             {stop.activities.map((a, i) => (
               <li key={i}>
@@ -92,8 +92,8 @@ function StopMarker({ stop }: { stop: MapStop }) {
 function HighlightPopup({ highlight }: { highlight: Highlight }) {
   return (
     <Popup position={[highlight.lat, highlight.lng]} autoPan={false} maxWidth={240}>
-      <div className="font-lato text-sm text-gray-800">
-        <strong className="block font-montserrat text-base text-coral-text">{highlight.name}</strong>
+      <div className="font-lato text-sm text-muted">
+        <strong className="block font-montserrat text-base text-navy">{highlight.name}</strong>
         <span className="mt-1 block">{highlight.description}</span>
       </div>
     </Popup>

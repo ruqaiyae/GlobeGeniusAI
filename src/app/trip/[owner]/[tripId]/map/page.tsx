@@ -13,7 +13,7 @@ import type { Highlight } from "@/lib/trip-types";
 // Leaflet needs the browser's `window`, so the map only loads in the browser.
 const InteractiveLeafletMap = dynamic(() => import("@/components/trip/InteractiveLeafletMap"), {
   ssr: false,
-  loading: () => <div className="h-full w-full bg-gray-200 motion-safe:animate-pulse" />,
+  loading: () => <div className="h-full w-full bg-sky motion-safe:animate-pulse" />,
 });
 
 // Figma OverviewPage-3: "Map Your Journey", a big map above a row of
@@ -39,7 +39,7 @@ export default function TripMapPage() {
   return (
     <article className="mx-auto max-w-6xl">
       <PageTitle>Map Your Journey</PageTitle>
-      <h2 className="mt-4 text-center font-montserrat text-2xl font-semibold text-black md:text-3xl">{trip.title}</h2>
+      <h2 className="mt-4 text-center font-montserrat text-2xl font-semibold text-navy md:text-3xl">{trip.title}</h2>
 
       <div role="group" aria-label="Show stops for" className="mt-8 flex flex-wrap justify-center gap-2">
         {[null, ...trip.days.map((d) => d.dayNumber)].map((d) => (
@@ -49,7 +49,7 @@ export default function TripMapPage() {
             aria-pressed={day === d}
             onClick={() => showDay(d)}
             className={`cursor-pointer rounded-full border px-4 py-1.5 font-montserrat text-sm font-medium transition ${
-              day === d ? "border-navy bg-navy text-white" : "border-gray-400 text-navy hover:bg-gray-200"
+              day === d ? "border-navy bg-ocean text-white" : "border-field text-navy hover:bg-sky"
             }`}
           >
             {d === null ? "All days" : `Day ${d}`}
@@ -61,18 +61,18 @@ export default function TripMapPage() {
         ref={mapBox}
         role="region"
         aria-label="Map of your stops. The same places are listed in the Detailed Itinerary."
-        className="relative z-0 mt-5 h-[60vh] min-h-80 overflow-hidden rounded-2xl ring-1 ring-black/10 md:h-[594px] md:max-h-[75vh]"
+        className="relative z-0 mt-5 h-[60vh] min-h-80 overflow-hidden rounded-2xl ring-1 ring-line md:h-[594px] md:max-h-[75vh]"
       >
         <InteractiveLeafletMap trip={trip} day={day} picked={picked} />
       </div>
-      <p className="mt-2 text-center font-lato text-gray-700">
+      <p className="mt-2 text-center font-lato text-muted">
         Choose a numbered stop to see what&apos;s planned there.
       </p>
 
       {trip.highlights.length > 0 && (
         <section className="mt-12">
           <SectionTitle>Highlights</SectionTitle>
-          <p className="mt-1 font-lato text-gray-700">Choose a place to find it on the map.</p>
+          <p className="mt-1 font-lato text-muted">Choose a place to find it on the map.</p>
           <ul className="mt-5 grid grid-cols-2 gap-6 sm:grid-cols-3 xl:grid-cols-6">
             {trip.highlights.map((h) => {
               const photo = photos[h.imageQuery];
@@ -83,7 +83,7 @@ export default function TripMapPage() {
                     onClick={() => showHighlight(h)}
                     className="group w-full cursor-pointer rounded-2xl text-center"
                   >
-                    <span className="relative block aspect-[2/3] w-full overflow-hidden rounded-2xl bg-gray-200 ring-1 ring-black/20">
+                    <span className="relative block aspect-[2/3] w-full overflow-hidden rounded-2xl bg-sky ring-1 ring-line">
                       {photo ? (
                         <Image
                           src={photo.url}
@@ -97,11 +97,11 @@ export default function TripMapPage() {
                         <span
                           className={`flex h-full items-center justify-center ${photosLoading ? "motion-safe:animate-pulse" : ""}`}
                         >
-                          <PhotoIcon className="h-10 w-10 text-gray-400" aria-hidden="true" />
+                          <PhotoIcon className="h-10 w-10 text-field" aria-hidden="true" />
                         </span>
                       )}
                     </span>
-                    <span className="mt-2 block font-montserrat font-semibold text-black group-hover:underline">
+                    <span className="mt-2 block font-montserrat font-semibold text-navy group-hover:underline">
                       {h.name}
                     </span>
                   </button>

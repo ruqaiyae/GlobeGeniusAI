@@ -147,13 +147,13 @@ const ShareDialog = forwardRef<ShareDialogHandle, Props>(function ShareDialog(
         onClick={closeOnBackdrop}
         className="m-auto w-[min(32rem,92vw)] rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-black/50"
       >
-        <div className="p-6 font-lato text-gray-800 sm:p-8">
+        <div className="p-6 font-lato text-muted sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <h2 id={`${id}-title`} className="font-montserrat text-2xl font-semibold text-navy">
               Share this trip
             </h2>
             <form method="dialog">
-              <button className="cursor-pointer rounded p-1 text-navy hover:bg-gray-100">
+              <button className="cursor-pointer rounded p-1 text-navy hover:bg-sky">
                 <XMarkIcon className="h-6 w-6" aria-hidden="true" />
                 <span className="sr-only">Close</span>
               </button>
@@ -191,7 +191,7 @@ const ShareDialog = forwardRef<ShareDialogHandle, Props>(function ShareDialog(
                   readOnly
                   value={link}
                   onFocus={(e) => e.currentTarget.select()}
-                  className="min-w-0 flex-1 rounded-xl border border-gray-400 bg-gray-50 px-3 py-2"
+                  className="min-w-0 flex-1 rounded-xl border border-field bg-sky px-3 py-2"
                 />
                 <button type="button" onClick={copy} className={buttonPrimary}>
                   Copy link

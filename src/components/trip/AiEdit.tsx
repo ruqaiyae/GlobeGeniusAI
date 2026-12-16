@@ -104,7 +104,7 @@ export default function AiEdit({ onDone }: { onDone: (message: string) => void }
   return (
     <section aria-labelledby="ai-edit-title" className="mt-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="ai-edit-title" className="font-montserrat text-2xl font-semibold text-black md:text-3xl">
+        <h2 id="ai-edit-title" className="font-montserrat text-2xl font-semibold text-navy md:text-3xl">
           {trip.title}
         </h2>
         {!hasChanges && (
@@ -113,7 +113,7 @@ export default function AiEdit({ onDone }: { onDone: (message: string) => void }
           </button>
         )}
       </div>
-      <p className="mt-2 font-lato text-gray-700">
+      <p className="mt-2 font-lato text-muted">
         Tell the AI what to change. You&apos;ll see its suggestions first, and nothing is saved until you keep them.
       </p>
 
@@ -123,14 +123,14 @@ export default function AiEdit({ onDone }: { onDone: (message: string) => void }
           <p
             key={i}
             className={`w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl px-5 py-3 font-lato text-lg ${
-              m.from === "you" ? "ml-auto bg-navy text-white" : "bg-white text-black shadow-sm ring-1 ring-black/10"
+              m.from === "you" ? "ml-auto bg-ocean text-white" : "bg-white text-navy shadow-sm ring-1 ring-line"
             }`}
           >
             <span className="sr-only">{m.from === "you" ? "You: " : "AI: "}</span>
             {m.text}
           </p>
         ))}
-        {thinking && <p className="font-lato text-lg text-gray-700 motion-safe:animate-pulse">Thinking ...</p>}
+        {thinking && <p className="font-lato text-lg text-muted motion-safe:animate-pulse">Thinking ...</p>}
       </div>
 
       {hasChanges && (
@@ -139,7 +139,7 @@ export default function AiEdit({ onDone }: { onDone: (message: string) => void }
           aria-busy={thinking}
           className="mt-6 rounded-2xl border-2 border-navy p-4 sm:p-6"
         >
-          <h3 id="suggested-title" className="font-montserrat text-xl font-semibold text-coral-text">
+          <h3 id="suggested-title" className="font-montserrat text-xl font-semibold text-navy">
             Suggested changes
           </h3>
           {newTitle && (
@@ -197,7 +197,7 @@ export default function AiEdit({ onDone }: { onDone: (message: string) => void }
                   setText(idea);
                   input.current?.focus();
                 }}
-                className="cursor-pointer rounded-full border border-gray-400 px-4 py-1.5 font-montserrat text-sm text-navy hover:bg-gray-200"
+                className="cursor-pointer rounded-full border border-field px-4 py-1.5 font-montserrat text-sm text-navy hover:bg-sky"
               >
                 {idea}
               </button>
@@ -219,12 +219,12 @@ export default function AiEdit({ onDone }: { onDone: (message: string) => void }
           onChange={(e) => setText(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder="Hey there, I'm here to assist you in planning your trip. Ask me anything travel related."
-          className="w-full rounded-2xl border border-gray-400 bg-white p-5 pr-16 font-lato text-lg text-black placeholder:text-gray-600"
+          className="w-full rounded-2xl border border-field bg-white p-5 pr-16 font-lato text-lg text-navy placeholder:text-muted"
         />
         <button
           type="submit"
           disabled={!text.trim() || thinking || saving}
-          className="absolute right-3 top-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-navy text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="absolute right-3 top-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ocean text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           <PaperAirplaneIcon className="h-5 w-5" aria-hidden="true" />
           <span className="sr-only">Send</span>

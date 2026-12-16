@@ -26,7 +26,7 @@ const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) 
     >
       <div className="flex h-full flex-col px-8 py-6">
         <form method="dialog" className="flex justify-end">
-          <button className="rounded p-1 text-navy hover:bg-gray-100">
+          <button className="rounded p-1 text-navy hover:bg-sky">
             <XMarkIcon className="h-7 w-7" aria-hidden="true" />
             <span className="sr-only">Close</span>
           </button>
@@ -59,13 +59,13 @@ const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) 
         <div className="mt-8 flex flex-col gap-4">
           <Link
             href={`/sign-in?next=${next}`}
-            className="rounded-xl border border-navy py-3 text-center font-montserrat text-lg font-semibold text-navy hover:bg-gray-100"
+            className="rounded-xl border border-navy py-3 text-center font-montserrat text-lg font-semibold text-navy hover:bg-sky"
           >
             Sign In
           </Link>
           <Link
             href={`/sign-up?next=${next}`}
-            className="rounded-xl border border-navy py-3 text-center font-montserrat text-lg font-semibold text-navy hover:bg-gray-100"
+            className="rounded-xl border border-navy py-3 text-center font-montserrat text-lg font-semibold text-navy hover:bg-sky"
           >
             Create Free Account
           </Link>

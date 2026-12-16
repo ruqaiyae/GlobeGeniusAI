@@ -28,13 +28,13 @@ export default function LeafletMap({ trip }: { trip: Trip }) {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <Polyline positions={points} pathOptions={{ color: "#000746", weight: 3, opacity: 0.5, dashArray: "6 8" }} />
+      <Polyline positions={points} pathOptions={{ color: "#06245C", weight: 3, opacity: 0.5, dashArray: "6 8" }} />
       {stops.map((stop, i) => (
         <CircleMarker
           key={`${stop.place}-${i}`}
           center={stop.position}
           radius={9}
-          pathOptions={{ color: "#ffffff", weight: 2, fillColor: "#000746", fillOpacity: 1 }}
+          pathOptions={{ color: "#ffffff", weight: 2, fillColor: "#06245C", fillOpacity: 1 }}
         >
           <Tooltip>
             Day {stop.day}: {stop.place}

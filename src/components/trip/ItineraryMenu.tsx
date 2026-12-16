@@ -81,7 +81,7 @@ export default function ItineraryMenu({
         aria-expanded={open}
         aria-controls="itinerary-menu"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl text-navy hover:bg-gray-200"
+        className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl text-navy hover:bg-sky"
       >
         <EllipsisVerticalIcon className="h-8 w-8" aria-hidden="true" />
         <span className="sr-only">Trip options</span>
@@ -89,12 +89,12 @@ export default function ItineraryMenu({
       <ul
         id="itinerary-menu"
         hidden={!open}
-        className="absolute right-0 top-full z-20 mt-1 w-64 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/10"
+        className="absolute right-0 top-full z-20 mt-1 w-64 rounded-2xl bg-white p-2 shadow-xl ring-1 ring-line"
       >
         {saved ? (
           <li>
             <Link href="/favorites" className={item}>
-              <HeartSolidIcon className="h-6 w-6 text-coral-text" aria-hidden="true" />
+              <HeartSolidIcon className="h-6 w-6 text-coral" aria-hidden="true" />
               Saved to Favorites
             </Link>
           </li>
@@ -138,7 +138,7 @@ export default function ItineraryMenu({
 }
 
 const item =
-  "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left font-montserrat font-medium text-navy hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-60";
+  "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left font-montserrat font-medium text-navy hover:bg-sky disabled:cursor-not-allowed disabled:opacity-60";
 
 function Item(props: { icon: ReactNode; children: ReactNode; onClick: () => void; disabled?: boolean }) {
   return (
