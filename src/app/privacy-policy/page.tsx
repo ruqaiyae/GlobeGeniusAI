@@ -51,6 +51,9 @@ export default function PrivacyPage() {
               <strong>Unsplash</strong> provides photos. It gets search words such as a city name.
             </li>
             <li>
+              <strong>Wikipedia</strong> (Wikimedia) also provides photos. It gets place names and similar search words.
+            </li>
+            <li>
               <strong>OpenStreetMap</strong> provides maps and finds places you add to a trip. It gets the place names
               you search for and the map area you view.
             </li>
@@ -59,7 +62,7 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p className="mt-3">
-            Photos and maps load straight from Unsplash and OpenStreetMap, so those services can see your IP address, as
+            Photos and maps load straight from Unsplash, Wikimedia and OpenStreetMap, so those services can see your IP address, as
             with any website you visit.
           </p>
         </Section>

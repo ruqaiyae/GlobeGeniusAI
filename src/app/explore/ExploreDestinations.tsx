@@ -40,14 +40,20 @@ export default function ExploreDestinations() {
 
   /** Fetches photos for places that don't have one yet. */
   const loadPhotos = useCallback(async (list: ExploreDestination[], known: PhotoMap) => {
-    const missing = [...new Set(list.map((d) => d.imageQuery))].filter((q) => !known[q]);
+    const missing = list.filter((d) => !known[d.imageQuery]);
     if (missing.length === 0) return;
     setPhotosLoading(true);
     try {
-      const results = await getPhotos(missing.map((query) => ({ query, orientation: "landscape" as const })));
+      const results = await getPhotos(
+        missing.map((d) => ({
+          query: d.imageQuery,
+          places: [{ name: d.name, country: d.country }],
+          exactPlace: true,
+        })),
+      );
       setPhotos((current) => {
         const next = { ...current };
-        missing.forEach((q, i) => (next[q] = results[i] ?? null));
+        missing.forEach((d, i) => (next[d.imageQuery] = results[i] ?? null));
         return next;
       });
     } catch {

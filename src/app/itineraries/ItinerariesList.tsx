@@ -9,7 +9,7 @@ import PhotoCredit from "@/components/PhotoCredit";
 import SignedOutPrompt from "@/components/SignedOutPrompt";
 import ShareDialog, { type ShareDialogHandle } from "@/components/trip/ShareDialog";
 import { buttonOutline, buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
-import { formatRange, todayIso } from "@/lib/trip-helpers";
+import { heroQuery, formatRange, todayIso } from "@/lib/trip-helpers";
 import type { SavedTrip } from "@/lib/trips-db";
 
 // The same saved trips as Favorites, but as a travel calendar: what's coming
@@ -136,7 +136,7 @@ export default function ItinerariesList() {
 function TripRow({ saved, onSharedChange }: { saved: SavedTrip; onSharedChange: (shared: boolean) => void }) {
   const share = useRef<ShareDialogHandle>(null);
   const { trip, photos, shared } = saved;
-  const photo = photos[trip.heroImageQuery];
+  const photo = photos[heroQuery(trip, photos)];
   const dates = formatRange(startOf(saved), endOf(saved)) ?? "No dates chosen";
   const dayCount = `${trip.days.length} ${trip.days.length === 1 ? "day" : "days"}`;
 

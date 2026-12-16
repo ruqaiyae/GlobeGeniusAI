@@ -1,4 +1,5 @@
 // Small helpers shared by several pages.
+import type { PhotoRequest } from "@/app/actions/photos";
 import type { Stop, Trip, TripRequest } from "./trip-types";
 
 /**
@@ -31,15 +32,34 @@ export function hasLocation(stop: Stop): stop is Stop & { lat: number; lng: numb
   return stop.lat !== null && stop.lng !== null;
 }
 
-/** Every photo search a trip needs, without duplicates. */
-export function photoQueriesFor(trip: Trip): string[] {
-  const queries = [
-    trip.heroImageQuery,
-    ...trip.days.map((d) => d.imageQuery),
-    ...trip.highlights.map((h) => h.imageQuery),
-    ...trip.nearby.map((n) => `${n.name} ${n.country}`),
+/** The trip's main photo, or the first day photo when there isn't one. Returns its search phrase. */
+export function heroQuery(trip: Trip, photos: Record<string, unknown>): string {
+  const queries = [trip.heroImageQuery, ...trip.days.map((d) => d.imageQuery)];
+  return queries.find((q) => photos[q]) ?? trip.heroImageQuery;
+}
+
+/** Every photo a trip needs, without duplicates. */
+export function photoRequestsFor(trip: Trip): PhotoRequest[] {
+  const requests: PhotoRequest[] = [
+    // Cards about one place come first, so they win when a phrase repeats.
+    ...trip.nearby.map((n) => ({
+      query: `${n.name} ${n.country}`,
+      places: [{ name: n.name, country: n.country }],
+      exactPlace: true,
+    })),
+    ...trip.highlights.map((h) => ({
+      query: h.imageQuery,
+      places: [{ name: h.name, lat: h.lat, lng: h.lng }],
+      exactPlace: true,
+    })),
+    { query: trip.heroImageQuery, places: trip.destinations.map((name) => ({ name })) },
+    ...trip.days.map((d) => ({
+      query: d.imageQuery,
+      places: d.stops.filter(hasLocation).map((s) => ({ name: s.place, lat: s.lat, lng: s.lng })),
+    })),
   ];
-  return [...new Set(queries.filter(Boolean))];
+  const seen = new Set<string>();
+  return requests.filter((r) => r.query && !seen.has(r.query) && seen.add(r.query));
 }
 
 /** "2026-03-14" -> { weekday: "Saturday", label: "Mar 14, 2026" } */

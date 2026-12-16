@@ -31,7 +31,7 @@ const QUESTIONS = [
   },
   {
     q: "Where do the photos come from?",
-    a: "Trip photos come from Unsplash, and we credit the photographer. They show the place or the mood, so a photo may not be of the exact stop.",
+    a: "They come from Unsplash and Wikipedia, and we credit every photographer. Photos show the place or the mood, so a photo may not be of the exact stop.",
   },
 ];
 

@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { getPhotos } from "@/app/actions/photos";
 import { loadLocalTrip, updateLocalTrip, type StoredTrip } from "@/lib/trip-store";
 import { describeDbError, getTrip, updateTrip } from "@/lib/trips-db";
-import { photoQueriesFor } from "@/lib/trip-helpers";
+import { photoRequestsFor } from "@/lib/trip-helpers";
 import type { Trip } from "@/lib/trip-types";
 import { buttonOutline, buttonPrimary, ErrorMessage, Spinner } from "@/components/ui/ui";
 import { TripContext, type TripSource } from "./TripContext";
@@ -63,15 +63,15 @@ export default function TripShell({ children }: { children: ReactNode }) {
   // ones that couldn't be found last time are worth another try).
   useEffect(() => {
     if (!stored) return;
-    const missing = photoQueriesFor(stored.trip).filter((q) => !stored.photos[q]);
+    const missing = photoRequestsFor(stored.trip).filter((r) => !stored.photos[r.query]);
     if (missing.length === 0) return;
     let cancelled = false;
     setPhotosLoading(true);
-    getPhotos(missing.map((query) => ({ query })))
+    getPhotos(missing)
       .then((results) => {
         if (cancelled) return;
         const photos = { ...stored.photos };
-        missing.forEach((q, i) => (photos[q] = results[i] ?? null));
+        missing.forEach((r, i) => (photos[r.query] = results[i] ?? null));
         setStored((s) => (s ? { ...s, photos } : s));
         if (source.kind === "local") updateLocalTrip(source.id, { photos });
       })

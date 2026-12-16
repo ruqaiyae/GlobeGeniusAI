@@ -1,54 +1,101 @@
 "use server";
-// Server Action that finds a photo on Unsplash for each search phrase
-// the AI suggested (e.g. "Eiffel Tower Paris"). Runs on the server so the
-// Unsplash key stays secret.
+// Server Action that finds photos, from two places that back each other up:
+// - Cards about one place ("Aqaba") try Wikipedia first, because its photo is
+//   of that exact place, then Unsplash.
+// - Mood photos ("sunset dinner Paris") try Unsplash first, then Wikipedia.
+// Runs on the server so the Unsplash key stays secret.
 //
 // Unsplash rules we follow (https://help.unsplash.com/en/articles/2511245):
 // - Show the image straight from Unsplash's servers (the returned URL).
 // - Credit the photographer and Unsplash, with links. See PhotoCredit.
 //
 // Free "demo" keys allow 50 requests an hour, so every result is cached
-// for a week: the same search phrase never costs a second request.
+// for a week: the same search phrase never costs a second request. Wikipedia
+// needs no key, see src/lib/wikipedia-photos.ts.
 
 import { unstable_cache } from "next/cache";
+import { findWikipediaPhotos } from "@/lib/wikipedia-photos";
 
 export type Photo = {
-  url: string; // ready-sized image URL from Unsplash
+  url: string; // ready-sized image URL
   alt: string;
   photographer: string;
   photographerUrl: string;
-  unsplashUrl: string; // the photo's page on Unsplash
+  unsplashUrl?: string; // the photo's page, for Unsplash photos
+  commons?: { pageUrl: string; license: string; licenseUrl: string }; // for Wikipedia photos
 };
+
+/** A place Wikipedia may have an article about. */
+export type Place = { name: string; country?: string; lat?: number | null; lng?: number | null };
 
 export type PhotoRequest = {
-  query: string;
-  orientation?: "landscape" | "portrait" | "squarish";
+  query: string; // what to search Unsplash for
+  places?: Place[]; // what to look up on Wikipedia, best first
+  /** true for a card about one place, where the photo has to be of that place */
+  exactPlace?: boolean;
 };
 
-const MAX_QUERIES = 20;
+const MAX_QUERIES = 30; // a 14 day trip needs up to 25
 const APP_NAME = "globegenius"; // used in the credit links, as Unsplash asks
 const WEEK_IN_SECONDS = 60 * 60 * 24 * 7;
 
 /** One photo per request, in the same order; null where none was found. */
 export async function getPhotos(requests: PhotoRequest[]): Promise<(Photo | null)[]> {
   if (!Array.isArray(requests)) return [];
-  return Promise.all(
-    requests.slice(0, MAX_QUERIES).map(async (r) => {
-      const query = typeof r?.query === "string" ? r.query.replace(/\s+/g, " ").trim().slice(0, 80) : "";
-      if (!query) return null;
-      const orientation = ["landscape", "portrait", "squarish"].includes(r.orientation ?? "")
-        ? r.orientation!
-        : "landscape";
+  const list = requests.slice(0, MAX_QUERIES).map(checkRequest);
+  const photos: (Photo | null)[] = list.map(() => null);
+
+  await fillFromWikipedia(list, photos, (r) => r.exactPlace);
+  await Promise.all(
+    list.map(async ({ query }, i) => {
+      if (photos[i] || !query) return;
       try {
-        return await cachedSearch(query.toLowerCase(), orientation);
+        photos[i] = await cachedSearch(query.toLowerCase(), "landscape");
       } catch (err) {
-        // Not cached, so it is retried next time. The page shows a placeholder.
-        console.error("[getPhotos]", query, err);
-        return null;
+        // Not cached, so it is retried next time.
+        console.error("[getPhotos] Unsplash:", query, err);
       }
     }),
   );
+  await fillFromWikipedia(list, photos, (r) => !r.exactPlace);
+  return photos;
 }
+
+type CheckedRequest = ReturnType<typeof checkRequest>;
+
+/** Never trust input from the browser: keep only short, plain values. */
+function checkRequest(r: PhotoRequest) {
+  const text = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 80) : "");
+  const coordinate = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  return {
+    query: text(r?.query),
+    exactPlace: r?.exactPlace === true,
+    places: (Array.isArray(r?.places) ? r.places : [])
+      .slice(0, 6)
+      .map((p) => ({ name: text(p?.name), country: text(p?.country), lat: coordinate(p?.lat), lng: coordinate(p?.lng) }))
+      .filter((p) => p.name),
+  };
+}
+
+/** Looks up every chosen request that has no photo yet, all in one go. */
+async function fillFromWikipedia(
+  list: CheckedRequest[],
+  photos: (Photo | null)[],
+  choose: (r: CheckedRequest) => boolean,
+) {
+  const places = list.flatMap((r, i) => (choose(r) && !photos[i] ? r.places.map((place) => ({ place, i })) : []));
+  if (places.length === 0) return;
+  try {
+    const found = await cachedWikipedia(places.map((p) => p.place));
+    places.forEach(({ i }, n) => (photos[i] ??= found[n]));
+  } catch (err) {
+    console.error("[getPhotos] Wikipedia:", err);
+  }
+}
+
+const cachedWikipedia = unstable_cache(findWikipediaPhotos, ["wikipedia-photos"], {
+  revalidate: WEEK_IN_SECONDS,
+});
 
 const cachedSearch = unstable_cache(searchUnsplash, ["unsplash-search"], {
   revalidate: WEEK_IN_SECONDS,

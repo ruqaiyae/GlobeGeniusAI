@@ -10,7 +10,7 @@ import TripInsightsPanel from "@/components/trip/TripInsightsPanel";
 import Tags from "@/components/Tags";
 import { PageTitle, SectionTitle } from "@/components/ui/ui";
 import { useWorkingPhotos } from "@/hooks/useWorkingPhotos";
-import { formatRange, planUrl } from "@/lib/trip-helpers";
+import { formatRange, heroQuery, planUrl } from "@/lib/trip-helpers";
 
 // Figma OverviewPage-1: "Your Journey At A Glance"
 export default function TripOverviewPage() {
@@ -18,6 +18,7 @@ export default function TripOverviewPage() {
   const { trip, photos, request } = stored;
   const { hasPhoto, markBroken } = useWorkingPhotos(photos, photosLoading);
   const nearby = trip.nearby.filter((place) => hasPhoto(`${place.name} ${place.country}`));
+  const hero = heroQuery(trip, photos);
   const dates = formatRange(trip.days[0]?.date, trip.days[trip.days.length - 1]?.date);
 
   return (
@@ -27,7 +28,7 @@ export default function TripOverviewPage() {
       {dates && <p className="mt-1 text-center text-muted">{dates}</p>}
 
       {/* Summary and hero photo */}
-      <section className={`mt-8 grid items-center gap-8 ${hasPhoto(trip.heroImageQuery) ? "md:grid-cols-[1fr_280px]" : ""}`}>
+      <section className={`mt-8 grid items-center gap-8 ${hasPhoto(hero) ? "md:grid-cols-[1fr_280px]" : ""}`}>
         <div>
           <Tags tags={trip.tags} />
           <p className="mt-4 font-montserrat text-lg leading-relaxed text-navy">{trip.summary}</p>
@@ -43,7 +44,7 @@ export default function TripOverviewPage() {
           </div>
         </div>
         <TripPhoto
-          photo={photos[trip.heroImageQuery]}
+          photo={photos[hero]}
           onBroken={markBroken}
           loading={photosLoading}
           className="aspect-[4/5] w-full rounded-2xl ring-1 ring-line"

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { useSavedTrips } from "@/hooks/useSavedTrips";
+import { heroQuery } from "@/lib/trip-helpers";
 import FavoriteCard from "@/components/FavoriteCard";
 import SignedOutPrompt from "@/components/SignedOutPrompt";
 import { buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
@@ -166,7 +167,7 @@ export default function FavoritesList() {
           ) : (
             <ul className="mt-6 grid justify-items-center gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {shown.map((t) => {
-                const photo = t.photos[t.trip.heroImageQuery];
+                const photo = t.photos[heroQuery(t.trip, t.photos)];
                 return (
                   <li key={t.id} className="flex w-full justify-center">
                     <FavoriteCard
