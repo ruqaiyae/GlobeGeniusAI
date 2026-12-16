@@ -8,10 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-lato);
-  --font-mono: var(--font-lato);
-  --font-montserrat: var(--font-montserrat);
-  --font-lato: var(--font-lato);
+  /* The accented letters come first; they only apply to the letters they cover */
+  --font-sans: var(--font-lato-ext), var(--font-lato);
+  --font-mono: var(--font-lato-ext), var(--font-lato);
+  --font-montserrat: var(--font-montserrat-ext), var(--font-montserrat-vi), var(--font-montserrat);
+  --font-lato: var(--font-lato-ext), var(--font-lato);
 
   /* Figma colour palette (Colors page) */
   --color-navy: #000746;        /* Midnight Navy */
@@ -28,7 +29,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   /* Figma: body text is Lato */
-  font-family: var(--font-lato), Arial, Helvetica, sans-serif;
+  font-family: var(--font-lato-ext), var(--font-lato), Arial, Helvetica, sans-serif;
 }
 
 /* A clear outline for keyboard users on every focusable element */

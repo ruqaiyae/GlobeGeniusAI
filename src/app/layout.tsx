@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
-import { Montserrat, Lato } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AuthProvider } from "@/contexts/AuthContext";
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const lato = Lato({
-  variable: "--font-lato",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
+import { fontVariables } from "@/fonts";
 
 export const metadata: Metadata = {
   title: "Globe Genius",
@@ -33,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} ${lato.variable} antialiased `}>
+      <body className={`${fontVariables} antialiased`}>
         <AuthProvider>
           {/* Menus are left out of printed pages and PDFs */}
           <div className="print:hidden">
