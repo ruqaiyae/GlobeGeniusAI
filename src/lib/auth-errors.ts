@@ -4,6 +4,13 @@ export function describeAuthError(err: unknown): string {
   switch (code) {
     case "auth/email-already-in-use":
       return "There's already an account with this email. Please log in instead.";
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      // Firebase doesn't say which one is wrong, so strangers can't test emails.
+      return "That email and password don't match. Please check them and try again.";
+    case "auth/user-disabled":
+      return "This account has been turned off. Please contact us for help.";
     case "auth/invalid-email":
       return "That email address doesn't look right. Please check it.";
     case "auth/weak-password":

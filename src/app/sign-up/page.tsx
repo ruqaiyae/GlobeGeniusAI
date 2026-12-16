@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -15,6 +15,7 @@ import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import { auth } from "@/firebase/config";
 import { describeAuthError } from "@/lib/auth-errors";
 import { safeNextPath } from "@/lib/safe-next";
+import AuthField from "@/components/AuthField";
 import GuestButton from "@/components/GuestButton";
 
 const MIN_PASSWORD = 8;
@@ -141,17 +142,17 @@ export default function SignUp() {
 
           {/* noValidate: our own messages show next to each box instead of the browser's */}
           <form onSubmit={handleSignUp} noValidate className="px-5 pt-10 sm:px-12">
-            <Field label="First Name" optional autoComplete="given-name" maxLength={50} {...input("firstName")} />
-            <Field label="Last Name" optional autoComplete="family-name" maxLength={50} {...input("lastName")} />
-            <Field
+            <AuthField label="First Name" optional autoComplete="given-name" maxLength={50} {...input("firstName")} />
+            <AuthField label="Last Name" optional autoComplete="family-name" maxLength={50} {...input("lastName")} />
+            <AuthField
               label="Username"
               required
               autoComplete="username"
               maxLength={50}
               {...input("username")}
             />
-            <Field label="Email" required type="email" autoComplete="email" {...input("email")} />
-            <Field
+            <AuthField label="Email" required type="email" autoComplete="email" {...input("email")} />
+            <AuthField
               label="Password"
               required
               type={showPassword ? "text" : "password"}
@@ -160,8 +161,8 @@ export default function SignUp() {
               {...input("password")}
             >
               {eye}
-            </Field>
-            <Field
+            </AuthField>
+            <AuthField
               label="Confirm Password"
               required
               type={showPassword ? "text" : "password"}
@@ -178,7 +179,7 @@ export default function SignUp() {
                   <span className="sr-only">{matches ? "Passwords match" : "Passwords don't match yet"}</span>
                 </span>
               )}
-            </Field>
+            </AuthField>
 
             <p role="alert" className="mb-5 rounded-lg bg-red-50 p-3 text-red-800 empty:hidden">
               {error}
@@ -224,55 +225,5 @@ export default function SignUp() {
         </div>
       </div>
     </main>
-  );
-}
-
-/** A label, its box, and any hint or problem, linked together for screen readers. */
-function Field({
-  id,
-  label,
-  optional = false,
-  hint,
-  problem,
-  onChange,
-  children,
-  ...box
-}: {
-  id: string;
-  label: string;
-  optional?: boolean;
-  hint?: string;
-  problem?: string;
-  onChange: (value: string) => void;
-  children?: ReactNode; // sits inside the right edge of the box
-} & Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "id">) {
-  const note = problem ?? hint;
-  return (
-    <div className="mb-5 grid gap-1 text-left sm:grid-cols-[11rem_1fr] sm:gap-x-5">
-      <label htmlFor={id} className="sm:pt-2 sm:text-right">
-        {label}
-        {optional && <span className="text-sm text-muted"> (optional)</span>}:
-      </label>
-      <div>
-        <div className="relative">
-          <input
-            id={id}
-            onChange={(e) => onChange(e.target.value)}
-            aria-invalid={!!problem}
-            aria-describedby={note ? `${id}-note` : undefined}
-            className={`h-11 w-full rounded border bg-white px-3 ${children ? "pr-12" : ""} ${
-              problem ? "border-red-700" : "border-navy"
-            }`}
-            {...box}
-          />
-          {children}
-        </div>
-        {note && (
-          <p id={`${id}-note`} className={`mt-1 text-sm ${problem ? "text-red-700" : "text-muted"}`}>
-            {note}
-          </p>
-        )}
-      </div>
-    </div>
   );
 }
