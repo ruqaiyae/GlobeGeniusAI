@@ -41,7 +41,7 @@ export function Header() {
           <Logo />
         </Link>
         <div className="hidden md:flex items-center ">
-          <div className="flex space-x-8 md:space-x-12 lg:space-x-26 mr-16">
+          <div className="flex whitespace-nowrap space-x-6 lg:space-x-12 xl:space-x-26 mr-0 lg:mr-6 xl:mr-16">
             <Link
               href="/"
               className="font-montserrat text-[#F7F9FC] text-lg hover:underline font-semibold"
@@ -69,7 +69,7 @@ export function Header() {
             >
               <FontAwesomeIcon
                 icon={heartIcon}
-                className="text-[#F7F9FC] ml-6 md:ml-8 lg:ml-12"
+                className="text-[#F7F9FC] ml-4 lg:ml-8 xl:ml-12"
                 size="lg"
               />
             </Link>

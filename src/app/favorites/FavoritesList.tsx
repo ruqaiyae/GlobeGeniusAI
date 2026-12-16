@@ -65,8 +65,11 @@ export default function FavoritesList() {
 
   async function remove(t: SavedTrip) {
     if (!user) return;
-    // Removing deletes the saved trip for good, so ask first.
-    if (!window.confirm(`Remove "${t.trip.title}" from your favorites? This can't be undone.`)) return;
+    // Removing deletes the saved trip for good, so ask first. The demo
+    // account's sample trips ("sample-paris", ...) are put back later.
+    const isSample = isDemo && t.id.startsWith("sample-");
+    const warning = isSample ? "This sample trip will come back on the next visit." : "This can't be undone.";
+    if (!window.confirm(`Remove "${t.trip.title}" from your favorites? ${warning}`)) return;
     setRemovingId(t.id);
     setNotice("");
     try {

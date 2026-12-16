@@ -17,7 +17,11 @@ export function Footer() {
                 user ? "md:col-span-3" : "md:col-span-4"
               }`}
             >
-              <Link href="/" className="cursor-pointer p-4">
+              {/* Signed in there are four columns, so the logo shrinks to fit */}
+              <Link
+                href="/"
+                className={`cursor-pointer p-4 ${user ? "md:p-0 md:scale-75 xl:scale-100" : ""}`}
+              >
                 <Logo />
               </Link>
             </div>
