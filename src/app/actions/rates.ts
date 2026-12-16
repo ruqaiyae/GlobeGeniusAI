@@ -1,7 +1,7 @@
 "use server";
 // Exchange rates for the currency converter ("Update Rates" button).
 // Uses Frankfurter (https://frankfurter.dev): free, no API key, daily
-// reference rates from the European Central Bank and others.
+// rates from central banks for about 165 currencies.
 
 import { unstable_cache } from "next/cache";
 import type { ActionResult } from "@/lib/trip-types";
@@ -25,13 +25,13 @@ export async function getExchangeRate(from: string, to: string): Promise<ActionR
 
 const cachedRate = unstable_cache(
   async (from: string, to: string): Promise<number | null> => {
-    const url = `https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`;
+    const url = `https://api.frankfurter.dev/v2/rate/${from}/${to}`;
     const res = await fetch(url, { cache: "no-store" });
     if (res.status === 404 || res.status === 422) return null; // unsupported currency
     if (!res.ok) throw new Error(`Frankfurter responded ${res.status}`);
-    const body = (await res.json()) as { rates?: Record<string, number> };
-    return body.rates?.[to] ?? null;
+    const body = (await res.json()) as { rate?: number };
+    return typeof body.rate === "number" ? body.rate : null;
   },
-  ["exchange-rate"],
+  ["exchange-rate-v2"],
   { revalidate: SIX_HOURS },
 );

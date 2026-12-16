@@ -8,7 +8,7 @@ import { fontVariables } from "@/fonts";
 export const metadata: Metadata = {
   title: "Globe Genius",
   description:
-    "Plan your perfect trip with Globe Genius. Discover destinations, get personalized AI itineraries, check weather and budget, save, share, and download your travel plans.",
+    "Plan your perfect trip with Globe Genius. Discover destinations, get personalized AI itineraries, check budgets and currency, save, share, and download your travel plans.",
   icons: {
     icon: "/favicon.svg",
   },

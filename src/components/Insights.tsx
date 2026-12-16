@@ -1,12 +1,15 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   CalendarDaysIcon,
+  BanknotesIcon,
   CloudIcon,
   CurrencyDollarIcon,
   ChevronDownIcon,
 } from "@heroicons/react/24/outline";
+import { currencyName } from "@/lib/currencies";
+import type { ActionResult } from "@/lib/trip-types";
 
 type WeatherPoint = { month: string; value: number }; // e.g., temp or index per month (Jan to Dec)
 
@@ -21,7 +24,8 @@ type InsightsProps = {
     summary: string;
   };
 
-  weather: {
+  /** optional: leave it out to hide the chart */
+  weather?: {
     /** 12 points, Jan..Dec */
     series: WeatherPoint[];
     /** optional label shown on the card header (default: "Weather") */
@@ -41,17 +45,12 @@ type InsightsProps = {
     defaultAmount?: number;
     /** 3-letter ISO for base, e.g. "USD" */
     base?: string;
-    /** 3-letter ISO for target, e.g. "JPY" */
+    /** 3-letter ISO for target, e.g. "JPY". Empty lets the visitor choose. */
     target?: string;
-    /** latest known conversion rate (base -> target). If missing, the result stays empty until Update */
-    rate?: number | null;
     /** list of selectable codes. If omitted we fall back to a small sensible list. */
     options?: string[];
-    /**
-     * Called when the user clicks "Update Rates". Return the new rate to show it,
-     * or throw an Error whose message is shown to the user.
-     */
-    onUpdateRequest?: (base: string, target: string) => void | number | Promise<void | number>;
+    /** Looks up how much 1 unit of `from` is worth in `to`. */
+    getRate: (from: string, to: string) => Promise<ActionResult<number>>;
   };
 
   /** optional className to let you position the component anywhere */
@@ -120,60 +119,44 @@ function describeWeather(points: WeatherPoint[], unit = "") {
 
 const DEFAULT_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CAD", "AUD"];
 
+// Converts as soon as it opens, and again whenever a currency changes.
 function CurrencyConverter({
   defaultAmount = 1,
   base = "USD",
-  target = "JPY",
-  rate: initialRate = null,
-  options,
-  onUpdateRequest,
+  target = "",
+  options = DEFAULT_CURRENCIES,
+  getRate,
 }: NonNullable<InsightsProps["currency"]>) {
   const id = useId();
-  const currencyOptions = useMemo(() => {
-    const list = options ?? DEFAULT_CURRENCIES;
-    // Make sure the starting currencies are always in the list
-    return [...new Set([base, target, ...list])];
-  }, [options, base, target]);
-
   const [amount, setAmount] = useState<number>(defaultAmount);
   const [from, setFrom] = useState(base);
   const [to, setTo] = useState(target);
-  const [rate, setRate] = useState<number | null>(initialRate);
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
-  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0); // goes up when "Try again" is pressed
+  // Remembers which pair a rate belongs to, so an old one is never shown.
+  const [result, setResult] = useState<{ pair: string; rate?: number; error?: string } | null>(null);
 
-  const converted =
-    rate !== null && !Number.isNaN(amount)
-      ? (amount * rate).toLocaleString(undefined, { maximumFractionDigits: 2 })
-      : "";
+  const pair = `${from}-${to}-${attempt}`;
+  useEffect(() => {
+    if (!to) return;
+    let cancelled = false;
+    getRate(from, to)
+      .then((r) => !cancelled && setResult(r.ok ? { pair, rate: r.data } : { pair, error: r.error }))
+      .catch(() => !cancelled && setResult({ pair, error: "Couldn't get exchange rates right now. Please try again." }));
+    return () => {
+      cancelled = true;
+    };
+  }, [from, to, pair, getRate]);
 
-  // A rate only fits the pair it was fetched for, so clear it when either changes.
-  function changeFrom(v: string) {
-    setFrom(v);
-    setRate(null);
-  }
-  function changeTo(v: string) {
-    setTo(v);
-    setRate(null);
-  }
-
-  async function update() {
-    if (!onUpdateRequest) return;
-    setStatus("loading");
-    setError("");
-    try {
-      const result = await onUpdateRequest(from, to);
-      if (typeof result === "number") setRate(result);
-      setStatus("idle");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Couldn't update rates.");
-      setStatus("error");
-    }
-  }
+  const current = result?.pair === pair ? result : null;
+  const rate = current?.rate;
+  // Small amounts need more decimals: 1 IDR is 0.00006 USD.
+  const show = (n: number) =>
+    n.toLocaleString("en-US", n >= 1 || n === 0 ? { maximumFractionDigits: 2 } : { maximumSignificantDigits: 3 });
+  const converted = rate !== undefined && !Number.isNaN(amount) ? show(amount * rate) : "";
 
   return (
     <div className="mt-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+      <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
           <label htmlFor={`${id}-amount`} className="sr-only">
             Amount
@@ -187,10 +170,10 @@ function CurrencyConverter({
             onChange={(e) => setAmount(parseFloat(e.target.value))}
             min={0}
           />
-          <Select label="From currency" value={from} onChange={changeFrom} options={currencyOptions} />
+          <Select label="From currency" value={from} onChange={setFrom} options={options} />
         </div>
 
-        <div className="hidden items-center justify-center text-muted sm:flex" aria-hidden="true">
+        <div className="text-muted" aria-hidden="true">
           =
         </div>
 
@@ -205,25 +188,30 @@ function CurrencyConverter({
             placeholder="?"
             className="w-28 rounded-xl border border-field bg-sky px-3 py-2 text-navy"
           />
-          <Select label="To currency" value={to} onChange={changeTo} options={currencyOptions} />
+          <Select label="To currency" value={to} onChange={setTo} options={options} />
         </div>
       </div>
 
-      {onUpdateRequest && (
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={update}
-            disabled={status === "loading"}
-            className="inline-flex items-center rounded-2xl bg-ocean px-5 py-2.5 font-semibold text-white disabled:opacity-60 cursor-pointer"
-          >
-            {status === "loading" ? "Updating..." : "Update Rates"}
-          </button>
-          <p aria-live="polite" className="text-sm text-muted">
-            {status === "error" ? error : rate === null ? "Press Update Rates to convert." : ""}
-          </p>
-        </div>
-      )}
+      <div aria-live="polite" className="mt-3 text-sm text-muted">
+        {!to ? (
+          "Choose the currency you'll spend there."
+        ) : current?.error ? (
+          <>
+            {current.error}{" "}
+            <button
+              type="button"
+              onClick={() => setAttempt((n) => n + 1)}
+              className="cursor-pointer font-semibold text-navy underline underline-offset-4"
+            >
+              Try again
+            </button>
+          </>
+        ) : rate === undefined ? (
+          "Getting today's rate..."
+        ) : (
+          `1 ${currencyName(from)} = ${show(rate)} ${currencyName(to)}`
+        )}
+      </div>
     </div>
   );
 }
@@ -247,6 +235,7 @@ function Select({
         onChange={(e) => onChange(e.target.value)}
         className="appearance-none rounded-xl border border-field bg-white px-3 py-2 pr-9 text-navy focus:outline-none focus:ring-2 focus:ring-[#06245C]"
       >
+        {!value && <option value="">Choose</option>}
         {options.map((c) => (
           <option key={c} value={c}>
             {c}
@@ -278,8 +267,8 @@ export default function Insights({
     >
       <h2 className="text-center text-3xl font-semibold text-navy sm:text-5xl">{title}</h2>
 
-      {/* Best time */}
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      {/* Best time and currency: side by side when there is room */}
+      <div className="mt-8 grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
         <Card>
           <div className="flex items-center gap-2">
             <CalendarDaysIcon className="w-6 text-[#06245C]" aria-hidden="true" />
@@ -289,8 +278,28 @@ export default function Insights({
           <p className="mt-2 text-muted">{bestTime.summary}</p>
         </Card>
 
-        {/* Weather */}
-        <Card>
+        {/* Currency of the destination */}
+        {currency && (
+          <Card>
+            <div className="flex items-center gap-2">
+              <BanknotesIcon className="w-6 text-navy" aria-hidden="true" />
+              <h3 className="text-lg font-semibold text-navy">Local Currency</h3>
+            </div>
+            {currency.target && currency.target === (currency.base ?? "USD") ? (
+              <p className="mt-3 text-muted">
+                You&apos;ll spend the {currencyName(currency.target)} ({currency.target}) here, the same currency as the
+                budget below.
+              </p>
+            ) : (
+              <CurrencyConverter {...currency} />
+            )}
+          </Card>
+        )}
+      </div>
+
+      {/* Weather, only when given */}
+      {weather && (
+        <Card className="mt-6">
           <div className="flex items-center gap-2">
             <CloudIcon className="w-6 text-muted" aria-hidden="true" />
             <h3 className="text-lg font-semibold text-navy">{weather.label ?? "Weather"}</h3>
@@ -308,7 +317,7 @@ export default function Insights({
             ))}
           </div>
         </Card>
-      </div>
+      )}
 
       {/* Budget */}
       <Card className="mt-6">
@@ -317,17 +326,6 @@ export default function Insights({
           <h3 className="text-lg font-semibold text-navy">Budget</h3>
         </div>
         <p className="mt-2 text-muted">{budget.summary}</p>
-
-        {currency && (
-          <CurrencyConverter
-            defaultAmount={currency.defaultAmount ?? 1}
-            base={currency.base ?? "USD"}
-            target={currency.target ?? "JPY"}
-            rate={currency.rate ?? null}
-            options={currency.options}
-            onUpdateRequest={currency.onUpdateRequest}
-          />
-        )}
       </Card>
     </section>
   );

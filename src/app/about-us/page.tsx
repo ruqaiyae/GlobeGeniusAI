@@ -25,7 +25,7 @@ const TEAM = [
 const OFFERS = [
   { icon: SparklesIcon, title: "Itineraries made for you", text: "Pick a place and dates, and AI plans each day with real stops and times." },
   { icon: MapIcon, title: "Every stop on a map", text: "See your whole trip at once, or follow it one day at a time." },
-  { icon: SunIcon, title: "Know before you go", text: "Typical weather, the best time to visit and a budget estimate for each trip." },
+  { icon: SunIcon, title: "Know before you go", text: "The best time to visit, a budget estimate and the local currency for each trip." },
   { icon: AdjustmentsHorizontalIcon, title: "Easy to change", text: "Edit the plan yourself, or tell AI what you'd like to be different." },
   { icon: HeartIcon, title: "Saved for later", text: "Keep the trips you love in your free account and come back any time." },
   { icon: ShareIcon, title: "Simple to share", text: "Send one trip by link, or download it as a PDF." },
