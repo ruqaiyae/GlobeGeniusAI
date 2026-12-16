@@ -13,30 +13,17 @@ import { THEMES } from "@/lib/themes";
 
 export default function Landing() {
   return (
-    <div className="max-w-full min-h-screen ">
-      {/* Landing page Body */}
-      <div className="mx-auto w-full max-w-[90%] px-4 sm:px-6 lg:px-8 pt-6 ">
-        <Hero />
-        <DestinationDates />
+    <main>
+      {/* Pale blue opening: headline and search */}
+      <section className="bg-sky pb-9">
+        <div className="mx-auto max-w-7xl px-5 md:px-14">
+          <Hero />
+          <DestinationDates />
+        </div>
+      </section>
 
-        <h1
-          className="
-            flex justify-center mt-40 font-semibold font-montserrat tracking-tight text-coral-text
-            text-xl sm:text-3xl md:text-5xl text-center
-          "
-        >
-          Here&apos;s what we offer
-        </h1>
-
-        <SearchDestinations />
-        <GenerateItineraries />
-        <SaveFavorites />
-        <TripInsights />
-
-        <h2 className="mt-30 text-center md:text-left md:ml-20 text-3xl font-semibold text-coral-text font-montserrat tracking-tight">
-          Trending Destinations
-        </h2>
-
+      <div className="mx-auto max-w-7xl px-5 md:px-14">
+        <h2 className="mt-12 font-montserrat text-3xl font-bold tracking-tight text-navy">Trending Destinations</h2>
         <TrendingCards
           destinations={[
             { name: "Paris", image: "/trending-cards/paris.jpg" },
@@ -56,7 +43,17 @@ export default function Landing() {
 
         {/* Surprise Me button: plans a trip somewhere random */}
         <SurpriseMe />
+
+        <h2 className="mt-16 text-center font-montserrat text-3xl font-bold tracking-tight text-navy md:text-4xl">
+          Here&apos;s what we offer
+        </h2>
+        <div className="mb-20 mt-8 space-y-8">
+          <SearchDestinations />
+          <GenerateItineraries />
+          <SaveFavorites />
+          <TripInsights />
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

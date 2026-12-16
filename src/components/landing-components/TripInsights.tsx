@@ -2,15 +2,15 @@ import Insights from "@/components/Insights";
 
 export default function TripInsights() {
   return (
-    <div className="bg-[#f9f9f9] py-4">
-      <div className="mx-auto px-6">
-        <div className="bg-white rounded-3xl shadow-md p-10 flex flex-col lg:flex-row-reverse items-center gap-10">
+    <div>
+      <div>
+        <div className="rounded-[20px] border border-line bg-white p-6 md:p-10 flex flex-col lg:flex-row-reverse items-center gap-10">
           {/* Right Text Content */}
           <div className="flex-1">
-            <h2 className="font-montserrat text-[#000746] font-semibold text-4xl mb-4">
+            <h2 className="font-montserrat text-navy font-semibold text-3xl md:text-4xl mb-4">
               Essential Trip Insights
             </h2>
-            <p className="text-lg text-gray-700">
+            <p className="text-lg text-muted">
               We take the guesswork out of trip planning with real-time insights
               on weather, budgets, and the best times to explore your
               destination.

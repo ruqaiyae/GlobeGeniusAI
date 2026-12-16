@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import DestinationInput from "../DestinationsInput";
 import { Date } from "../Date";
+import { buttonAccent } from "@/components/ui/ui";
 import { MAX_TRIP_DAYS } from "@/lib/trip-types";
 import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
 
@@ -40,7 +41,7 @@ export default function DestinationDates() {
   }
 
   return (
-    <div className="flex justify-center ">
+    <div>
       {/* search bar */}
 
       <form
@@ -48,7 +49,7 @@ export default function DestinationDates() {
         noValidate
         role="search"
         aria-label="Plan a trip"
-        className="mt-16 flex w-full flex-wrap items-end justify-center gap-4 font-montserrat md:w-auto md:gap-6"
+        className="mt-6 flex w-full flex-col gap-4 rounded-[20px] border border-line bg-white p-5 font-montserrat shadow-[0_12px_32px_rgba(6,36,92,0.12)] lg:mt-0 lg:flex-row lg:flex-wrap lg:items-end lg:px-6"
       >
         {/* destination input*/}
         <DestinationInput
@@ -62,7 +63,7 @@ export default function DestinationDates() {
         />
 
         {/* date input*/}
-        <div className="flex w-full gap-4 sm:w-auto md:gap-6">
+        <div className="flex min-w-0 flex-col gap-4 min-[360px]:flex-row lg:flex-1">
           <Date
             from={from}
             to={to}
@@ -82,14 +83,9 @@ export default function DestinationDates() {
 
         {/* submit button */}
 
-        <div className="flex w-full justify-center md:w-auto md:pl-12">
-          <button
-            type="submit"
-            className="py-2.5 rounded-2xl bg-[#010a46] px-12 font-montserrat text-2xl font-medium text-white shadow-md transition transform hover:-translate-y-1 hover:bg-[#000759] active:translate-y-0 hover:cursor-pointer"
-          >
-            Let’s go!
-          </button>
-        </div>
+        <button type="submit" className={buttonAccent}>
+          Let’s go!
+        </button>
 
         <p id={ERROR_ID} role="alert" className="w-full text-center font-lato text-base text-red-700 empty:hidden">
           {error?.message ?? ""}

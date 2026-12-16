@@ -12,17 +12,17 @@ type DateProps = {
 };
 
 const inputClass =
-  "w-full sm:w-48 rounded-xl border bg-white py-3 px-4 font-montserrat text-lg text-gray-700 focus:border-blue-900 focus:outline-none hover:cursor-pointer";
+  "w-full min-w-0 rounded-xl border bg-white py-3 px-2 font-lato text-base text-navy sm:px-3 sm:text-lg focus:border-ocean focus:outline-none hover:cursor-pointer";
 
 export function Date({ from, to, onFromChange, onToChange, min, invalid = false, errorId }: DateProps) {
-  const border = invalid ? "border-red-700" : "border-gray-300";
+  const border = invalid ? "border-red-700" : "border-field";
   return (
     <>
       {/* from date input */}
 
-      <div className="flex min-w-0 flex-1 flex-col sm:flex-none">
-        <label htmlFor="trip-from" className="mb-1 ml-2 text-gray-700 font-montserrat text-xl font-medium">
-          From:
+      <div className="flex min-w-0 flex-1 flex-col">
+        <label htmlFor="trip-from" className="mb-1 font-montserrat text-sm font-semibold text-navy">
+          From
         </label>
         <input
           id="trip-from"
@@ -39,9 +39,9 @@ export function Date({ from, to, onFromChange, onToChange, min, invalid = false,
 
       {/* to date input*/}
 
-      <div className="flex min-w-0 flex-1 flex-col sm:flex-none">
-        <label htmlFor="trip-to" className="mb-1 ml-2 text-gray-700 font-montserrat text-xl font-medium ">
-          To:
+      <div className="flex min-w-0 flex-1 flex-col">
+        <label htmlFor="trip-to" className="mb-1 font-montserrat text-sm font-semibold text-navy ">
+          To
         </label>
         <input
           id="trip-to"

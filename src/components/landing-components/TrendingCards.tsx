@@ -67,22 +67,22 @@ export default function TrendingCards({
     return () => clearInterval(interval);
   }, [isHovering, hasFocus, step, reduceMotion]);
   return (
-    <div className="flex items-center gap-1 md:gap-4">
+    <div className="-mx-3 flex items-center gap-1 md:-mx-11">
       <button
         type="button"
         onClick={() => scroll("left")}
         aria-label="Scroll trending destinations left"
-        className=" rounded-full p-2 hover:bg-white transition cursor-pointer"
+        className=" rounded-full p-2 hover:bg-sky transition cursor-pointer"
       >
-        <ChevronLeftIcon className="h-6 w-6 text-gray-700" aria-hidden="true" />
+        <ChevronLeftIcon className="h-6 w-6 text-muted" aria-hidden="true" />
       </button>
-      <div className="relative mt-6 w-[90%] mx-auto overflow-hidden">
+      <div className="relative mt-5 min-w-0 flex-1 overflow-hidden">
         {/* Carousel Track */}
         <div
           ref={scrollRef}
           role="list"
           aria-label="Trending destinations"
-          className="flex gap-2 px-4 py-1 scroll-smooth snap-x snap-mandatory md:gap-4 overflow-x-auto no-scrollbar"
+          className="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-1 no-scrollbar lg:gap-5"
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
           onFocus={() => setHasFocus(true)}
@@ -96,25 +96,20 @@ export default function TrendingCards({
               role="listitem"
               href={planUrl({ destinations: [destination.name] })}
               aria-label={`Plan a trip to ${destination.name}`}
-              className="
-              relative h-[200px] md:h-[350px] rounded-[10px] md:rounded-[30px] overflow-hidden flex-shrink-0 group
-              snap-start
-              w-[calc((110%)/3)]
-              md:w-[calc((100%-2.9rem)/5)]
-            "
+              className="group w-[44%] flex-shrink-0 snap-start overflow-hidden rounded-[20px] border border-line bg-white sm:w-[30%] lg:w-[calc((100%-5rem)/5)]"
             >
-              {/* Image */}
-              <Image
-                src={destination.image}
-                alt=""
-                fill
-                sizes="(max-width: 768px) 37vw, 18vw"
-                className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
-              />
-              {/* Text Overlay */}
-              <div className="absolute bottom-4 w-full text-center bg-[#0000005c] text-white font-montserrat text-sm md:text-2xl font-semibold drop-shadow-md">
-                {destination.name}
+              <div className="relative h-44 overflow-hidden md:h-60">
+                <Image
+                  src={destination.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 18vw"
+                  className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
+                />
               </div>
+              <span className="block px-4 py-4 font-montserrat text-lg font-semibold text-navy">
+                {destination.name}
+              </span>
             </Link>
           ))}
         </div>
@@ -124,9 +119,9 @@ export default function TrendingCards({
         type="button"
         onClick={() => scroll("right")}
         aria-label="Scroll trending destinations right"
-        className="rounded-full p-2 hover:bg-white transition cursor-pointer"
+        className="rounded-full p-2 hover:bg-sky transition cursor-pointer"
       >
-        <ChevronRightIcon className="h-6 w-6 text-gray-700" aria-hidden="true" />
+        <ChevronRightIcon className="h-6 w-6 text-muted" aria-hidden="true" />
       </button>
     </div>
   );

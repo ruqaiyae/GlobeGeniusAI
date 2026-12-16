@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { buttonOutline } from "@/components/ui/ui";
 import { planUrl } from "@/lib/trip-helpers";
 
 // Places Surprise Me can pick from: a mix of regions, styles and budgets.
@@ -24,19 +25,11 @@ export default function SurpriseMe() {
   }
 
   return (
-    <div className="flex flex-wrap justify-center pb-24 pt-4">
+    <div className="flex justify-center">
       <button
         type="button"
         onClick={surprise}
-        className="
-          rounded-2xl border-2 border-navy bg-white text-navy
-          px-16 sm:px-20 md:px-40 lg:px-50
-          py-2 sm:py-3
-          text-2xl font-montserrat font-medium
-          hover:bg-gray-100
-          shadow-md transition transform
-          hover:-translate-y-1 active:translate-y-0 hover:cursor-pointer
-        "
+        className={`${buttonOutline} px-10 text-lg`}
       >
         Surprise Me!
       </button>

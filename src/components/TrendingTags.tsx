@@ -3,12 +3,12 @@ import Link from "next/link";
 // Each tag opens the Explore page with destinations that match it.
 export default function TrendingTags({ tags }: { tags: string[] }) {
   return (
-    <ul className="flex flex-wrap justify-center gap-4 md:gap-6 pb-18 pt-18 w-full mx-auto" aria-label="Explore by theme">
+    <ul className="flex flex-wrap justify-center gap-3 md:gap-4 py-10 w-full mx-auto" aria-label="Explore by theme">
       {tags.map((tag) => (
         <li key={tag}>
           <Link
             href={`/explore?tag=${encodeURIComponent(tag)}`}
-            className="block rounded-full border border-gray-400 px-6 md:px-10 py-2 text-coral-text text-lg font-montserrat font-medium hover:bg-gray-200 shadow-md transition transform hover:-translate-y-1 active:translate-y-0 hover:cursor-pointer"
+            className="block rounded-full bg-sky px-5 py-2.5 font-montserrat font-semibold text-ocean transition hover:-translate-y-0.5 hover:bg-line active:translate-y-0 md:px-7 md:text-lg"
           >
             {tag}
           </Link>

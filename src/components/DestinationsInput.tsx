@@ -14,13 +14,13 @@ export default function DestinationInput({
   errorId?: string;
 }) {
   return (
-    <div className="flex w-full flex-col md:w-auto">
-      <label htmlFor="destination" className="mb-1 ml-2 mr-3 text-gray-700 font-montserrat text-xl font-medium">
-        Search Destination:
+    <div className="flex w-full min-w-0 flex-col lg:flex-1">
+      <label htmlFor="destination" className="mb-1 font-montserrat text-sm font-semibold text-navy">
+        Where to?
       </label>
       <div className="relative">
         <MagnifyingGlassIcon
-          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
           aria-hidden="true"
         />
         <input
@@ -34,8 +34,8 @@ export default function DestinationInput({
           onChange={onChange ? (e) => onChange(e.target.value) : undefined}
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? errorId : undefined}
-          className={`w-full md:w-126 rounded-xl border bg-white py-3 pl-10 pr-4 font-montserrat text-black text-lg placeholder-gray-500 focus:border-blue-900 focus:outline-none ${
-            invalid ? "border-red-700" : "border-gray-300"
+          className={`w-full rounded-xl border bg-white py-3 pl-10 pr-4 font-montserrat text-navy text-lg placeholder-muted focus:border-ocean focus:outline-none ${
+            invalid ? "border-red-700" : "border-field"
           }`}
         />
       </div>
