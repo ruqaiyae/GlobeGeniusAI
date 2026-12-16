@@ -12,7 +12,7 @@ const LINKS = [
   { label: "Overview", path: "" },
   { label: "Detailed Itinerary", path: "/itinerary" },
   { label: "Interactive Map", path: "/map" },
-  // Still to come: Explore More ("/explore")
+  { label: "Explore More", path: "/explore" },
 ];
 
 export default function TripSidebar({ basePath }: { basePath: string }) {
