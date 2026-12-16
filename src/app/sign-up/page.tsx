@@ -119,7 +119,7 @@ export default function SignUp() {
   const matches = values.confirm === values.password;
 
   return (
-    <main className="flex min-h-screen items-center justify-center overflow-x-clip py-10 text-[#000746]">
+    <main className="flex min-h-screen items-center justify-center overflow-x-clip py-10 text-navy">
       <div className="w-full max-w-[calc(37.5rem+2.5rem)]">
         <h1 className="text-center font-montserrat text-3xl">Sign up</h1>
 
@@ -186,7 +186,7 @@ export default function SignUp() {
             <button
               type="submit"
               disabled={busy !== null}
-              className="mb-10 cursor-pointer rounded-full bg-[#000746] px-8 py-3 text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="mb-10 cursor-pointer rounded-full bg-ocean px-8 py-3 text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy === "email" ? "Creating account..." : "Create Account"}
             </button>
@@ -194,9 +194,9 @@ export default function SignUp() {
 
           {/* OR section */}
           <div className="flex items-center justify-center">
-            <div className="basis-[40%] h-0 border border-[#000746]" />
+            <div className="basis-[40%] h-0 border border-navy" />
             <p className="basis-[10%]"> OR </p>
-            <div className="basis-[40%] h-0 border border-[#000746]" />
+            <div className="basis-[40%] h-0 border border-navy" />
           </div>
 
           {/* SignUp with Google */}
@@ -251,7 +251,7 @@ function Field({
     <div className="mb-5 grid gap-1 text-left sm:grid-cols-[11rem_1fr] sm:gap-x-5">
       <label htmlFor={id} className="sm:pt-2 sm:text-right">
         {label}
-        {optional && <span className="text-sm text-gray-700"> (optional)</span>}:
+        {optional && <span className="text-sm text-muted"> (optional)</span>}:
       </label>
       <div>
         <div className="relative">
@@ -261,14 +261,14 @@ function Field({
             aria-invalid={!!problem}
             aria-describedby={note ? `${id}-note` : undefined}
             className={`h-11 w-full rounded border bg-white px-3 ${children ? "pr-12" : ""} ${
-              problem ? "border-red-700" : "border-[#000746]"
+              problem ? "border-red-700" : "border-navy"
             }`}
             {...box}
           />
           {children}
         </div>
         {note && (
-          <p id={`${id}-note`} className={`mt-1 text-sm ${problem ? "text-red-700" : "text-gray-700"}`}>
+          <p id={`${id}-note`} className={`mt-1 text-sm ${problem ? "text-red-700" : "text-muted"}`}>
             {note}
           </p>
         )}

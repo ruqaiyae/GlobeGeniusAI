@@ -8,7 +8,7 @@ import { getPhotos } from "@/app/actions/photos";
 import { Date as DateInputs } from "@/components/Date";
 import ExploreCard from "@/components/explore/ExploreCard";
 import InsightsDialog from "@/components/explore/InsightsDialog";
-import { buttonOutline, buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
+import { buttonAccent, buttonOutline, buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
 import { loadExplore, placeName, saveExplore } from "@/lib/explore-store";
 import { THEMES } from "@/lib/themes";
 import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
@@ -141,7 +141,7 @@ export default function ExploreDestinations() {
   return (
     <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-8">
       <PageTitle>{tag || "Explore"}</PageTitle>
-      <p className="mt-3 text-center font-lato text-lg text-gray-700">
+      <p className="mt-3 text-center font-lato text-lg text-muted">
         {tag ? `Places we think you'll love for ${tag.toLowerCase()}.` : "Popular places travellers love."} Tick the
         ones you want to visit, or click a card to learn more.
       </p>
@@ -159,7 +159,7 @@ export default function ExploreDestinations() {
                 href={item.href}
                 aria-current={item.current ? "page" : undefined}
                 className={`block rounded-full border px-4 py-1.5 font-montserrat text-sm font-medium transition ${
-                  item.current ? "border-navy bg-navy text-white" : "border-gray-400 text-navy hover:bg-gray-200"
+                  item.current ? "border-navy bg-ocean text-white" : "border-field text-navy hover:bg-sky"
                 }`}
               >
                 {item.label}
@@ -193,10 +193,10 @@ export default function ExploreDestinations() {
             errorId={FORM_ERROR_ID}
           />
         </div>
-        <button type="submit" className={`${buttonPrimary} px-10 text-xl`}>
+        <button type="submit" className={buttonAccent}>
           Let’s go!
         </button>
-        <p className="w-full text-center font-lato text-gray-700" aria-live="polite">
+        <p className="w-full text-center font-lato text-muted" aria-live="polite">
           {selected.length === 0
             ? `Tick up to ${MAX_DESTINATIONS} places for one trip.`
             : `${selected.length} of ${MAX_DESTINATIONS} picked: ${selected.join("; ")}`}
@@ -213,7 +213,7 @@ export default function ExploreDestinations() {
             <Spinner label={tag ? `Finding places for ${tag}` : "Finding places"} />
             <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
               {Array.from({ length: 6 }, (_, i) => (
-                <li key={i} className="aspect-[4/3] rounded-3xl bg-gray-200 motion-safe:animate-pulse" />
+                <li key={i} className="aspect-[4/3] rounded-3xl bg-sky motion-safe:animate-pulse" />
               ))}
             </ul>
           </>
@@ -254,7 +254,7 @@ export default function ExploreDestinations() {
                   {more.loading ? "Finding more places..." : "View More"}
                 </button>
               )}
-              <p aria-live="polite" className="font-lato text-gray-700">
+              <p aria-live="polite" className="font-lato text-muted">
                 {more.message}
               </p>
             </div>

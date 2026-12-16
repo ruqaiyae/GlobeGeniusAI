@@ -69,7 +69,7 @@ const Card = ({
 }) => (
   <div
     className={[
-      "rounded-2xl bg-white shadow-sm ring-1 ring-black/5",
+      "rounded-2xl bg-white shadow-sm ring-1 ring-line",
       "p-6",
       className,
     ].join(" ")}
@@ -103,7 +103,7 @@ function MiniSparkline({ points }: { points: WeatherPoint[] }) {
 
   return (
     <svg viewBox="0 0 260 80" className="h-20 w-full" aria-hidden="true">
-      <path d={d} fill="none" stroke="#0d1b2a" strokeWidth="2.5" />
+      <path d={d} fill="none" stroke="#06245C" strokeWidth="2.5" />
     </svg>
   );
 }
@@ -182,7 +182,7 @@ function CurrencyConverter({
             id={`${id}-amount`}
             type="number"
             inputMode="decimal"
-            className="w-24 rounded-xl border border-gray-400 bg-white px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0d1b2a]"
+            className="w-24 rounded-xl border border-field bg-white px-3 py-2 text-navy focus:outline-none focus:ring-2 focus:ring-[#06245C]"
             value={Number.isNaN(amount) ? "" : amount}
             onChange={(e) => setAmount(parseFloat(e.target.value))}
             min={0}
@@ -190,7 +190,7 @@ function CurrencyConverter({
           <Select label="From currency" value={from} onChange={changeFrom} options={currencyOptions} />
         </div>
 
-        <div className="hidden items-center justify-center text-gray-700 sm:flex" aria-hidden="true">
+        <div className="hidden items-center justify-center text-muted sm:flex" aria-hidden="true">
           =
         </div>
 
@@ -203,7 +203,7 @@ function CurrencyConverter({
             readOnly
             value={converted}
             placeholder="?"
-            className="w-28 rounded-xl border border-gray-400 bg-gray-50 px-3 py-2 text-gray-900"
+            className="w-28 rounded-xl border border-field bg-sky px-3 py-2 text-navy"
           />
           <Select label="To currency" value={to} onChange={changeTo} options={currencyOptions} />
         </div>
@@ -215,11 +215,11 @@ function CurrencyConverter({
             type="button"
             onClick={update}
             disabled={status === "loading"}
-            className="inline-flex items-center rounded-2xl bg-[#010a46] px-5 py-2.5 font-semibold text-white disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center rounded-2xl bg-ocean px-5 py-2.5 font-semibold text-white disabled:opacity-60 cursor-pointer"
           >
             {status === "loading" ? "Updating..." : "Update Rates"}
           </button>
-          <p aria-live="polite" className="text-sm text-gray-700">
+          <p aria-live="polite" className="text-sm text-muted">
             {status === "error" ? error : rate === null ? "Press Update Rates to convert." : ""}
           </p>
         </div>
@@ -245,7 +245,7 @@ function Select({
         aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none rounded-xl border border-gray-400 bg-white px-3 py-2 pr-9 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0d1b2a]"
+        className="appearance-none rounded-xl border border-field bg-white px-3 py-2 pr-9 text-navy focus:outline-none focus:ring-2 focus:ring-[#06245C]"
       >
         {options.map((c) => (
           <option key={c} value={c}>
@@ -253,7 +253,7 @@ function Select({
           </option>
         ))}
       </select>
-      <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-600" />
+      <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
     </div>
   );
 }
@@ -271,36 +271,36 @@ export default function Insights({
   return (
     <section
       className={[
-        "rounded-xl border-[3px] border-[#0d1b2a] bg-[#f6f8fb] font-montserrat px-4 py-8 sm:px-10 sm:py-10",
+        "rounded-xl border border-line bg-sky font-montserrat px-4 py-8 sm:px-10 sm:py-10",
         className,
       ].join(" ")}
       aria-label={`${title} insights`}
     >
-      <h2 className="text-center text-3xl font-semibold text-coral-text sm:text-5xl">{title}</h2>
+      <h2 className="text-center text-3xl font-semibold text-navy sm:text-5xl">{title}</h2>
 
       {/* Best time */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <Card>
           <div className="flex items-center gap-2">
-            <CalendarDaysIcon className="w-6 text-[#0d1b2a]" aria-hidden="true" />
-            <h3 className="text-lg font-semibold text-gray-900">Best Time to Visit</h3>
+            <CalendarDaysIcon className="w-6 text-[#06245C]" aria-hidden="true" />
+            <h3 className="text-lg font-semibold text-navy">Best Time to Visit</h3>
           </div>
-          <p className="mt-3 text-xl font-semibold text-[#0d1b2a]">{bestTime.range}</p>
-          <p className="mt-2 text-gray-700">{bestTime.summary}</p>
+          <p className="mt-3 text-xl font-semibold text-[#06245C]">{bestTime.range}</p>
+          <p className="mt-2 text-muted">{bestTime.summary}</p>
         </Card>
 
         {/* Weather */}
         <Card>
           <div className="flex items-center gap-2">
-            <CloudIcon className="w-6 text-gray-700" aria-hidden="true" />
-            <h3 className="text-lg font-semibold text-gray-900">{weather.label ?? "Weather"}</h3>
+            <CloudIcon className="w-6 text-muted" aria-hidden="true" />
+            <h3 className="text-lg font-semibold text-navy">{weather.label ?? "Weather"}</h3>
           </div>
           <p className="sr-only">{describeWeather(weather.series, weather.unit)}</p>
           <div className="mt-4">
             <MiniSparkline points={weather.series} />
           </div>
           {/* Month labels under chart */}
-          <div className="mt-1 flex justify-between gap-0.5 text-[10px] text-gray-700 sm:text-xs" aria-hidden="true">
+          <div className="mt-1 flex justify-between gap-0.5 text-[10px] text-muted sm:text-xs" aria-hidden="true">
             {weather.series.map((p) => (
               <span key={p.month} className="whitespace-nowrap">
                 {p.month}
@@ -313,10 +313,10 @@ export default function Insights({
       {/* Budget */}
       <Card className="mt-6">
         <div className="flex items-center gap-2">
-          <CurrencyDollarIcon className="w-6 text-[#0d1b2a]" aria-hidden="true" />
-          <h3 className="text-lg font-semibold text-gray-900">Budget</h3>
+          <CurrencyDollarIcon className="w-6 text-[#06245C]" aria-hidden="true" />
+          <h3 className="text-lg font-semibold text-navy">Budget</h3>
         </div>
-        <p className="mt-2 text-gray-700">{budget.summary}</p>
+        <p className="mt-2 text-muted">{budget.summary}</p>
 
         {currency && (
           <CurrencyConverter

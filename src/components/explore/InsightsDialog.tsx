@@ -30,7 +30,7 @@ const InsightsDialog = forwardRef<
       {destination && (
         <div className="relative">
           <form method="dialog" className="absolute right-3 top-3 z-10">
-            <button className="rounded-full bg-white p-1.5 text-navy shadow hover:bg-gray-100">
+            <button className="rounded-full bg-white p-1.5 text-navy shadow hover:bg-sky">
               <XMarkIcon className="h-6 w-6" aria-hidden="true" />
               <span className="sr-only">Close</span>
             </button>
@@ -43,7 +43,7 @@ const InsightsDialog = forwardRef<
             budgetNote="for a 7 day trip"
             className=""
           />
-          <div className="-mt-4 flex justify-center rounded-b-xl bg-[#f6f8fb] pb-8">
+          <div className="-mt-4 flex justify-center rounded-b-xl bg-sky pb-8">
             <Link
               href={planUrl({
                 destinations: [place],

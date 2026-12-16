@@ -16,9 +16,9 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 pb-20 pt-12 sm:px-8">
       <PageTitle>Privacy Policy</PageTitle>
-      <p className="mt-4 text-center font-lato text-gray-800">Last updated: {LAST_UPDATED}</p>
+      <p className="mt-4 text-center font-lato text-muted">Last updated: {LAST_UPDATED}</p>
 
-      <div className="mt-10 space-y-10 rounded-2xl bg-white p-6 font-lato text-lg text-gray-800 shadow-sm ring-1 ring-black/5 sm:p-10">
+      <div className="mt-10 space-y-10 rounded-2xl bg-white p-6 font-lato text-lg text-muted shadow-sm ring-1 ring-line sm:p-10">
         <Section title="What we collect">
           <ul className="list-disc space-y-2 pl-6">
             <li>

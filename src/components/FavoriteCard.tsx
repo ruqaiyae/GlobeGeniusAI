@@ -40,11 +40,11 @@ export default function FavoriteCard({
   }, [savedOn]);
 
   const buttonClass =
-    "text-[15px] text-black font-medium rounded-md border border-gray-400 px-4 py-1 hover:bg-gray-200 transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-60";
+    "text-[15px] text-navy font-medium rounded-md border border-field px-4 py-1 hover:bg-sky transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
     <article
-      className={`flex w-full max-w-[236px] flex-col overflow-hidden font-montserrat rounded-[16px] bg-white shadow-md ring-1 ring-black/5 ${className}`}
+      className={`flex w-full max-w-[236px] flex-col overflow-hidden font-montserrat rounded-[16px] bg-white shadow-md ring-1 ring-line ${className}`}
     >
       {/* Image */}
       <div className="relative h-[292px] w-full">
@@ -65,13 +65,13 @@ export default function FavoriteCard({
 
       {/* Body */}
       <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
-        <h2 className="text-[20px] font-semibold leading-tight text-black">{title}</h2>
+        <h2 className="text-[20px] font-semibold leading-tight text-navy">{title}</h2>
 
         {/* Tags */}
         <Tags tags={tags} />
 
         {/* Saved on */}
-        <p className="mt-auto pt-4 text-[14px] font-medium text-black">{savedText}</p>
+        <p className="mt-auto pt-4 text-[14px] font-medium text-navy">{savedText}</p>
 
         {/* Buttons */}
         <div className="mt-3 flex items-center justify-between gap-1.5">

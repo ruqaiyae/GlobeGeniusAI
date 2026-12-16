@@ -90,10 +90,10 @@ export default function PlanTrip() {
         />
       </div>
 
-      <p role="status" aria-live="polite" className="font-lato text-lg text-gray-700">
+      <p role="status" aria-live="polite" className="font-lato text-lg text-muted">
         {STEPS[step]}...
       </p>
-      <p className="mt-2 text-sm text-gray-600">This usually takes 5 to 15 seconds.</p>
+      <p className="mt-2 text-sm text-muted">This usually takes 5 to 15 seconds.</p>
     </div>
   );
 }

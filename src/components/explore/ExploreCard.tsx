@@ -32,8 +32,8 @@ export default function ExploreCard({
   return (
     <li className="flex flex-col">
       <div
-        className={`relative aspect-[4/3] overflow-hidden rounded-3xl bg-gray-200 ring-1 transition ${
-          selected ? "ring-4 ring-navy" : "ring-black/15"
+        className={`relative aspect-[4/3] overflow-hidden rounded-3xl bg-sky ring-1 transition ${
+          selected ? "ring-4 ring-navy" : "ring-line"
         }`}
       >
         <button
@@ -55,7 +55,7 @@ export default function ExploreCard({
             <span
               className={`flex h-full w-full items-center justify-center ${photoLoading ? "motion-safe:animate-pulse" : ""}`}
             >
-              <PhotoIcon className="h-12 w-12 text-gray-400" aria-hidden="true" />
+              <PhotoIcon className="h-12 w-12 text-field" aria-hidden="true" />
             </span>
           )}
           <span className="absolute inset-x-0 bottom-4 bg-black/55 py-1 text-center font-montserrat text-xl font-semibold text-white">
@@ -82,7 +82,7 @@ export default function ExploreCard({
         </label>
       </div>
 
-      <p className="mt-2 px-1 font-lato text-gray-800">
+      <p className="mt-2 px-1 font-lato text-muted">
         <span className="font-semibold">{destination.country}.</span> {destination.summary}
       </p>
       {photo && <PhotoCredit photo={photo} className="mt-1 px-1" />}

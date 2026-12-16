@@ -42,16 +42,16 @@ export default function FaqPage() {
       <div className="mt-10 space-y-4">
         {QUESTIONS.map(({ q, a }) => (
           // <details> opens and closes by itself, with the keyboard too
-          <details key={q} className="group rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+          <details key={q} className="group rounded-2xl bg-white shadow-sm ring-1 ring-line">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-montserrat text-lg font-semibold text-navy [&::-webkit-details-marker]:hidden">
               {q}
               <ChevronDownIcon className="h-5 w-5 shrink-0 transition group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <p className="px-5 pb-5 pt-2 font-lato text-lg text-gray-800">{a}</p>
+            <p className="px-5 pb-5 pt-2 font-lato text-lg text-muted">{a}</p>
           </details>
         ))}
       </div>
-      <p className="mt-10 text-center font-lato text-lg text-gray-800">
+      <p className="mt-10 text-center font-lato text-lg text-muted">
         Still have a question?{" "}
         <Link href="/contact-us" className="font-semibold text-navy underline">
           Contact us

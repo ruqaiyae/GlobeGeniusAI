@@ -37,7 +37,7 @@ export default function AboutPage() {
     <main className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-8">
       <section className="grid items-center gap-10 md:grid-cols-[1fr_minmax(0,24rem)] md:gap-14">
         <div>
-          <h1 className="font-montserrat text-4xl font-semibold tracking-tight text-coral-text md:text-5xl">Our Genius</h1>
+          <h1 className="font-montserrat text-4xl font-semibold tracking-tight text-navy md:text-5xl">Our Genius</h1>
           <p className="mt-6 font-lato text-xl leading-relaxed text-navy md:text-2xl md:leading-relaxed">
             To make travel planning simple, inspiring, and accessible for everyone. We&apos;re dedicated to giving
             travelers the tools, insights, and inspiration they need to confidently explore the world and create
@@ -60,10 +60,10 @@ export default function AboutPage() {
         <SectionTitle className="text-center">Our Team</SectionTitle>
         <ul className="mt-8 grid gap-6 sm:grid-cols-3">
           {TEAM.map((person) => (
-            <li key={person.name} className="flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5">
+            <li key={person.name} className="flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-line">
               <span
                 aria-hidden="true"
-                className="flex h-24 w-24 items-center justify-center rounded-full bg-navy font-montserrat text-3xl font-semibold text-white"
+                className="flex h-24 w-24 items-center justify-center rounded-full bg-ocean font-montserrat text-3xl font-semibold text-white"
               >
                 {person.initials}
               </span>
@@ -80,7 +80,7 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-center font-lato text-lg text-gray-800">
+        <p className="mt-6 text-center font-lato text-lg text-muted">
           Started as a team project with GCarolyne and allygreven; completed solo by Ruqaiya Electricwala.
         </p>
       </section>
@@ -89,10 +89,10 @@ export default function AboutPage() {
         <SectionTitle className="text-center">Discover What Globe Genius Offers</SectionTitle>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {OFFERS.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-              <Icon className="h-8 w-8 text-coral-text" aria-hidden="true" />
+            <li key={title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-line">
+              <Icon className="h-8 w-8 text-coral" aria-hidden="true" />
               <h3 className="mt-3 font-montserrat text-lg font-semibold text-navy">{title}</h3>
-              <p className="mt-2 font-lato text-gray-800">{text}</p>
+              <p className="mt-2 font-lato text-muted">{text}</p>
             </li>
           ))}
         </ul>

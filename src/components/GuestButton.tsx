@@ -31,7 +31,7 @@ export default function GuestButton() {
         type="button"
         onClick={continueAsGuest}
         disabled={busy}
-        className="w-35 md:w-50 text-sm md:text-base bg-[#000746] text-white p-3 rounded-full my-5 cursor-pointer disabled:opacity-60"
+        className="w-35 md:w-50 text-sm md:text-base bg-ocean text-white p-3 rounded-full my-5 cursor-pointer disabled:opacity-60"
       >
         {busy ? "Opening demo..." : "Continue as Guest"}
       </button>

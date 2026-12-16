@@ -49,7 +49,7 @@ export default function SignIn() {
   }
 
   return (
-    <div className="min-h-screen flex justify-center items-center text-[#000746]">
+    <div className="min-h-screen flex justify-center items-center text-navy">
       <div>
         <h1 className="font-montserrat text-3xl text-center">Sign in</h1>
 
@@ -59,14 +59,14 @@ export default function SignIn() {
             alt="airplane"
             width={70}
             height={70}
-            className="absolute bottom-5 left-[-35.5px]"
+            className="absolute bottom-5 left-[-35.5px] max-sm:hidden"
           />
           <Image
             src="/airplane.svg"
             alt="airplane"
             width={70}
             height={70}
-            className="rotate-180 absolute top-5 right-[-35.5px]"
+            className="rotate-180 absolute top-5 right-[-35.5px] max-sm:hidden"
           />
           <div className="text-end mt-10 w-[80%] mx-auto">
             <label htmlFor="email">
@@ -76,7 +76,7 @@ export default function SignIn() {
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className=" md:w-90 md:h-10 rounded border border-[#000746] ml-2 md:ml-5 mb-5"
+                className=" md:w-90 md:h-10 rounded border border-navy ml-2 md:ml-5 mb-5"
               />
             </label>
             <label htmlFor="password">
@@ -86,21 +86,21 @@ export default function SignIn() {
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="md:w-90 md:h-10 rounded border border-[#000746] ml-2 md:ml-5 mb-5"
+                className="md:w-90 md:h-10 rounded border border-navy ml-2 md:ml-5 mb-5"
               />
             </label>
           </div>
           <button
             onClick={handleSignIn}
-            className="w-35 md:w-50 text-sm md:text-base bg-[#000746] text-white p-3 rounded-full mb-10 cursor-pointer"
+            className="w-35 md:w-50 text-sm md:text-base bg-ocean text-white p-3 rounded-full mb-10 cursor-pointer"
           >
             Sign In
           </button>
           {/* OR section */}
           <div className="flex items-center justify-center">
-            <div className="basis-[40%] h-0 border border-[#000746]" />
+            <div className="basis-[40%] h-0 border border-navy" />
             <p className="basis-[10%]"> OR </p>
-            <div className="basis-[40%] h-0 border border-[#000746]" />
+            <div className="basis-[40%] h-0 border border-navy" />
           </div>
 
           {/* SignUp with Google */}

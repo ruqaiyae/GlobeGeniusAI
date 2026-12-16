@@ -61,11 +61,11 @@ export default function ItinerariesList() {
   return (
     <main className="mx-auto min-h-[60vh] max-w-4xl px-4 pb-20 pt-10 sm:px-8">
       <PageTitle>Your Itineraries</PageTitle>
-      <p className="mt-3 text-center font-lato text-lg text-gray-800">
+      <p className="mt-3 text-center font-lato text-lg text-muted">
         Every trip you&apos;ve saved, sorted by travel date.
       </p>
       {isDemo && (
-        <p className="mx-auto mt-4 max-w-2xl rounded-xl bg-white px-4 py-3 text-center font-lato text-gray-800 ring-1 ring-black/10">
+        <p className="mx-auto mt-4 max-w-2xl rounded-xl bg-white px-4 py-3 text-center font-lato text-muted ring-1 ring-line">
           You&apos;re using the shared demo account, so other visitors can see trips saved here.{" "}
           <Link href="/sign-up?next=%2Fitineraries" className="font-semibold text-navy underline">
             Create a free account
@@ -85,7 +85,7 @@ export default function ItinerariesList() {
       {status === "ready" && trips.length === 0 && (
         <section className="mx-auto mt-16 max-w-md text-center">
           <h2 className="font-montserrat text-2xl font-semibold text-navy">No Itineraries Yet</h2>
-          <p className="mt-3 font-lato text-lg text-gray-800">Plan a trip and save it, and it will show up here.</p>
+          <p className="mt-3 font-lato text-lg text-muted">Plan a trip and save it, and it will show up here.</p>
           <Link href="/" className={`${buttonPrimary} mt-8`}>
             Plan a trip
           </Link>
@@ -102,7 +102,7 @@ export default function ItinerariesList() {
                 aria-pressed={filter === key}
                 onClick={() => setFilter(key)}
                 className={`cursor-pointer rounded-full border border-navy px-3 py-2 font-montserrat text-sm font-medium transition sm:px-5 sm:text-base ${
-                  filter === key ? "bg-navy text-white" : "bg-white text-navy hover:bg-gray-100"
+                  filter === key ? "bg-ocean text-white" : "bg-white text-navy hover:bg-sky"
                 }`}
               >
                 {FILTERS[key]} ({lists[key].length})
@@ -111,7 +111,7 @@ export default function ItinerariesList() {
           </div>
 
           {shown.length === 0 ? (
-            <p role="status" className="mt-12 text-center font-lato text-lg text-gray-800">
+            <p role="status" className="mt-12 text-center font-lato text-lg text-muted">
               {filter === "past" ? "No past trips yet." : "No upcoming trips. Time to plan one!"}
             </p>
           ) : (
@@ -141,9 +141,9 @@ function TripRow({ saved, onSharedChange }: { saved: SavedTrip; onSharedChange: 
   const dayCount = `${trip.days.length} ${trip.days.length === 1 ? "day" : "days"}`;
 
   return (
-    <li className="grid gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 sm:grid-cols-[160px_1fr] sm:gap-6">
+    <li className="grid gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-line sm:grid-cols-[160px_1fr] sm:gap-6">
       <div>
-        <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-gray-200 sm:aspect-[4/3]">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-sky sm:aspect-[4/3]">
           {photo ? (
             <Image
               src={photo.url}
@@ -155,20 +155,20 @@ function TripRow({ saved, onSharedChange }: { saved: SavedTrip; onSharedChange: 
             />
           ) : (
             <span className="flex h-full items-center justify-center">
-              <PhotoIcon className="h-10 w-10 text-gray-400" aria-hidden="true" />
+              <PhotoIcon className="h-10 w-10 text-field" aria-hidden="true" />
             </span>
           )}
         </div>
         {photo && <PhotoCredit photo={photo} className="mt-1" />}
       </div>
       <div className="flex flex-col items-start">
-        <h2 className="font-montserrat text-xl font-semibold text-black">{trip.title}</h2>
-        <p className="mt-1 font-lato text-gray-800">
+        <h2 className="font-montserrat text-xl font-semibold text-navy">{trip.title}</h2>
+        <p className="mt-1 font-lato text-muted">
           {dates} · {dayCount}
         </p>
         <p
           className={`mt-2 rounded-full px-3 py-1 font-lato text-sm font-bold ${
-            shared ? "bg-green-100 text-green-900" : "bg-gray-200 text-gray-800"
+            shared ? "bg-green-100 text-green-900" : "bg-sky text-muted"
           }`}
         >
           {shared ? "Shared by link" : "Private"}

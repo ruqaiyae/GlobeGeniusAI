@@ -83,7 +83,7 @@ export default function FavoritesList() {
       <PageTitle>Your Travel Wishlist</PageTitle>
 
       {isDemo && (
-        <p className="mx-auto mt-4 max-w-2xl rounded-xl bg-white px-4 py-3 text-center font-lato text-gray-800 ring-1 ring-black/10">
+        <p className="mx-auto mt-4 max-w-2xl rounded-xl bg-white px-4 py-3 text-center font-lato text-muted ring-1 ring-line">
           You&apos;re using the shared demo account, so other visitors can see trips saved here. The
           sample trips come back if they&apos;re removed.{" "}
           <Link href="/sign-up?next=%2Ffavorites" className="font-semibold text-navy underline">
@@ -104,7 +104,7 @@ export default function FavoritesList() {
       {status === "ready" && trips.length === 0 && (
         <section className="mx-auto mt-16 max-w-md text-center">
           <h2 className="font-montserrat text-2xl font-semibold text-navy">No Favorites Yet!</h2>
-          <p className="mt-3 font-lato text-lg text-gray-800">Start exploring and save itineraries you love.</p>
+          <p className="mt-3 font-lato text-lg text-muted">Start exploring and save itineraries you love.</p>
           <Link href="/explore" className={`${buttonPrimary} mt-8`}>
             Explore Destinations
           </Link>
@@ -120,7 +120,7 @@ export default function FavoritesList() {
                 Search Destinations
               </label>
               <MagnifyingGlassIcon
-                className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+                className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
                 aria-hidden="true"
               />
               <input
@@ -129,18 +129,18 @@ export default function FavoritesList() {
                 placeholder="Search Destinations"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 bg-white py-2.5 pl-10 pr-4 font-montserrat text-black placeholder-gray-500 focus:border-blue-900 focus:outline-none"
+                className="w-full rounded-xl border border-field bg-white py-2.5 pl-10 pr-4 font-montserrat text-navy placeholder-muted focus:border-ocean focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
-              <label htmlFor="favorites-sort" className="font-montserrat font-medium text-gray-800">
+              <label htmlFor="favorites-sort" className="font-montserrat font-medium text-muted">
                 Sort by
               </label>
               <select
                 id="favorites-sort"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="rounded-xl border border-gray-300 bg-white px-3 py-2.5 font-montserrat text-black focus:border-blue-900 focus:outline-none"
+                className="rounded-xl border border-field bg-white px-3 py-2.5 font-montserrat text-navy focus:border-ocean focus:outline-none"
               >
                 {Object.entries(SORTS).map(([key, s]) => (
                   <option key={key} value={key}>
@@ -151,13 +151,13 @@ export default function FavoritesList() {
             </div>
           </div>
 
-          <p aria-live="polite" className="mt-4 min-h-6 font-lato text-gray-700">
+          <p aria-live="polite" className="mt-4 min-h-6 font-lato text-muted">
             {notice ||
               (search ? `${shown.length} of ${trips.length} trips match "${search}".` : `${trips.length} saved trips.`)}
           </p>
 
           {shown.length === 0 ? (
-            <p className="mt-10 text-center font-lato text-lg text-gray-800">
+            <p className="mt-10 text-center font-lato text-lg text-muted">
               No saved trips match your search.{" "}
               <button type="button" onClick={() => setSearch("")} className="font-semibold text-navy underline">
                 Clear search
