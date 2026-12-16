@@ -66,6 +66,7 @@ export function Header() {
               href="/favorites"
               className="p-2 rounded-full transition-colors"
               title="Favorites"
+              aria-label="Favorites"
             >
               <FontAwesomeIcon
                 icon={heartIcon}
@@ -94,6 +95,7 @@ export function Header() {
               href="/favorites"
               className="p-2 rounded-full transition-colors"
               title="Favorites"
+              aria-label="Favorites"
             >
               <FontAwesomeIcon
                 icon={heartIcon}

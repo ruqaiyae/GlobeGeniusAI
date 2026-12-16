@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function GenerateItineraries() {
   return (
     <div>
@@ -17,10 +19,13 @@ export default function GenerateItineraries() {
           {/* Left Image Content */}
           <div className="flex-1 flex justify-center">
             <div className="w-full max-w-md">
-              <img
+              <Image
                 src="/temp-itinerary.png"
-                alt="temp itinerary of Paris"
-                className="rounded-xl"
+                alt="An example trip: 3 days in Paris, with a plan and photo for each day"
+                width={1046}
+                height={1404}
+                sizes="(max-width: 640px) 90vw, 448px"
+                className="h-auto w-full rounded-xl"
               />
             </div>
           </div>

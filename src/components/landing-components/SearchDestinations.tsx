@@ -17,20 +17,11 @@ export default function SearchDestinations() {
               exploring new ideas, we&apos;ll help you discover the perfect
               places to visit.
             </p>
-
-            {/* Mobile-only image */}
-            <div className="mt-6 block lg:hidden">
-              <img
-                src="/mobile-version/search.png"
-                alt="Search Destinations"
-                className="w-full rounded-3xl object-cover"
-              />
-            </div>
           </div>
 
-          {/* Right Column Content - Desktop */}
-          <div className="flex-1 flex justify-center font-montserrat hidden lg:flex">
-            <div className="relative flex items-center justify-center w-full min-h-[600px]">
+          {/* Picture made of real cards, drawn smaller on phones. inert: for show only */}
+          <div inert aria-hidden="true" className="flex flex-1 justify-center font-montserrat [zoom:0.58] sm:[zoom:0.9] lg:[zoom:1]">
+            <div className="relative flex items-center justify-center w-[480px] lg:w-full min-h-[600px]">
               {/* Center magnifying glass icon */}
               <MagnifyingGlassIcon className="w-40 text-line" />
 

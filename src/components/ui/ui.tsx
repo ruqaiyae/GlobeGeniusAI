@@ -31,19 +31,27 @@ export function SectionTitle({ children, className = "" }: { children: ReactNode
   );
 }
 
-/** Error box with an optional "Try again" button. Announced to screen readers. */
+/**
+ * Error box with an optional "Try again" button. Announced to screen readers.
+ * `page` is for when it fills the whole page, so the page still has a main heading.
+ */
 export function ErrorMessage({
   message,
+  title = "Something went wrong",
+  page = false,
   onRetry,
   children,
 }: {
   message: string;
+  title?: string;
+  page?: boolean;
   onRetry?: () => void;
   children?: ReactNode;
 }) {
+  const Title = page ? "h1" : "p";
   return (
     <div role="alert" className="mx-auto max-w-xl rounded-2xl bg-white p-6 text-center shadow-md ring-1 ring-line">
-      <p className="font-montserrat text-lg font-semibold text-navy">Something went wrong</p>
+      <Title className="font-montserrat text-lg font-semibold text-navy">{title}</Title>
       <p className="mt-2 text-muted">{message}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         {onRetry && (

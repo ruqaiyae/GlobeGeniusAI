@@ -2,8 +2,8 @@ import Landing from './Landing';
 
 export default function Home() {
   return (
-    <main>
+    <div>
       <Landing />
-    </main>
+    </div>
   );
 }

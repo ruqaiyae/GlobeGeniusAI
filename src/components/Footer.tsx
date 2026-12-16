@@ -29,9 +29,9 @@ export function Footer() {
                 user ? "md:col-span-3" : "md:col-span-4"
               }`}
             >
-              <h3 className="font-semibold block text-navy mb-2 font-montserrat">
+              <h2 className="font-semibold block text-navy mb-2 font-montserrat">
                 Quick Links
-              </h3>
+              </h2>
               <Link
                 href="/"
                 className="hover:underline block text-navy font-montserrat text-sm"
@@ -58,9 +58,9 @@ export function Footer() {
                 user ? "md:col-span-3" : "md:col-span-4"
               }`}
             >
-              <h3 className="font-semibold block mb-2 text-navy font-montserrat ">
+              <h2 className="font-semibold block mb-2 text-navy font-montserrat ">
                 About GlobeGenius
-              </h3>
+              </h2>
               <div className="text-center">
                 <Link
                   href="/about-us"
@@ -84,9 +84,9 @@ export function Footer() {
             </div>
             {user && (
               <div className="text-center order-3 sm:order-3 md:order-3 md:col-span-3 my-auto">
-                <h3 className="font-semibold block mb-2 text-navy font-montserrat ">
+                <h2 className="font-semibold block mb-2 text-navy font-montserrat ">
                   Your Journey
-                </h3>
+                </h2>
                 <Link
                   href="/itineraries"
                   className="hover:underline block text-navy font-montserrat text-sm"
@@ -128,7 +128,7 @@ export function Footer() {
           </Link> */}
         </div>
         <p className="text-muted text-xs font-montserrat font-semibold">
-          @2025 GlobeGenius
+          © {new Date().getFullYear()} GlobeGenius
         </p>
       </div>
     </>

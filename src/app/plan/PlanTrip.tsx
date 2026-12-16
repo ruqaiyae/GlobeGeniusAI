@@ -27,7 +27,7 @@ export default function PlanTrip() {
 
   if (request.destinations.length === 0) {
     return (
-      <ErrorMessage message="No destination was chosen. Search for a place to start planning.">
+      <ErrorMessage page title="Where would you like to go?" message="No destination was chosen. Search for a place to start planning.">
         <Link href="/" className={buttonOutline}>
           Back to search
         </Link>
@@ -79,7 +79,7 @@ function Planning({ request }: { request: TripRequest }) {
 
   if (error) {
     return (
-      <ErrorMessage message={error} onRetry={() => void plan()}>
+      <ErrorMessage page message={error} onRetry={() => void plan()}>
         <Link href="/" className={buttonOutline}>
           Change my search
         </Link>

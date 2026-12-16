@@ -59,6 +59,12 @@ export default function TripShell({ children }: { children: ReactNode }) {
     void load();
   }, [load]);
 
+  // Name the browser tab after the trip.
+  const title = stored?.trip.title;
+  useEffect(() => {
+    if (title) document.title = `${title} | Globe Genius`;
+  }, [title]);
+
   // Fetch any photos the trip does not have yet (new trips have none, and
   // ones that couldn't be found last time are worth another try).
   useEffect(() => {
@@ -137,6 +143,7 @@ export default function TripShell({ children }: { children: ReactNode }) {
     return (
       <main className="min-h-[60vh] px-4 py-16">
         <ErrorMessage
+          page
           message={
             status === "error"
               ? error

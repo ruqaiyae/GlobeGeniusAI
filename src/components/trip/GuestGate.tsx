@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, type MouseEvent } from "react";
+import { forwardRef, useId, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowDownTrayIcon, BookmarkIcon, LockClosedIcon, ShareIcon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -9,6 +9,7 @@ import { ArrowDownTrayIcon, BookmarkIcon, LockClosedIcon, ShareIcon, XMarkIcon }
 // who are signed out when they try to save, share or download.
 // A native <dialog> gives us focus trapping and Escape-to-close for free.
 const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) {
+  const titleId = useId(); // a page can hold more than one of these
   const pathname = usePathname();
   const next = encodeURIComponent(pathname);
 
@@ -20,7 +21,7 @@ const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) 
   return (
     <dialog
       ref={ref}
-      aria-labelledby="guest-gate-title"
+      aria-labelledby={titleId}
       onClick={closeOnBackdrop}
       className="m-0 ml-auto h-full max-h-full w-full max-w-md bg-white p-0 shadow-2xl backdrop:bg-black/40 sm:rounded-l-2xl"
     >
@@ -32,7 +33,7 @@ const GuestGate = forwardRef<HTMLDialogElement>(function GuestGate(_props, ref) 
           </button>
         </form>
 
-        <h2 id="guest-gate-title" className="mt-6 flex items-start gap-3 font-montserrat text-3xl font-semibold text-navy">
+        <h2 id={titleId} className="mt-6 flex items-start gap-3 font-montserrat text-3xl font-semibold text-navy">
           <LockClosedIcon className="mt-1 h-8 w-8 shrink-0" aria-hidden="true" />
           Unlock complete access
         </h2>

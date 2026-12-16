@@ -91,26 +91,30 @@ export default function TrendingCards({
           }}
         >
           {destinations.map((destination) => (
-            <Link
+            <div
               key={destination.name}
               role="listitem"
-              href={planUrl({ destinations: [destination.name] })}
-              aria-label={`Plan a trip to ${destination.name}`}
-              className="group w-[44%] flex-shrink-0 snap-start overflow-hidden rounded-[20px] border border-line bg-white sm:w-[30%] lg:w-[calc((100%-5rem)/5)]"
+              className="w-[44%] flex-shrink-0 snap-start sm:w-[30%] lg:w-[calc((100%-5rem)/5)]"
             >
-              <div className="relative h-44 overflow-hidden md:h-60">
-                <Image
-                  src={destination.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 18vw"
-                  className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
-                />
-              </div>
-              <span className="block px-4 py-4 font-montserrat text-lg font-semibold text-navy">
-                {destination.name}
-              </span>
-            </Link>
+              <Link
+                href={planUrl({ destinations: [destination.name] })}
+                aria-label={`Plan a trip to ${destination.name}`}
+                className="group block overflow-hidden rounded-[20px] border border-line bg-white"
+              >
+                <div className="relative h-44 overflow-hidden md:h-60">
+                  <Image
+                    src={destination.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 18vw"
+                    className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
+                  />
+                </div>
+                <span className="block px-4 py-4 font-montserrat text-lg font-semibold text-navy">
+                  {destination.name}
+                </span>
+              </Link>
+            </div>
           ))}
         </div>
       </div>

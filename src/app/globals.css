@@ -50,6 +50,11 @@ body {
   box-sizing: border-box;
 }
 
+/* Text boxes grow with what's typed, in browsers that support it */
+textarea {
+  field-sizing: content;
+}
+
 /* Shown while map pictures load (Leaflet's own colour is grey) */
 .leaflet-container {
   background: #E7F4FD !important;

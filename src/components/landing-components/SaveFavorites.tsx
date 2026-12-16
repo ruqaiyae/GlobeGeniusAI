@@ -15,24 +15,15 @@ export default function SaveFavorites() {
               easily build your bucket list and come back when you&apos;re ready
               to plan.
             </p>
-
-            {/* Mobile-only image */}
-            <div className="mt-6 block lg:hidden">
-              <img
-                src="/mobile-version/favorites.png"
-                alt="Save to Favorites"
-                className="w-full rounded-3xl object-cover shadow-md"
-              />
-            </div>
           </div>
 
-          {/* Right Content - Desktop */}
-          <div className="flex-1 flex justify-center mt-4 mb-14 hidden lg:flex">
+          {/* Example cards, drawn smaller on phones. inert: for show only */}
+          <div inert aria-hidden="true" className="mt-4 mb-14 flex w-[540px] justify-start [zoom:0.52] sm:[zoom:0.9] lg:w-auto lg:flex-1 lg:justify-center lg:[zoom:1]">
             {/* Favorites Card */}
             <div
               className="
-                relative mx-auto 
-                w-[315px] sm:w-[360px] lg:w-[420px]
+                relative ml-6 lg:mx-auto
+                w-[360px] lg:w-[420px]
                 group
               "
             >

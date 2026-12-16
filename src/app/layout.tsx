@@ -23,11 +23,20 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${fontVariables} antialiased`}>
         <AuthProvider>
+          {/* Lets keyboard users jump past the menu. Shows only when focused. */}
+          <a
+            href="#content"
+            className="sr-only rounded-full bg-ocean px-5 py-2 font-montserrat text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:px-5 focus:py-2"
+          >
+            Skip to content
+          </a>
           {/* Menus are left out of printed pages and PDFs */}
           <div className="print:hidden">
             <Header />
           </div>
-          {children}
+          <div id="content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
           <div className="print:hidden">
             <Footer />
           </div>
