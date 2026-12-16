@@ -15,6 +15,7 @@ import {
 } from "firebase/firestore";
 import { db } from "@/firebase/config";
 import type { StoredTrip } from "./trip-store";
+import type { Trip } from "./trip-types";
 
 export type SavedTrip = StoredTrip & {
   id: string;
@@ -49,6 +50,11 @@ export async function saveTrip(userId: string, stored: StoredTrip): Promise<stri
 /** Turns a trip's link on or off. Only the owner may (see firestore.rules). */
 export async function setTripShared(userId: string, tripId: string, shared: boolean): Promise<void> {
   await updateDoc(doc(tripsOf(userId), tripId), { shared });
+}
+
+/** Replaces a saved trip with its edited version. */
+export async function updateTrip(userId: string, tripId: string, trip: Trip): Promise<void> {
+  await updateDoc(doc(tripsOf(userId), tripId), { title: trip.title, trip: plain(trip) });
 }
 
 /** All of a user's saved trips, newest first. Only the owner may list them. */

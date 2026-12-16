@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo } from "react";
 import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
 import type { LatLngTuple } from "leaflet";
+import { hasLocation } from "@/lib/trip-helpers";
 import type { Trip } from "@/lib/trip-types";
 
 // The free OpenStreetMap map with a navy dot for each stop, joined
@@ -14,7 +15,7 @@ export default function LeafletMap({ trip }: { trip: Trip }) {
   const stops = useMemo(
     () =>
       trip.days.flatMap((day) =>
-        day.stops.map((stop) => ({ ...stop, day: day.dayNumber, position: [stop.lat, stop.lng] as LatLngTuple })),
+        day.stops.filter(hasLocation).map((stop) => ({ ...stop, day: day.dayNumber, position: [stop.lat, stop.lng] as LatLngTuple })),
       ),
     [trip],
   );

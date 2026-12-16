@@ -9,9 +9,10 @@
 //
 // Sample trips live in src/data/demo-trips.json. Whenever the demo account
 // signs in or opens Favorites, any sample a visitor deleted is put back.
+// Samples a visitor edited go back to the original at the next guest sign-in.
 // Trips visitors save themselves are left alone.
 import { signInWithCustomToken, type User } from "firebase/auth";
-import { doc, getDoc, setDoc, Timestamp } from "firebase/firestore";
+import { doc, getDoc, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getDemoPass } from "@/app/actions/demo";
 import { auth, db } from "@/firebase/config";
 import { DEMO_UID } from "./demo-uid";
@@ -35,22 +36,29 @@ export async function signInDemo(): Promise<void> {
   const { user } = await signInWithCustomToken(auth, pass.data);
   // Already signed in at this point, so a hiccup here shouldn't keep the
   // visitor out. Opening Favorites tries again.
-  await restoreDemoTrips(user).catch((err) => console.error("[demo] restore failed", err));
+  await restoreDemoTrips(user, { undoEdits: true }).catch((err) => console.error("[demo] restore failed", err));
 }
 
 /**
  * Re-adds any sample trip that is missing. Each sample has a fixed id
- * (e.g. "sample-paris"), so this only ever creates the ones that are gone
- * and never touches trips visitors saved.
+ * (e.g. "sample-paris"), so this never touches trips visitors saved.
+ * undoEdits also puts the original text back in samples someone changed. It
+ * is only used at sign-in, so a guest's own edits last while they look around.
  */
-export async function restoreDemoTrips(user: User): Promise<void> {
+export async function restoreDemoTrips(user: User, { undoEdits = false } = {}): Promise<void> {
   if (!isDemoUser(user)) return;
   // Loaded only when needed, so other visitors never download the samples.
   const samples = (await import("@/data/demo-trips.json")).default as unknown as SampleTrip[];
   await Promise.all(
     samples.map(async (sample) => {
       const ref = doc(db, "users", user.uid, "trips", sample.id);
-      if ((await getDoc(ref)).exists()) return;
+      const current = await getDoc(ref);
+      if (current.exists()) {
+        if (undoEdits && !sameContent(current.data().trip, sample.trip)) {
+          await updateDoc(ref, { title: sample.trip.title, trip: sample.trip });
+        }
+        return;
+      }
       await setDoc(ref, {
         ownerId: user.uid,
         title: sample.trip.title,
@@ -61,6 +69,17 @@ export async function restoreDemoTrips(user: User): Promise<void> {
         photos: sample.photos,
       });
     }),
+  );
+}
+
+/** Compares two values, ignoring the order of their fields (Firestore sorts them). */
+function sameContent(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((k) => sameContent((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]))
   );
 }
 

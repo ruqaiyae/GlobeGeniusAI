@@ -1,24 +1,65 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import { useTrip } from "@/components/trip/TripContext";
+import EditItinerary from "@/components/trip/EditItinerary";
 import TripPhoto from "@/components/trip/TripPhoto";
 import SaveTripButton from "@/components/trip/SaveTripButton";
 import ShareTripButton from "@/components/trip/ShareTripButton";
 import Tags from "@/components/Tags";
-import { PageTitle } from "@/components/ui/ui";
+import { buttonPrimary, PageTitle } from "@/components/ui/ui";
 import { formatDay } from "@/lib/trip-helpers";
 
 // Figma ItineraryPage-1: "Your AI-Crafted Journey", every day hour by hour.
 export default function TripItineraryPage() {
-  const { stored, photosLoading } = useTrip();
+  const { stored, photosLoading, isOwner } = useTrip();
   const { trip, photos } = stored;
+  const [editing, setEditing] = useState(false);
+  const [notice, setNotice] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const wasEditing = useRef(false);
+
+  // After editing, bring the reader (and the keyboard) back to the top.
+  useEffect(() => {
+    if (wasEditing.current && !editing) heading.current?.focus();
+    wasEditing.current = editing;
+  }, [editing]);
+
+  function startEditing() {
+    setNotice("");
+    setEditing(true);
+  }
+
+  if (editing && isOwner) {
+    return (
+      <article className="mx-auto max-w-6xl">
+        <PageTitle>Your AI-Crafted Journey</PageTitle>
+        <EditItinerary
+          onDone={(message) => {
+            setNotice(message);
+            setEditing(false);
+          }}
+        />
+      </article>
+    );
+  }
 
   return (
     <article className="mx-auto max-w-6xl">
       <PageTitle>Your AI-Crafted Journey</PageTitle>
 
       <header className="mt-10">
-        <h2 className="font-montserrat text-2xl font-semibold text-black md:text-4xl">{trip.title}</h2>
+        <p role="status" className="mb-6 rounded-xl bg-green-50 p-4 font-lato text-green-900 empty:hidden">
+          {notice}
+        </p>
+        <h2
+          ref={heading}
+          tabIndex={-1}
+          className="scroll-mt-40 font-montserrat text-2xl font-semibold text-black outline-none md:text-4xl"
+        >
+          {trip.title}
+        </h2>
         <Tags tags={trip.tags} />
         <p className="mt-5 font-montserrat text-lg leading-relaxed text-black">{trip.summary}</p>
       </header>
@@ -49,6 +90,7 @@ export default function TripItineraryPage() {
 
                 {/* Stops, each with its activities */}
                 <div className="border-l-2 border-gray-800 pl-5">
+                  {day.stops.length === 0 && <p className="font-lato text-gray-700">Nothing planned yet.</p>}
                   {day.stops.map((stop, i) => (
                     <div key={`${stop.place}-${i}`} className={i > 0 ? "mt-4" : ""}>
                       <h4 className="font-lato font-bold text-black">{stop.place}</h4>
@@ -77,6 +119,13 @@ export default function TripItineraryPage() {
       </ol>
 
       <div className="mt-12 flex flex-wrap justify-center gap-4">
+        {/* Asking the AI to edit will join this button as a second choice (Figma ItineraryPage-2) */}
+        {isOwner && (
+          <button type="button" onClick={startEditing} className={`${buttonPrimary} w-full max-w-xs`}>
+            <PencilSquareIcon className="h-5 w-5" aria-hidden="true" />
+            Tweak This Trip
+          </button>
+        )}
         <ShareTripButton className="w-full max-w-xs" />
         <SaveTripButton className="w-full max-w-xs" />
       </div>

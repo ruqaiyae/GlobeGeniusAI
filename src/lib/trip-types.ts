@@ -10,8 +10,9 @@ export type Activity = { time: string; description: string };
 
 export type Stop = {
   place: string;
-  lat: number;
-  lng: number;
+  // null when someone added the stop by hand and the map search couldn't find it
+  lat: number | null;
+  lng: number | null;
   activities: Activity[];
 };
 

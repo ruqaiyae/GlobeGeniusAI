@@ -1,5 +1,5 @@
 // Small helpers shared by several pages.
-import type { Trip, TripRequest } from "./trip-types";
+import type { Stop, Trip, TripRequest } from "./trip-types";
 
 /** Link to the planning page, e.g. /plan?d=Paris&from=2026-03-01&to=2026-03-04 */
 export function planUrl(request: TripRequest): string {
@@ -19,6 +19,11 @@ export function requestFromParams(params: URLSearchParams): TripRequest {
     endDate: params.get("to") || undefined,
     tag: params.get("tag") || undefined,
   };
+}
+
+/** True when a stop can be shown on the map. */
+export function hasLocation(stop: Stop): stop is Stop & { lat: number; lng: number } {
+  return stop.lat !== null && stop.lng !== null;
 }
 
 /** Every photo search a trip needs, without duplicates. */

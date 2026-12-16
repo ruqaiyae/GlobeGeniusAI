@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { hasLocation } from "@/lib/trip-helpers";
 import type { Trip } from "@/lib/trip-types";
 
 // Leaflet needs the browser's `window`, so the real map only loads in the
@@ -11,7 +12,7 @@ const LeafletMap = dynamic(() => import("./LeafletMap"), {
 });
 
 export default function TripMap({ trip, className = "" }: { trip: Trip; className?: string }) {
-  const stopCount = trip.days.reduce((n, d) => n + d.stops.length, 0);
+  const stopCount = trip.days.reduce((n, d) => n + d.stops.filter(hasLocation).length, 0);
   return (
     <div
       role="region"

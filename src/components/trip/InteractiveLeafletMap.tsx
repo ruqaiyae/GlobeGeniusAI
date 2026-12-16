@@ -4,13 +4,14 @@ import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo } from "react";
 import { divIcon, type LatLngTuple } from "leaflet";
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
+import { hasLocation } from "@/lib/trip-helpers";
 import type { Highlight, Stop, Trip } from "@/lib/trip-types";
 
 // The big map on the Interactive Map page. Unlike the small Overview map,
 // its stops are numbered buttons: click one, or Tab to it and press Enter,
 // to see what's planned there.
 
-type MapStop = Stop & { day: number; number: number };
+type MapStop = Stop & { lat: number; lng: number; day: number; number: number };
 
 export type PickedHighlight = {
   highlight: Highlight;
@@ -30,7 +31,7 @@ export default function InteractiveLeafletMap({
     () =>
       trip.days
         .filter((d) => day === null || d.dayNumber === day)
-        .flatMap((d) => d.stops.map((stop) => ({ ...stop, day: d.dayNumber })))
+        .flatMap((d) => d.stops.filter(hasLocation).map((stop) => ({ ...stop, day: d.dayNumber })))
         .map((stop, i) => ({ ...stop, number: i + 1 })),
     [trip, day],
   );

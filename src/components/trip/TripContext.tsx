@@ -2,6 +2,7 @@
 
 import { createContext, useContext } from "react";
 import type { StoredTrip } from "@/lib/trip-store";
+import type { Trip } from "@/lib/trip-types";
 
 // Shared by every trip page (Overview, Detailed Itinerary, ...), so the trip
 // is loaded once by TripShell and each page just reads it.
@@ -16,6 +17,7 @@ export type TripContextValue = {
   photosLoading: boolean;
   isOwner: boolean; // true for local trips and for the owner of a saved trip
   markSaved: (savedAs: { ownerId: string; tripId: string }) => void;
+  saveEdits: (trip: Trip) => Promise<string | null>; // a message if it failed, null if saved
 };
 
 export const TripContext = createContext<TripContextValue | null>(null);

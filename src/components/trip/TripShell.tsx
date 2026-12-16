@@ -6,8 +6,9 @@ import { useParams } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { getPhotos } from "@/app/actions/photos";
 import { loadLocalTrip, updateLocalTrip, type StoredTrip } from "@/lib/trip-store";
-import { describeDbError, getTrip } from "@/lib/trips-db";
+import { describeDbError, getTrip, updateTrip } from "@/lib/trips-db";
 import { photoQueriesFor } from "@/lib/trip-helpers";
+import type { Trip } from "@/lib/trip-types";
 import { buttonOutline, buttonPrimary, ErrorMessage, Spinner } from "@/components/ui/ui";
 import { TripContext, type TripSource } from "./TripContext";
 import TripSidebar from "./TripSidebar";
@@ -92,6 +93,37 @@ export default function TripShell({ children }: { children: ReactNode }) {
     [source],
   );
 
+  // Saves an edited trip wherever it lives: Firestore, this browser tab, or both.
+  const savedAs = stored?.savedAs;
+  const saveEdits = useCallback(
+    async (trip: Trip): Promise<string | null> => {
+      const inMyFavorites = !!savedAs && savedAs.ownerId === user?.uid;
+      if (source.kind === "saved" && !inMyFavorites) {
+        return "Please sign in again to save your changes to this trip.";
+      }
+      // A fresh trip that was also saved has two copies; keep them the same.
+      let copy = inMyFavorites ? savedAs : undefined;
+      if (copy) {
+        try {
+          await updateTrip(copy.ownerId, copy.tripId, trip);
+        } catch (err) {
+          console.error("[edit]", err);
+          const gone = (err as { code?: string })?.code === "not-found";
+          if (source.kind === "saved" || !gone) {
+            return gone
+              ? "This trip was removed from Favorites, so it can't be changed any more."
+              : "Couldn't save your changes. Please check your connection and try again.";
+          }
+          copy = undefined; // removed from Favorites, but still open in this tab
+        }
+      }
+      setStored((s) => (s ? { ...s, trip, savedAs: copy } : s));
+      if (source.kind === "local") updateLocalTrip(source.id, { trip, savedAs: copy });
+      return null;
+    },
+    [source, savedAs, user],
+  );
+
   if (status === "loading") {
     return (
       <main className="min-h-[60vh] px-4 py-16">
@@ -124,7 +156,7 @@ export default function TripShell({ children }: { children: ReactNode }) {
   const isOwner = source.kind === "local" || user?.uid === source.ownerId;
 
   return (
-    <TripContext.Provider value={{ stored, source, basePath, photosLoading, isOwner, markSaved }}>
+    <TripContext.Provider value={{ stored, source, basePath, photosLoading, isOwner, markSaved, saveEdits }}>
       <div className="relative flex min-h-[70vh]">
         <TripSidebar basePath={basePath} />
         <main id="trip-content" className="min-w-0 flex-1 px-4 pb-16 pt-16 sm:px-8 lg:px-12 lg:pt-8">
