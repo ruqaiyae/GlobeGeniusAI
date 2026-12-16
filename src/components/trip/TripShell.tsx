@@ -159,7 +159,7 @@ export default function TripShell({ children }: { children: ReactNode }) {
     <TripContext.Provider value={{ stored, source, basePath, photosLoading, isOwner, markSaved, saveEdits }}>
       <div className="relative flex min-h-[70vh]">
         <TripSidebar basePath={basePath} />
-        <main id="trip-content" className="min-w-0 flex-1 px-4 pb-16 pt-16 sm:px-8 lg:px-12 lg:pt-8">
+        <main id="trip-content" className="min-w-0 flex-1 px-4 pb-16 pt-16 sm:px-8 lg:px-12 lg:pt-8 print:p-0">
           {children}
         </main>
       </div>

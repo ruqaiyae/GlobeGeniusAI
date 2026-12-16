@@ -35,9 +35,14 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${montserrat.variable} ${lato.variable} antialiased `}>
         <AuthProvider>
-          <Header />
+          {/* Menus are left out of printed pages and PDFs */}
+          <div className="print:hidden">
+            <Header />
+          </div>
           {children}
-          <Footer />
+          <div className="print:hidden">
+            <Footer />
+          </div>
         </AuthProvider>
       </body>
     </html>

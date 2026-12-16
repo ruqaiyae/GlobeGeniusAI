@@ -49,3 +49,13 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* PDFs and printed pages: white paper with a comfortable margin */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff;
+  }
+}

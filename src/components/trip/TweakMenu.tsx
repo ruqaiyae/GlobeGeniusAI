@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronUpIcon, PencilSquareIcon, SparklesIcon } from "@heroicons/react/24/outline";
 import { buttonPrimary } from "@/components/ui/ui";
+import { useDismiss } from "@/hooks/useDismiss";
 
 // Figma ItineraryPage-2: "Tweak This Trip" opens two choices above the button.
 export default function TweakMenu({
@@ -18,24 +19,7 @@ export default function TweakMenu({
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
-  // Close on Escape, or on a click anywhere else
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    const onClick = (e: MouseEvent) => {
-      if (!box.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("click", onClick);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onClick);
-    };
-  }, [open]);
+  useDismiss(open, () => setOpen(false), box, button);
 
   const choice =
     "flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-left font-montserrat font-medium text-navy hover:bg-gray-100";

@@ -3,8 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { CheckIcon } from "@heroicons/react/24/solid";
-import { useAuth } from "@/hooks/useAuth";
-import { describeDbError, saveTrip } from "@/lib/trips-db";
+import { useSaveTrip } from "@/hooks/useSaveTrip";
 import { buttonOutline, buttonPrimary } from "@/components/ui/ui";
 import { useTrip } from "./TripContext";
 import GuestGate from "./GuestGate";
@@ -13,14 +12,12 @@ import GuestGate from "./GuestGate";
 // Signed-out visitors see the "Unlock complete access" panel. Guest (demo)
 // accounts can save too; their trips stay with that guest account.
 export default function SaveTripButton({ className = "" }: { className?: string }) {
-  const { stored, isOwner, markSaved } = useTrip();
-  const { user, loading } = useAuth();
+  const { isOwner } = useTrip();
+  const { save, saved, saving, signedIn, authLoading } = useSaveTrip();
   const gate = useRef<HTMLDialogElement>(null);
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  // Already in this person's own favorites (not just the trip owner's)
-  if (user && stored.savedAs?.ownerId === user.uid) {
+  if (saved) {
     return (
       <Link href="/favorites" className={`${buttonOutline} ${className}`}>
         <CheckIcon className="h-5 w-5" aria-hidden="true" />
@@ -29,29 +26,19 @@ export default function SaveTripButton({ className = "" }: { className?: string 
     );
   }
 
-  async function save() {
-    if (loading) return;
-    if (!user) {
+  async function onSave() {
+    if (authLoading) return;
+    if (!signedIn) {
       gate.current?.showModal();
       return;
     }
-    setSaving(true);
     setError("");
-    try {
-      // Someone else's shared trip is saved as the viewer's own copy.
-      const { trip, request, photos, createdAt } = stored;
-      const tripId = await saveTrip(user.uid, { trip, request, photos, createdAt });
-      markSaved({ ownerId: user.uid, tripId });
-    } catch (err) {
-      setError(describeDbError(err));
-    } finally {
-      setSaving(false);
-    }
+    setError((await save()) ?? "");
   }
 
   return (
     <div className={className}>
-      <button type="button" onClick={save} disabled={saving} className={`${buttonPrimary} w-full`}>
+      <button type="button" onClick={onSave} disabled={saving} className={`${buttonPrimary} w-full`}>
         {saving ? "Saving..." : isOwner ? "Save for later" : "Save a copy"}
       </button>
       {error && (

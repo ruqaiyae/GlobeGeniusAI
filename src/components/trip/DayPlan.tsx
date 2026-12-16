@@ -7,7 +7,7 @@ export default function DayPlan({ day, idPrefix = "day" }: { day: TripDay; idPre
   return (
     <section
       aria-labelledby={`${idPrefix}-${day.dayNumber}`}
-      className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:grid sm:grid-cols-[120px_1fr] sm:gap-6 sm:p-8"
+      className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 print:border print:border-gray-300 print:p-5 print:shadow-none print:ring-0 sm:grid sm:grid-cols-[120px_1fr] sm:gap-6 sm:p-8"
     >
       {/* Day number and date */}
       <header className="mb-4 sm:mb-0 sm:text-right">
