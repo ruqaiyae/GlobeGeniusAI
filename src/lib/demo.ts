@@ -16,6 +16,7 @@ import { doc, getDoc, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 import { getDemoPass } from "@/app/actions/demo";
 import { auth, db } from "@/firebase/config";
 import { DEMO_UID } from "./demo-uid";
+import { sameContent } from "./trip-helpers";
 import type { PhotoMap } from "./trip-store";
 import type { Trip, TripRequest } from "./trip-types";
 
@@ -69,17 +70,6 @@ export async function restoreDemoTrips(user: User, { undoEdits = false } = {}): 
         photos: sample.photos,
       });
     }),
-  );
-}
-
-/** Compares two values, ignoring the order of their fields (Firestore sorts them). */
-function sameContent(a: unknown, b: unknown): boolean {
-  if (a === b) return true;
-  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
-  const keys = Object.keys(a);
-  return (
-    keys.length === Object.keys(b).length &&
-    keys.every((k) => sameContent((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]))
   );
 }
 

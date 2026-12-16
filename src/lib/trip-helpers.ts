@@ -84,3 +84,14 @@ export function checkTripDates(from: string, to: string, maxDays: number): strin
   if (days > maxDays) return `Trips can be up to ${maxDays} days long. Please pick a shorter range.`;
   return null;
 }
+
+/** Compares two values, ignoring the order of their fields (Firestore sorts them). */
+export function sameContent(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((k) => sameContent((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]))
+  );
+}

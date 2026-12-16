@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ChevronDownIcon, ChevronUpIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { locatePlace, type LatLng } from "@/app/actions/locate";
 import { buttonOutline, buttonPrimary } from "@/components/ui/ui";
+import { useLeaveWarning } from "@/hooks/useLeaveWarning";
 import { formatDay } from "@/lib/trip-helpers";
 import type { Activity, Stop, Trip, TripDay } from "@/lib/trip-types";
 import { useTrip } from "./TripContext";
@@ -72,24 +73,7 @@ export default function EditItinerary({ onDone }: { onDone: (message: string) =>
     focusNext.current = null;
   }, [draft]);
 
-  // Warn before unsaved changes are lost by closing the tab or following a link.
-  useEffect(() => {
-    if (!dirty) return;
-    const onClose = (e: BeforeUnloadEvent) => e.preventDefault();
-    const onLink = (e: MouseEvent) => {
-      const link = e.target instanceof Element ? e.target.closest("a[href]") : null;
-      if (!link || link.getAttribute("target") === "_blank") return;
-      if (window.confirm("Leave without saving your changes?")) return;
-      e.preventDefault();
-      e.stopPropagation();
-    };
-    window.addEventListener("beforeunload", onClose);
-    window.addEventListener("click", onLink, true);
-    return () => {
-      window.removeEventListener("beforeunload", onClose);
-      window.removeEventListener("click", onLink, true);
-    };
-  }, [dirty]);
+  useLeaveWarning(dirty);
 
   function change(next: (d: Draft) => Draft) {
     setDirty(true);

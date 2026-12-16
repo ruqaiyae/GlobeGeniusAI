@@ -126,6 +126,41 @@ const insightsProperties = {
   },
 };
 
+const daySchema = {
+  type: "object",
+  properties: {
+    dayNumber: { type: "integer" },
+    date: { type: ["string", "null"] },
+    title: str,
+    summary: str,
+    imageQuery: str,
+    stops: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          place: str,
+          lat: num,
+          lng: num,
+          activities: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                time: { type: "string", description: '24 hour "HH:MM"' },
+                description: str,
+              },
+              required: ["time", "description"],
+            },
+          },
+        },
+        required: ["place", "lat", "lng", "activities"],
+      },
+    },
+  },
+  required: ["dayNumber", "date", "title", "summary", "imageQuery", "stops"],
+};
+
 export const tripJsonSchema = {
   type: "object",
   properties: {
@@ -137,40 +172,7 @@ export const tripJsonSchema = {
     ...insightsProperties,
     days: {
       type: "array",
-      items: {
-        type: "object",
-        properties: {
-          dayNumber: { type: "integer" },
-          date: { type: ["string", "null"] },
-          title: str,
-          summary: str,
-          imageQuery: str,
-          stops: {
-            type: "array",
-            items: {
-              type: "object",
-              properties: {
-                place: str,
-                lat: num,
-                lng: num,
-                activities: {
-                  type: "array",
-                  items: {
-                    type: "object",
-                    properties: {
-                      time: { type: "string", description: '24 hour "HH:MM"' },
-                      description: str,
-                    },
-                    required: ["time", "description"],
-                  },
-                },
-              },
-              required: ["place", "lat", "lng", "activities"],
-            },
-          },
-        },
-        required: ["dayNumber", "date", "title", "summary", "imageQuery", "stops"],
-      },
+      items: daySchema,
     },
     highlights: {
       type: "array",
@@ -193,6 +195,18 @@ export const tripJsonSchema = {
     "title", "summary", "destinations", "tags", "heroImageQuery",
     "bestTime", "weather", "budget", "days", "highlights", "nearby",
   ],
+};
+
+// What the AI may change when someone asks it to edit a trip.
+export const tripEditJsonSchema = {
+  type: "object",
+  properties: {
+    reply: { type: "string", description: "1 to 3 friendly sentences to the traveller" },
+    title: { type: "string", description: "Only when the trip title has to change" },
+    summary: { type: "string", description: "Only when the trip summary has to change" },
+    days: { type: "array", description: "Only the days that change, each one complete", items: daySchema },
+  },
+  required: ["reply", "days"],
 };
 
 export const exploreJsonSchema = {
@@ -277,30 +291,48 @@ function parseInsights(o: Record<string, unknown>): TripInsights {
   };
 }
 
+function parseDay(raw: unknown, maxStops: number, maxActivities: number): TripDay {
+  const day = obj(raw, "day");
+  return {
+    dayNumber: number(day.dayNumber, "day number"),
+    date: typeof day.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.date) ? day.date : null,
+    title: text(day.title, "day title", 120),
+    summary: text(day.summary, "day summary", 400),
+    imageQuery: text(day.imageQuery, "image query", 80),
+    stops: list(day.stops, "stops", maxStops).map((s) => {
+      const stop = obj(s, "stop");
+      return {
+        place: text(stop.place, "place", 120),
+        lat: lat(stop.lat),
+        lng: lng(stop.lng),
+        activities: list(stop.activities, "activities", maxActivities).map((a) => {
+          const act = obj(a, "activity");
+          return { time: text(act.time, "time", 5), description: text(act.description, "activity", 400) };
+        }),
+      };
+    }),
+  };
+}
+
+/** Checks the AI's answer to an edit request. */
+export function parseTripEdit(raw: unknown) {
+  const o = obj(raw, "edit");
+  const optional = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? cleanText(v).slice(0, max) : null);
+  return {
+    reply: text(o.reply, "reply", 800),
+    title: optional(o.title, 120),
+    summary: optional(o.summary, 800),
+    // Days edited by hand can be fuller than the ones the AI plans.
+    days: list(o.days, "days", MAX_TRIP_DAYS).map((d) => parseDay(d, 15, 12)),
+  };
+}
+
 export function parseTrip(raw: unknown): Trip {
   const o = obj(raw, "trip");
-  const days = list(o.days, "days", MAX_TRIP_DAYS).map((d, i) => {
-    const day = obj(d, "day");
-    return {
-      dayNumber: i + 1,
-      date: typeof day.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.date) ? day.date : null,
-      title: text(day.title, "day title", 80),
-      summary: text(day.summary, "day summary", 300),
-      imageQuery: text(day.imageQuery, "image query", 80),
-      stops: list(day.stops, "stops", 6).map((s) => {
-        const stop = obj(s, "stop");
-        return {
-          place: text(stop.place, "place", 80),
-          lat: lat(stop.lat),
-          lng: lng(stop.lng),
-          activities: list(stop.activities, "activities", 8).map((a) => {
-            const act = obj(a, "activity");
-            return { time: text(act.time, "time", 5), description: text(act.description, "activity", 200) };
-          }),
-        };
-      }),
-    };
-  });
+  const days = list(o.days, "days", MAX_TRIP_DAYS).map((d, i) => ({
+    ...parseDay(d, 6, 8),
+    dayNumber: i + 1,
+  }));
   if (days.length === 0) throw new InvalidShape("No days in itinerary");
 
   return {
