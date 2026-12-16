@@ -6,7 +6,7 @@ import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from
 import type { LatLngTuple } from "leaflet";
 import type { Trip } from "@/lib/trip-types";
 
-// The free OpenStreetMap map with a numbered navy dot for each stop, joined
+// The free OpenStreetMap map with a navy dot for each stop, joined
 // in travel order. Circle markers avoid Leaflet's image icons, which break
 // in bundled apps.
 export default function LeafletMap({ trip }: { trip: Trip }) {

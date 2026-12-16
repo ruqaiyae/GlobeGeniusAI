@@ -11,7 +11,8 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 const LINKS = [
   { label: "Overview", path: "" },
   { label: "Detailed Itinerary", path: "/itinerary" },
-  // Phase 3 adds: Interactive Map ("/map") and Explore More ("/explore")
+  { label: "Interactive Map", path: "/map" },
+  // Still to come: Explore More ("/explore")
 ];
 
 export default function TripSidebar({ basePath }: { basePath: string }) {
