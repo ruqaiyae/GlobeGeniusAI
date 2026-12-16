@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F7F9FC;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #06245C;
 }
 
 @theme inline {
@@ -14,15 +14,14 @@
   --font-montserrat: var(--font-montserrat-ext), var(--font-montserrat-vi), var(--font-montserrat);
   --font-lato: var(--font-lato-ext), var(--font-lato);
 
-  /* Figma colour palette (Colors page) */
-  --color-navy: #000746;        /* Midnight Navy */
-  --color-coral: #FF6F61;       /* Coral Orange: borders and decoration */
-  --color-pearl: #F7F9FC;       /* Pearl White: page background */
-  --color-charcoal: #565454;    /* Dark Gray: header, footer, sidebar */
-  /* Figma's coral is too light for readable text on the pale background
-     (about 2.6:1). This deeper coral reaches about 4:1, enough for large
-     headings. Change this one value to switch every coral heading. */
-  --color-coral-text: #D9483B;
+  /* Clear Sky colour palette. Change a colour here to change it everywhere. */
+  --color-navy: #06245C;        /* headings, icons and outlines */
+  --color-ocean: #0B4DA2;       /* buttons, links and the selected tab */
+  --color-sky: #E7F4FD;         /* pale blue panels, footer and tags */
+  --color-line: #C4DFF2;        /* thin borders around cards */
+  --color-field: #6B93B8;       /* borders of boxes people type in */
+  --color-muted: #465775;       /* everyday text */
+  --color-coral: #C73E31;       /* the main "Let's go!" button and small accents */
 }
 
 body {
@@ -34,7 +33,7 @@ body {
 
 /* A clear outline for keyboard users on every focusable element */
 :focus-visible {
-  outline: 3px solid #000746;
+  outline: 3px solid #0B4DA2;
   outline-offset: 2px;
 }
 
@@ -49,6 +48,11 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+/* Shown while map pictures load (Leaflet's own colour is grey) */
+.leaflet-container {
+  background: #E7F4FD !important;
 }
 
 /* PDFs and printed pages: white paper with a comfortable margin */
