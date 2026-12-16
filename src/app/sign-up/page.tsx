@@ -148,7 +148,6 @@ export default function SignUp() {
               required
               autoComplete="username"
               maxLength={50}
-              hint="Shown in your account menu, unless you add your name."
               {...input("username")}
             />
             <Field label="Email" required type="email" autoComplete="email" {...input("email")} />
