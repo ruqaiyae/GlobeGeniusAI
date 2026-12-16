@@ -1,31 +1,107 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import DestinationInput from "../DestinationsInput";
 import { Date } from "../Date";
+import { buttonAccent } from "@/components/ui/ui";
+import { MAX_TRIP_DAYS } from "@/lib/trip-types";
+import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
+
+const ERROR_ID = "search-error";
+/**
+ * Checks the search before leaving the page, so mistakes show right here.
+ * The dates are required. The server checks again.
+ */
+function checkSearch(destination: string, from: string, to: string) {
+  if (!destination.trim()) return { field: "destination", message: "Please enter a city or country." } as const;
+  const dateProblem = checkTripDates(from, to, MAX_TRIP_DAYS);
+  return dateProblem ? ({ field: "dates", message: dateProblem } as const) : null;
+}
 
 export default function DestinationDates() {
+  const router = useRouter();
+  const [destination, setDestination] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [error, setError] = useState<{ field: "destination" | "dates"; message: string } | null>(null);
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const problem = checkSearch(destination, from, to);
+    setError(problem);
+    if (problem) {
+      // Move keyboard focus to the field that needs fixing.
+      document.getElementById(problem.field === "destination" ? "destination" : "trip-from")?.focus();
+      return;
+    }
+    router.push(
+      planUrl({ destinations: [destination.trim()], startDate: from, endDate: to }),
+    );
+  }
+
   return (
-    <div className="flex justify-center ">
+    <div>
       {/* search bar */}
 
       <form
-        onSubmit={(e) => e.preventDefault()}
-        className="mt-16 flex flex-wrap items-end gap-6 font-montserrat"
+        onSubmit={submit}
+        noValidate
+        role="search"
+        aria-label="Plan a trip"
+        className="mt-6 flex w-full flex-col gap-4 rounded-[20px] border border-line bg-white p-5 font-montserrat shadow-[0_12px_32px_rgba(6,36,92,0.12)] lg:mt-0 lg:flex-row lg:flex-wrap lg:items-end lg:px-6"
       >
         {/* destination input*/}
-        <DestinationInput />
+        <DestinationInput
+          value={destination}
+          onChange={(v) => {
+            setDestination(v);
+            if (error?.field === "destination") setError(null);
+          }}
+          invalid={error?.field === "destination"}
+          errorId={ERROR_ID}
+        />
 
         {/* date input*/}
-        <Date />
+        <div className="flex min-w-0 flex-col gap-4 min-[360px]:flex-row lg:flex-1">
+          <Date
+            from={from}
+            to={to}
+            min={todayIso()}
+            onFromChange={(v) => {
+              setFrom(v);
+              if (error?.field === "dates") setError(null);
+            }}
+            onToChange={(v) => {
+              setTo(v);
+              if (error?.field === "dates") setError(null);
+            }}
+            invalid={error?.field === "dates"}
+            errorId={ERROR_ID}
+          />
+        </div>
 
         {/* submit button */}
 
-        <div className="flex pl-12">
-          <button
-            type="submit"
-            className="py-2.5 rounded-2xl bg-[#010a46] px-12 font-montserrat text-2xl font-medium text-white shadow-md transition transform hover:-translate-y-1 hover:bg-[#000759] active:translate-y-0 hover:cursor-pointer"
-          >
-            Let’s go!
-          </button>
-        </div>
+        <button type="submit" className={buttonAccent}>
+          Let’s go!
+        </button>
+
+        <p id={ERROR_ID} role="alert" className="w-full text-center font-lato text-base text-red-700 empty:hidden">
+          {error?.message ?? ""}
+        </p>
+        {error?.field === "dates" && !from && !to && (
+          <p className="w-full text-center font-lato text-base text-muted">
+            Not sure how long to go for?{" "}
+            <Link
+              href={planUrl({ destinations: [destination.trim()] })}
+              className="font-semibold text-navy underline underline-offset-4"
+            >
+              See the ideal length for {destination.trim()}
+            </Link>
+          </p>
+        )}
       </form>
     </div>
   );

@@ -1,14 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   CalendarDaysIcon,
+  BanknotesIcon,
   CloudIcon,
   CurrencyDollarIcon,
   ChevronDownIcon,
 } from "@heroicons/react/24/outline";
+import { currencyName } from "@/lib/currencies";
+import type { ActionResult } from "@/lib/trip-types";
 
-type WeatherPoint = { month: string; value: number }; // e.g., temp or index per month (Jan–Dec)
+type WeatherPoint = { month: string; value: number }; // e.g., temp or index per month (Jan to Dec)
 
 type InsightsProps = {
   /** ex. "Paris, France" */
@@ -21,11 +24,14 @@ type InsightsProps = {
     summary: string;
   };
 
-  weather: {
+  /** optional: leave it out to hide the chart */
+  weather?: {
     /** 12 points, Jan..Dec */
     series: WeatherPoint[];
     /** optional label shown on the card header (default: "Weather") */
     label?: string;
+    /** optional unit for the screen reader summary, e.g. "°C" */
+    unit?: string;
   };
 
   budget: {
@@ -33,20 +39,18 @@ type InsightsProps = {
     summary: string; // e.g., "The trip may range from x USD to y USD."
   };
 
-  /** Currency section inputs (kept super-flexible for future API wiring) */
+  /** Currency section inputs */
   currency?: {
-    /** default amount in the input (client can control via key to reset) */
+    /** default amount in the input */
     defaultAmount?: number;
     /** 3-letter ISO for base, e.g. "USD" */
     base?: string;
-    /** 3-letter ISO for target, e.g. "JPY" */
+    /** 3-letter ISO for target, e.g. "JPY". Empty lets the visitor choose. */
     target?: string;
-    /** latest known conversion rate (base -> target). If missing, we show "—" until Update */
-    rate?: number | null;
     /** list of selectable codes. If omitted we fall back to a small sensible list. */
     options?: string[];
-    /** Called when the user clicks "Update Rates" (you can fetch from OpenAI/any API) */
-    onUpdateRequest?: (base: string, target: string) => void | Promise<void>;
+    /** Looks up how much 1 unit of `from` is worth in `to`. */
+    getRate: (from: string, to: string) => Promise<ActionResult<number>>;
   };
 
   /** optional className to let you position the component anywhere */
@@ -64,7 +68,7 @@ const Card = ({
 }) => (
   <div
     className={[
-      "rounded-2xl bg-white shadow-sm ring-1 ring-black/5",
+      "rounded-2xl bg-white shadow-sm ring-1 ring-line",
       "p-6",
       className,
     ].join(" ")}
@@ -88,7 +92,7 @@ function MiniSparkline({ points }: { points: WeatherPoint[] }) {
     const path = points
       .map((p, i) => {
         const x = i * step;
-        const y = height - norm(p.value) * height;
+        const y = height - norm(p.value) * (height - 8) - 4;
         return `${i === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`;
       })
       .join(" ");
@@ -97,76 +101,128 @@ function MiniSparkline({ points }: { points: WeatherPoint[] }) {
   }, [points]);
 
   return (
-    <svg viewBox="0 0 260 80" className="w-full h-20">
-      <path d={d} fill="none" stroke="#0d1b2a" strokeWidth="2.5" />
+    <svg viewBox="0 0 260 80" className="h-20 w-full" aria-hidden="true">
+      <path d={d} fill="none" stroke="#06245C" strokeWidth="2.5" />
     </svg>
   );
 }
 
+/** One sentence describing the chart, for screen readers. */
+function describeWeather(points: WeatherPoint[], unit = "") {
+  if (points.length === 0) return "No weather data.";
+  const warmest = points.reduce((a, b) => (b.value > a.value ? b : a));
+  const coolest = points.reduce((a, b) => (b.value < a.value ? b : a));
+  return `Typical highs range from ${coolest.value}${unit} in ${coolest.month} to ${warmest.value}${unit} in ${warmest.month}.`;
+}
+
 /* ------------------------------ Currency functionality ----------------------------- */
 
+const DEFAULT_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CAD", "AUD"];
+
+// Converts as soon as it opens, and again whenever a currency changes.
 function CurrencyConverter({
   defaultAmount = 1,
   base = "USD",
-  target = "JPY",
-  rate = null,
-  options,
-  onUpdateRequest,
+  target = "",
+  options = DEFAULT_CURRENCIES,
+  getRate,
 }: NonNullable<InsightsProps["currency"]>) {
-  const currencyOptions = options ?? ["USD", "EUR", "GBP", "JPY", "CAD", "AUD"];
-
+  const id = useId();
   const [amount, setAmount] = useState<number>(defaultAmount);
   const [from, setFrom] = useState(base);
   const [to, setTo] = useState(target);
+  const [attempt, setAttempt] = useState(0); // goes up when "Try again" is pressed
+  // Remembers which pair a rate belongs to, so an old one is never shown.
+  const [result, setResult] = useState<{ pair: string; rate?: number; error?: string } | null>(null);
 
-  const converted =
-    rate && !Number.isNaN(amount) ? (amount * rate).toLocaleString() : "—";
+  const pair = `${from}-${to}-${attempt}`;
+  useEffect(() => {
+    if (!to) return;
+    let cancelled = false;
+    getRate(from, to)
+      .then((r) => !cancelled && setResult(r.ok ? { pair, rate: r.data } : { pair, error: r.error }))
+      .catch(() => !cancelled && setResult({ pair, error: "Couldn't get exchange rates right now. Please try again." }));
+    return () => {
+      cancelled = true;
+    };
+  }, [from, to, pair, getRate]);
+
+  const current = result?.pair === pair ? result : null;
+  const rate = current?.rate;
+  // Small amounts need more decimals: 1 IDR is 0.00006 USD.
+  const show = (n: number) =>
+    n.toLocaleString("en-US", n >= 1 || n === 0 ? { maximumFractionDigits: 2 } : { maximumSignificantDigits: 3 });
+  const converted = rate !== undefined && !Number.isNaN(amount) ? show(amount * rate) : "";
 
   return (
-    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-      <div className="flex items-center gap-2">
-        <input
-          type="number"
-          inputMode="decimal"
-          className="w-20 rounded-xl border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0d1b2a]"
-          value={amount}
-          onChange={(e) => setAmount(parseFloat(e.target.value))}
-          min={0}
-        />
-        <Select value={from} onChange={setFrom} options={currencyOptions} />
+    <div className="mt-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-2">
+          <label htmlFor={`${id}-amount`} className="sr-only">
+            Amount
+          </label>
+          <input
+            id={`${id}-amount`}
+            type="number"
+            inputMode="decimal"
+            className="w-24 rounded-xl border border-field bg-white px-3 py-2 text-navy focus:outline-none focus:ring-2 focus:ring-[#06245C]"
+            value={Number.isNaN(amount) ? "" : amount}
+            onChange={(e) => setAmount(parseFloat(e.target.value))}
+            min={0}
+          />
+          <Select label="From currency" value={from} onChange={setFrom} options={options} />
+        </div>
+
+        <div className="text-muted" aria-hidden="true">
+          =
+        </div>
+
+        <div className="flex items-center gap-2">
+          <label htmlFor={`${id}-result`} className="sr-only">
+            Converted amount
+          </label>
+          <input
+            id={`${id}-result`}
+            readOnly
+            value={converted}
+            placeholder="?"
+            className="w-28 rounded-xl border border-field bg-sky px-3 py-2 text-navy"
+          />
+          <Select label="To currency" value={to} onChange={setTo} options={options} />
+        </div>
       </div>
 
-      <div className="hidden sm:flex items-center justify-center text-gray-600">
-        =
-      </div>
-
-      <div className="flex items-center gap-2">
-        <input
-          readOnly
-          value={converted}
-          className="w-28 rounded-xl border border-gray-300 bg-gray-50 px-3 py-2 text-gray-900"
-        />
-        <Select value={to} onChange={setTo} options={currencyOptions} />
-      </div>
-
-      <div className="sm:col-span-3">
-        <button
-          type="button"
-          onClick={() => onUpdateRequest?.(from, to)}
-          className="mt-3 ml-66 inline-flex items-center rounded-2xl bg-[#010a46] px-5 py-2.5 text-white font-semibold"
-        >
-          Update Rates
-        </button>
+      <div aria-live="polite" className="mt-3 text-sm text-muted">
+        {!to ? (
+          "Choose the currency you'll spend there."
+        ) : current?.error ? (
+          <>
+            {current.error}{" "}
+            <button
+              type="button"
+              onClick={() => setAttempt((n) => n + 1)}
+              className="cursor-pointer font-semibold text-navy underline underline-offset-4"
+            >
+              Try again
+            </button>
+          </>
+        ) : rate === undefined ? (
+          "Getting today's rate..."
+        ) : (
+          `1 ${currencyName(from)} = ${show(rate)} ${currencyName(to)}`
+        )}
       </div>
     </div>
   );
 }
 
 function Select({
+  label,
   value,
   onChange,
   options,
 }: {
+  label: string;
   value: string;
   onChange: (v: string) => void;
   options: string[];
@@ -174,17 +230,19 @@ function Select({
   return (
     <div className="relative">
       <select
+        aria-label={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none rounded-xl border border-gray-300 bg-white px-3 py-2 pr-9 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0d1b2a]"
+        className="appearance-none rounded-xl border border-field bg-white px-3 py-2 pr-9 text-navy focus:outline-none focus:ring-2 focus:ring-[#06245C]"
       >
+        {!value && <option value="">Choose</option>}
         {options.map((c) => (
           <option key={c} value={c}>
             {c}
           </option>
         ))}
       </select>
-      <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+      <ChevronDownIcon className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
     </div>
   );
 }
@@ -202,84 +260,72 @@ export default function Insights({
   return (
     <section
       className={[
-        "rounded-xl border-[3px] border-[#0d1b2a] bg-[#f6f8fb] font-montserrat px-6 py-10 sm:px-10",
+        "rounded-xl border border-line bg-sky font-montserrat px-4 py-8 sm:px-10 sm:py-10",
         className,
       ].join(" ")}
-      aria-label="Destination insights"
+      aria-label={`${title} insights`}
     >
-      <h2 className="text-center text-4xl sm:text-5xl font-semibold text-[#ff6f61]">
-        {title}
-      </h2>
+      <h2 className="text-center text-3xl font-semibold text-navy sm:text-5xl">{title}</h2>
 
-      {/* Best time */}
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      {/* Best time and currency: side by side when there is room */}
+      <div className="mt-8 grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))]">
         <Card>
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5">
-              <CalendarDaysIcon className="w-6 text-[#0d1b2a] -ml-2" />
+          <div className="flex items-center gap-2">
+            <CalendarDaysIcon className="w-6 text-[#06245C]" aria-hidden="true" />
+            <h3 className="text-lg font-semibold text-navy">Best Time to Visit</h3>
+          </div>
+          <p className="mt-3 text-xl font-semibold text-[#06245C]">{bestTime.range}</p>
+          <p className="mt-2 text-muted">{bestTime.summary}</p>
+        </Card>
+
+        {/* Currency of the destination */}
+        {currency && (
+          <Card>
+            <div className="flex items-center gap-2">
+              <BanknotesIcon className="w-6 text-navy" aria-hidden="true" />
+              <h3 className="text-lg font-semibold text-navy">Local Currency</h3>
             </div>
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold text-gray-900">
-                Best Time to Visit
-              </h3>
-              <p className="mt-3 -ml-6 text-xl font-semibold text-[#0d1b2a]">
-                {bestTime.range}
+            {currency.target && currency.target === (currency.base ?? "USD") ? (
+              <p className="mt-3 text-muted">
+                You&apos;ll spend the {currencyName(currency.target)} ({currency.target}) here, the same currency as the
+                budget below.
               </p>
-              <p className="mt-2 -ml-6 text-gray-700">{bestTime.summary}</p>
-            </div>
-          </div>
-        </Card>
-
-        {/* Weather */}
-        <Card>
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex-shrink-0">
-              <CloudIcon className="w-6 text-gray-700 -ml-2" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center">
-                <h3 className="text-lg font-semibold text-gray-900">
-                  {weather.label ?? "Weather"}
-                </h3>
-              </div>
-
-              <div className="mt-4 -ml-6">
-                <MiniSparkline points={weather.series} />
-              </div>
-
-              {/* Month labels under chart */}
-              <div className="mt-1 -ml-10 flex justify-between gap-1 text-xs text-gray-600">
-                {weather.series.map((p) => (
-                  <span key={p.month} className="whitespace-nowrap">
-                    {p.month}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Card>
+            ) : (
+              <CurrencyConverter {...currency} />
+            )}
+          </Card>
+        )}
       </div>
+
+      {/* Weather, only when given */}
+      {weather && (
+        <Card className="mt-6">
+          <div className="flex items-center gap-2">
+            <CloudIcon className="w-6 text-muted" aria-hidden="true" />
+            <h3 className="text-lg font-semibold text-navy">{weather.label ?? "Weather"}</h3>
+          </div>
+          <p className="sr-only">{describeWeather(weather.series, weather.unit)}</p>
+          <div className="mt-4">
+            <MiniSparkline points={weather.series} />
+          </div>
+          {/* Month labels under chart */}
+          <div className="mt-1 flex justify-between gap-0.5 text-[10px] text-muted sm:text-xs" aria-hidden="true">
+            {weather.series.map((p) => (
+              <span key={p.month} className="whitespace-nowrap">
+                {p.month}
+              </span>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {/* Budget */}
       <Card className="mt-6">
-        <div className="flex items-start gap-3">
-          <CurrencyDollarIcon className="mt-0.5 w-6 text-[#0d1b2a]" />
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-900">Budget</h3>
-            <p className="mt-2 text-gray-700">{budget.summary}</p>
-
-            {currency && (
-              <CurrencyConverter
-                defaultAmount={currency.defaultAmount ?? 1}
-                base={currency.base ?? "USD"}
-                target={currency.target ?? "JPY"}
-                rate={currency.rate ?? null}
-                options={currency.options}
-                onUpdateRequest={currency.onUpdateRequest}
-              />
-            )}
-          </div>
+        <div className="flex items-center gap-2">
+          <CurrencyDollarIcon className="w-6 text-[#06245C]" aria-hidden="true" />
+          <h3 className="text-lg font-semibold text-navy">Budget</h3>
         </div>
+        <p className="mt-2 text-muted">{budget.summary}</p>
       </Card>
     </section>
   );

@@ -1,22 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F7F9FC;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #06245C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-lato);
-  --font-mono: var(--font-lato);
-  --font-montserrat: var(--font-montserrat);
+  /* The accented letters come first; they only apply to the letters they cover */
+  --font-sans: var(--font-lato-ext), var(--font-lato);
+  --font-mono: var(--font-lato-ext), var(--font-lato);
+  --font-montserrat: var(--font-montserrat-ext), var(--font-montserrat-vi), var(--font-montserrat);
+  --font-lato: var(--font-lato-ext), var(--font-lato);
+
+  /* Clear Sky colour palette. Change a colour here to change it everywhere. */
+  --color-navy: #06245C;        /* headings, icons and outlines */
+  --color-ocean: #0B4DA2;       /* buttons, links and the selected tab */
+  --color-sky: #E7F4FD;         /* pale blue panels, footer and tags */
+  --color-line: #C4DFF2;        /* thin borders around cards */
+  --color-field: #6B93B8;       /* borders of boxes people type in */
+  --color-muted: #465775;       /* everyday text */
+  --color-coral: #C73E31;       /* the main "Let's go!" button and small accents */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Figma: body text is Lato */
+  font-family: var(--font-lato-ext), var(--font-lato), Arial, Helvetica, sans-serif;
+}
+
+/* A clear outline for keyboard users on every focusable element */
+:focus-visible {
+  outline: 3px solid #0B4DA2;
+  outline-offset: 2px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -30,4 +48,24 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+/* Text boxes grow with what's typed, in browsers that support it */
+textarea {
+  field-sizing: content;
+}
+
+/* Shown while map pictures load (Leaflet's own colour is grey) */
+.leaflet-container {
+  background: #E7F4FD !important;
+}
+
+/* PDFs and printed pages: white paper with a comfortable margin */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff;
+  }
 }

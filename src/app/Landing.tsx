@@ -8,33 +8,22 @@ import SaveFavorites from "../components/landing-components/SaveFavorites";
 import TripInsights from "../components/landing-components/TripInsights";
 import TrendingCards from "@/components/landing-components/TrendingCards";
 import TrendingTags from "@/components/TrendingTags";
+import SurpriseMe from "@/components/landing-components/SurpriseMe";
+import { THEMES } from "@/lib/themes";
 
 export default function Landing() {
   return (
-    <div className="max-w-full min-h-screen ">
-      {/* Landing page Body */}
-      <div className="mx-auto w-full max-w-[90%] px-4 sm:px-6 lg:px-8 pt-6 ">
-        <Hero />
-        <DestinationDates />
+    <main>
+      {/* Pale blue opening: headline and search */}
+      <section className="bg-sky pb-9">
+        <div className="mx-auto max-w-7xl px-5 md:px-14">
+          <Hero />
+          <DestinationDates />
+        </div>
+      </section>
 
-        <h1
-          className="
-            flex justify-center mt-40 font-semibold font-montserrat tracking-tight text-[#ff6f61]
-            text-xl sm:text-3xl md:text-5xl text-center
-          "
-        >
-          Here&apos;s what we have to offer
-        </h1>
-
-        <SearchDestinations />
-        <GenerateItineraries />
-        <SaveFavorites />
-        <TripInsights />
-
-        <h2 className="mt-30 ml-20 text-3xl font-semibold text-[#ff6f61] font-montserrat tracking-tight">
-          Trending Destinations
-        </h2>
-
+      <div className="mx-auto max-w-7xl px-5 md:px-14">
+        <h2 className="mt-12 font-montserrat text-3xl font-bold tracking-tight text-navy">Trending Destinations</h2>
         <TrendingCards
           destinations={[
             { name: "Paris", image: "/trending-cards/paris.jpg" },
@@ -50,37 +39,21 @@ export default function Landing() {
           ]}
         />
 
-        <TrendingTags
-          tags={[
-            "Beaches",
-            "Mountains",
-            "Adventure",
-            "Solo Travel",
-            "Romantic",
-            "Luxury",
-          ]}
-        />
+        <TrendingTags tags={THEMES} />
 
-        {/* Surprise Me button */}
-        <div className="flex flex-wrap justify-center pb-24 pt-4">
-          <button
-            className="
-            bg-[#010a46]
-            text-white
-              rounded-2xl 
-              px-18 sm:px-20 md:px-40 lg:px-50 
-              py-2 sm:py-3 
-              text-2xl sm:text-2xl md:text-2xl 
-              font-montserrat font-medium 
-              hover:bg-[#000759] 
-             shadow-md transition transform 
-              hover:-translate-y-1 active:translate-y-0 hover:cursor-pointer
-            "
-          >
-            Surprise Me
-          </button>
+        {/* Surprise Me button: plans a trip somewhere random */}
+        <SurpriseMe />
+
+        <h2 className="mt-16 text-center font-montserrat text-3xl font-bold tracking-tight text-navy md:text-4xl">
+          Here&apos;s what we offer
+        </h2>
+        <div className="mb-20 mt-8 space-y-8">
+          <SearchDestinations />
+          <GenerateItineraries />
+          <SaveFavorites />
+          <TripInsights />
         </div>
       </div>
-    </div>
+    </main>
   );
 }

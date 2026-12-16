@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo } from "react";
 import Tags, { type Tag } from "./Tags";
 
@@ -9,8 +10,11 @@ type FavoriteCardProps = {
   tags: Tag[]; // in display order
   savedOn: Date | string; // date saved
   imageUrl?: string | null; // if missing, we show a color block
+  imageAlt?: string; // describes the photo; defaults to the title
+  previewHref?: string; // when given, Preview is a link to this page
   onPreview?: () => void;
   onRemove?: () => void;
+  removing?: boolean; // shows "Removing..." and disables the button
   className?: string; // optional wrapper overrides
 };
 
@@ -19,8 +23,11 @@ export default function FavoriteCard({
   tags,
   savedOn,
   imageUrl,
+  imageAlt,
+  previewHref,
   onPreview,
   onRemove,
+  removing = false,
   className = "",
 }: FavoriteCardProps) {
   const savedText = useMemo(() => {
@@ -32,17 +39,21 @@ export default function FavoriteCard({
     })}`;
   }, [savedOn]);
 
+  const buttonClass =
+    "text-[15px] text-navy font-medium rounded-md border border-field px-4 py-1 hover:bg-sky transition hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-60";
+
   return (
-    <div
-      className={`w-full max-w-[236px] overflow-hidden font-montserrat rounded-[16px] bg-white shadow-md ring-1 ring-black/5 ${className}`}
+    <article
+      className={`flex w-full max-w-[236px] flex-col overflow-hidden font-montserrat rounded-[16px] bg-white shadow-md ring-1 ring-line ${className}`}
     >
       {/* Image */}
       <div className="relative h-[292px] w-full">
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={title}
+            alt={imageAlt ?? title}
             fill
+            unoptimized
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 236px"
             priority={false}
@@ -53,35 +64,37 @@ export default function FavoriteCard({
       </div>
 
       {/* Body */}
-      <div className="px-3 pb-3 pt-4">
-        <h3 className="text-[22px] font-semibold leading-none text-black">
-          {title}
-        </h3>
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+        <h2 className="text-[20px] font-semibold leading-tight text-navy">{title}</h2>
 
         {/* Tags */}
         <Tags tags={tags} />
 
         {/* Saved on */}
-        <p className="mt-4 text-[14px] font-medium text-black">{savedText}</p>
+        <p className="mt-auto pt-4 text-[14px] font-medium text-navy">{savedText}</p>
 
         {/* Buttons */}
         <div className="mt-3 flex items-center justify-between gap-1.5">
-          <button
-            type="button"
-            onClick={onPreview}
-            className="text-[15px] text-black font-medium rounded-md border border-gray-400 px-4 py-1 hover:bg-gray-200 transition hover:cursor-pointer"
-          >
-            Preview
-          </button>
+          {previewHref ? (
+            <Link href={previewHref} className={buttonClass} aria-label={`Preview ${title}`}>
+              Preview
+            </Link>
+          ) : (
+            <button type="button" onClick={onPreview} className={buttonClass} aria-label={`Preview ${title}`}>
+              Preview
+            </button>
+          )}
           <button
             type="button"
             onClick={onRemove}
-            className="text-[15px] text-black font-medium rounded-md border border-gray-400 px-4 py-1 hover:bg-gray-200 transition hover:cursor-pointer"
+            disabled={removing}
+            className={buttonClass}
+            aria-label={`Remove ${title} from favorites`}
           >
-            Remove
+            {removing ? "Removing..." : "Remove"}
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

@@ -13,7 +13,7 @@ export default function Tags({ tags }: Props) {
       {tags.map((tag, index) => (
         <div
           key={`${tag.label}-${index}`}
-          className="inline-flex items-center rounded-lg px-2 py-1 text-[11px] font-medium bg-gray-100 text-gray-400"
+          className="inline-flex items-center rounded-lg px-2 py-1 text-[11px] font-medium bg-sky text-muted"
         >
           {tag.icon && <span className="mr-1">{tag.icon}</span>}
           <span>{tag.label}</span>

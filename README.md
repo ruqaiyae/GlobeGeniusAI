@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GlobeGenius
 
-## Getting Started
+An AI travel planner. Choose a destination and your dates, and GlobeGenius builds a day by day trip with photos, a map, a budget and the local currency.
 
-First, run the development server:
+Started as a team project with GCarolyne and allygreven; completed solo by Ruqaiya Electricwala.
+
+![The GlobeGenius home page, with a search box for a destination and travel dates](docs/home.jpg)
+
+![A seven day trip to Paris, with tabs for the overview, itinerary, map and places to explore](docs/trip.jpg)
+
+## What it does
+
+- **Plans a trip with AI.** Enter a place and your travel dates to get a plan for each day. Not sure how long to go for? It can suggest an ideal number of days.
+- **Helps you choose.** Browse destinations by theme on the Explore page, then pick a few to compare side by side.
+- **Shows the trip on a map.** See each day's stops on an interactive map.
+- **Covers the practical side.** Find the best time to visit, a typical budget, and today's exchange rate for the local currency.
+- **Lets you change the plan.** Edit a saved trip by hand, or tell the AI what to change and review its suggestion before saving.
+- **Saves, shares and exports.** Keep trips in your account, share a single trip by link, or save it as a PDF.
+- **Has a demo account.** "Continue as Guest" opens a shared account with sample trips, so anyone can try every feature.
+
+## Tech stack
+
+| Part | Built with |
+| --- | --- |
+| App | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Sign-in and saved trips | Firebase Authentication and Cloud Firestore |
+| Trip planning | Google Gemini |
+| Photos | Unsplash and Wikipedia |
+| Maps | Leaflet with OpenStreetMap |
+| Exchange rates | Frankfurter |
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 20 or newer, and free accounts with Firebase, Google AI Studio and Unsplash.
+
+### 1. Get the code
+
+```bash
+git clone https://github.com/ruqaiyae/GlobeGeniusAI.git
+cd GlobeGeniusAI
+npm install
+```
+
+### 2. Set up Firebase
+
+In the [Firebase console](https://console.firebase.google.com):
+
+1. Create a project and add a web app to it.
+2. Under **Authentication**, turn on **Email/Password** and **Google**.
+3. Create a **Firestore** database.
+4. Paste the contents of [`firestore.rules`](firestore.rules) into the **Rules** tab and publish.
+
+### 3. Add your keys
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in `.env.local`. The comments in that file explain where to find each value.
+
+| Variable | What it is for |
+| --- | --- |
+| `NEXT_PUBLIC_FIREBASE_...` (five values) | Connects the app to your Firebase project |
+| `GEMINI_API_KEY` | Trip planning and AI edits |
+| `GEMINI_MODEL` | Optional. Uses a different Gemini model |
+| `UNSPLASH_ACCESS_KEY` | Photos |
+| `DEMO_SIGNER_EMAIL`, `DEMO_SIGNER_PRIVATE_KEY` | Only needed for "Continue as Guest" |
+
+The Firebase values are sent to the browser, which is normal for Firebase. All the others are secret and stay on the server. Never commit `.env.local`.
+
+### 4. Start the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Other commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Makes the production version |
+| `npm start` | Runs the production version |
+| `npm run lint` | Checks the code for common mistakes |
 
-## Learn More
+## How it works
 
-To learn more about Next.js, take a look at the following resources:
+- **AI and photo requests run on the server**, in `src/app/actions`, so the secret keys never reach the browser.
+- **A new trip stays in the browser tab** until it is saved to an account.
+- **Saved trips are private.** Firestore rules let only the owner list or change them. Sharing a trip lets anyone with its link view that one trip and no others.
+- **The demo account follows the same rules as any other account.** Its sample trips are put back each time a guest signs in.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Folder | What is inside |
+| --- | --- |
+| `src/app` | Pages and server actions |
+| `src/components` | Reusable parts of the pages |
+| `src/hooks` | Shared React logic, such as sign-in state and saved trips |
+| `src/lib` | Helpers for Gemini, photos, currencies and saved data |
+| `src/firebase` | Firebase connection |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Good to know
 
-## Deploy on Vercel
+- AI plans can contain mistakes. Check opening times, prices and entry rules before you travel.
+- The free plans have limits. A new Unsplash app allows 50 requests an hour, so some photos may be missing at busy times.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Credits
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The original team: GCarolyne, allygreven and Ruqaiya Electricwala
+- Photos from [Unsplash](https://unsplash.com) and [Wikipedia](https://www.wikipedia.org), credited in the app
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Exchange rates from [Frankfurter](https://frankfurter.dev)
