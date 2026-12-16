@@ -8,6 +8,7 @@
 // The photos are stored on Wikimedia Commons under free licences that ask us
 // to name the photographer and the licence. See PhotoCredit.
 import type { Photo, Place } from "@/app/actions/photos";
+import { CONTACT_EMAIL } from "./site";
 
 const API = "https://en.wikipedia.org/w/api.php";
 const MAX_PER_REQUEST = 50; // Wikipedia's own maximum
@@ -137,7 +138,8 @@ async function ask<T>(params: Record<string, string>): Promise<Answer<T>> {
   if (Date.now() < pausedUntil) throw new Error("Waiting before asking Wikipedia again");
   const res = await fetch(API, {
     method: "POST", // 50 titles can be too long for a link
-    headers: { "User-Agent": "TravelPlannerApp/1.0" }, // Wikipedia asks apps to say what they are
+    // Wikipedia asks apps to say what they are and how to reach their owner.
+    headers: { "User-Agent": `GlobeGenius/1.0 (${CONTACT_EMAIL})` },
     body: new URLSearchParams({ action: "query", format: "json", formatversion: "2", ...params }),
     cache: "no-store", // photos.ts does the caching
     signal: AbortSignal.timeout(8000),
