@@ -11,9 +11,9 @@ rules_version = '2';
 // - Anyone with a trip's link can read THAT ONE trip, only while its
 //   "shared" switch is on. Nobody but the owner can list or search trips,
 //   so a shared link never reveals any other trip.
-// - "Continue as Guest" uses a shared demo account, which is a normal email
-//   account, so these rules treat it like any other. Anonymous sign-in is
-//   not used and cannot save trips.
+// - "Continue as Guest" uses one shared demo account. These rules give it no
+//   special access: like any account, it can only list, create, change or
+//   delete trips in its own folder. Anonymous sign-in cannot save trips.
 // - Everything not listed here is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
