@@ -8,7 +8,7 @@ import { useTrip } from "./TripContext";
 
 /** Opens the share panel. Only shown to the trip's owner. */
 export default function ShareTripButton({ className = "" }: { className?: string }) {
-  const { isOwner } = useTrip();
+  const { stored, isOwner, markSaved } = useTrip();
   const share = useRef<ShareDialogHandle>(null);
   if (!isOwner) return null;
 
@@ -18,7 +18,7 @@ export default function ShareTripButton({ className = "" }: { className?: string
         <ShareIcon className="h-5 w-5" aria-hidden="true" />
         Share this trip
       </button>
-      <ShareDialog ref={share} />
+      <ShareDialog ref={share} stored={stored} onSaved={markSaved} />
     </div>
   );
 }

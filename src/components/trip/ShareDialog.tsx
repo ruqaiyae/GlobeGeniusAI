@@ -5,7 +5,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useAuth } from "@/hooks/useAuth";
 import { describeDbError, getTrip, saveTrip, setTripShared } from "@/lib/trips-db";
 import { buttonOutline, buttonPrimary, Spinner } from "@/components/ui/ui";
-import { useTrip } from "./TripContext";
+import type { StoredTrip } from "@/lib/trip-store";
 import GuestGate from "./GuestGate";
 
 // The "Share this trip" panel: a link that opens this one trip and nothing else.
@@ -17,9 +17,18 @@ type Status = "loading" | "unsaved" | "private" | "shared";
 // Buttons open it through a ref: share.current?.open()
 export type ShareDialogHandle = { open: () => void };
 
-const ShareDialog = forwardRef<ShareDialogHandle>(function ShareDialog(_props, ref) {
+type Props = {
+  stored: StoredTrip;
+  onSaved?: (savedAs: { ownerId: string; tripId: string }) => void; // an unsaved trip was saved first
+  onSharedChange?: (shared: boolean) => void;
+};
+
+// Only render this for the trip's owner: nobody else can change sharing.
+const ShareDialog = forwardRef<ShareDialogHandle, Props>(function ShareDialog(
+  { stored, onSaved, onSharedChange },
+  ref,
+) {
   const id = useId(); // the page can hold two of these, so ids must differ
-  const { stored, isOwner, markSaved } = useTrip();
   const { user, loading: authLoading } = useAuth();
   const dialog = useRef<HTMLDialogElement>(null);
   const gate = useRef<HTMLDialogElement>(null);
@@ -62,9 +71,6 @@ const ShareDialog = forwardRef<ShareDialogHandle>(function ShareDialog(_props, r
 
   useImperativeHandle(ref, () => ({ open: () => void open() }));
 
-  // Only the owner decides who sees a trip.
-  if (!isOwner) return null;
-
   async function turnOn() {
     if (!user) return;
     setBusy(true);
@@ -76,11 +82,12 @@ const ShareDialog = forwardRef<ShareDialogHandle>(function ShareDialog(_props, r
         const { trip, request, photos, createdAt } = stored;
         const tripId = await saveTrip(user.uid, { trip, request, photos, createdAt });
         target = { ownerId: user.uid, tripId };
-        markSaved(target);
+        onSaved?.(target);
         setStatus("private"); // saved, even if the next step fails
       }
       await setTripShared(target.ownerId, target.tripId, true);
       setStatus("shared");
+      onSharedChange?.(true);
       setNotice("Your link is ready.");
     } catch (err) {
       console.error("[share]", err);
@@ -98,6 +105,7 @@ const ShareDialog = forwardRef<ShareDialogHandle>(function ShareDialog(_props, r
     try {
       await setTripShared(saved.ownerId, saved.tripId, false);
       setStatus("private");
+      onSharedChange?.(false);
       setNotice("Sharing is off. The link no longer opens this trip.");
     } catch (err) {
       console.error("[share]", err);

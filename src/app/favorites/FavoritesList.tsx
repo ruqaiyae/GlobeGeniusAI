@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { useAuth } from "@/hooks/useAuth";
+import { useSavedTrips } from "@/hooks/useSavedTrips";
 import FavoriteCard from "@/components/FavoriteCard";
-import { buttonOutline, buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
-import { deleteTrip, describeDbError, listTrips, type SavedTrip } from "@/lib/trips-db";
-import { isDemoUser, restoreDemoTrips } from "@/lib/demo";
+import SignedOutPrompt from "@/components/SignedOutPrompt";
+import { buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
+import { deleteTrip, describeDbError, type SavedTrip } from "@/lib/trips-db";
 
 const SORTS = {
   recent: { label: "Most Recent", compare: (a: SavedTrip, b: SavedTrip) => b.createdAt - a.createdAt },
@@ -21,35 +21,11 @@ type SortKey = keyof typeof SORTS;
 // demo account included; each person sees only their own trips (the
 // Firestore rules enforce this).
 export default function FavoritesList() {
-  const { user, loading: authLoading } = useAuth();
-  const [trips, setTrips] = useState<SavedTrip[]>([]);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [error, setError] = useState("");
+  const { user, authLoading, isDemo, trips, setTrips, status, error, reload } = useSavedTrips();
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortKey>("recent");
   const [removingId, setRemovingId] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
-
-  const signedIn = !!user;
-  const isDemo = isDemoUser(user);
-
-  const load = useCallback(async () => {
-    if (!user) return;
-    setStatus("loading");
-    try {
-      // Demo account: put back any sample trip a visitor removed.
-      if (isDemoUser(user)) await restoreDemoTrips(user);
-      setTrips(await listTrips(user.uid));
-      setStatus("ready");
-    } catch (err) {
-      setError(describeDbError(err));
-      setStatus("error");
-    }
-  }, [user]);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   const shown = useMemo(() => {
     const words = search.toLowerCase().split(/\s+/).filter(Boolean);
@@ -92,23 +68,13 @@ export default function FavoritesList() {
     );
   }
 
-  // Signed out
-  if (!signedIn) {
+  if (!user) {
     return (
-      <main className="mx-auto min-h-[60vh] max-w-xl px-4 py-16 text-center">
-        <PageTitle>Your Travel Wishlist</PageTitle>
-        <p className="mt-6 font-lato text-lg text-gray-800">
-          Sign in or create a free account to save trips and find them here.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link href="/sign-in?next=%2Ffavorites" className={buttonPrimary}>
-            Sign In
-          </Link>
-          <Link href="/sign-up?next=%2Ffavorites" className={buttonOutline}>
-            Create Free Account
-          </Link>
-        </div>
-      </main>
+      <SignedOutPrompt
+        title="Your Travel Wishlist"
+        text="Sign in or create a free account to save trips and find them here."
+        next="/favorites"
+      />
     );
   }
 
@@ -131,7 +97,7 @@ export default function FavoritesList() {
 
       {status === "error" && (
         <div className="mt-10">
-          <ErrorMessage message={error} onRetry={() => void load()} />
+          <ErrorMessage message={error} onRetry={reload} />
         </div>
       )}
 

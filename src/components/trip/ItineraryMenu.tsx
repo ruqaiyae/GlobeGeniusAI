@@ -28,7 +28,7 @@ export default function ItineraryMenu({
   onAskAi: () => void;
   onMessage: (text: string, isError?: boolean) => void;
 }) {
-  const { stored, isOwner } = useTrip();
+  const { stored, isOwner, markSaved } = useTrip();
   const { save, saved, saving, signedIn, authLoading } = useSaveTrip();
   const [open, setOpen] = useState(false);
   const [preparing, setPreparing] = useState(false);
@@ -131,7 +131,7 @@ export default function ItineraryMenu({
           Download as PDF
         </Item>
       </ul>
-      <ShareDialog ref={share} />
+      {isOwner && <ShareDialog ref={share} stored={stored} onSaved={markSaved} />}
       <GuestGate ref={gate} />
     </div>
   );

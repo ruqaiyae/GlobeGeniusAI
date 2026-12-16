@@ -50,10 +50,13 @@ export function formatDay(isoDate: string | null) {
 /** "Mar 14 to Mar 17, 2026" or null when the trip has no dates */
 export function formatRange(start?: string | null, end?: string | null) {
   if (!start || !end) return null;
+  if (start === end) return formatDay(start)?.label ?? null;
   const a = new Date(`${start}T12:00:00Z`);
   const b = new Date(`${end}T12:00:00Z`);
   const short = { month: "short", day: "numeric", timeZone: "UTC" } as const;
-  return `${a.toLocaleDateString("en-US", short)} to ${b.toLocaleDateString("en-US", { ...short, year: "numeric" })}`;
+  const full = { ...short, year: "numeric" } as const;
+  const sameYear = start.slice(0, 4) === end.slice(0, 4);
+  return `${a.toLocaleDateString("en-US", sameYear ? short : full)} to ${b.toLocaleDateString("en-US", full)}`;
 }
 
 export function formatMoney(amount: number, currency: string) {
