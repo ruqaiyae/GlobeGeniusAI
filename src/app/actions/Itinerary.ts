@@ -11,7 +11,6 @@ import {
   type ActionResult,
   type Trip,
   type TripRequest,
-  DEFAULT_TRIP_DAYS,
   InvalidShape,
   MAX_DESTINATIONS,
   MAX_TRIP_DAYS,
@@ -40,14 +39,12 @@ Rules:
 export async function generateItinerary(request: TripRequest): Promise<ActionResult<Trip>> {
   try {
     const input = checkRequest(request);
-    const dayCount = input.dates?.length ?? DEFAULT_TRIP_DAYS;
+    const dayCount = input.dates.length;
 
     const prompt = [
       `Destination${input.destinations.length > 1 ? "s, visited in this order" : ""}: ${input.destinations.join("; ")}`,
       `Trip length: ${dayCount} days.`,
-      input.dates
-        ? `Dates: ${input.dates[0]} to ${input.dates[input.dates.length - 1]}. Day 1 is ${input.dates[0]}.`
-        : "No dates chosen: set every day's date to null.",
+      `Dates: ${input.dates[0]} to ${input.dates[dayCount - 1]}. Day 1 is ${input.dates[0]}.`,
       input.tag ? `Theme the trip around: ${input.tag}.` : "",
       `Currency for the budget: ${input.currency}.`,
     ]
@@ -70,7 +67,7 @@ export async function generateItinerary(request: TripRequest): Promise<ActionRes
     // Use our own dates rather than trusting the AI's arithmetic.
     trip.days = trip.days.slice(0, dayCount).map((day, i) => ({
       ...day,
-      date: input.dates ? input.dates[i] : null,
+      date: input.dates[i],
     }));
     return { ok: true, data: trip };
   } catch (err) {
@@ -105,10 +102,9 @@ function checkRequest(request: TripRequest) {
   return { destinations, tag, currency, dates: checkDates(request.startDate, request.endDate) };
 }
 
-/** Returns every date of the trip as "YYYY-MM-DD", or null if no dates were given. */
-function checkDates(start?: string, end?: string): string[] | null {
-  if (!start && !end) return null;
-  if (!start || !end) throw new UserFacingError("Please choose both a start date and an end date.");
+/** Returns every date of the trip as "YYYY-MM-DD". Dates are required. */
+function checkDates(start?: string, end?: string): string[] {
+  if (!start || !end) throw new UserFacingError("Please choose a start date and an end date.");
 
   const from = parseDay(start);
   const to = parseDay(end);

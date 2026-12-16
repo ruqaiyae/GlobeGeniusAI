@@ -7,12 +7,13 @@ import type { ExploreDestination } from "@/lib/trip-types";
 import PhotoCredit from "@/components/PhotoCredit";
 
 // Figma Explore card: a photo with the place name, and a checkbox in the
-// top-right corner to add it to a trip. Clicking the photo opens the
+// top-right corner to compare it with others. Clicking the photo opens the
 // insights pop-up.
 export default function ExploreCard({
   destination,
   photo,
   photoLoading,
+  onPhotoError,
   selected,
   selectDisabled,
   onToggle,
@@ -21,6 +22,7 @@ export default function ExploreCard({
   destination: ExploreDestination;
   photo: Photo | null | undefined;
   photoLoading: boolean;
+  onPhotoError: (url: string) => void;
   selected: boolean;
   selectDisabled: boolean;
   onToggle: () => void;
@@ -40,11 +42,12 @@ export default function ExploreCard({
           type="button"
           onClick={onOpen}
           className="group absolute inset-0 h-full w-full cursor-pointer rounded-3xl"
-          aria-label={`${place}: see best time to visit, weather and budget`}
+          aria-label={`${place}: see best time to visit and budget`}
         >
           {photo ? (
             <Image
               src={photo.url}
+              onError={() => onPhotoError(photo.url)}
               alt=""
               fill
               unoptimized
@@ -78,7 +81,7 @@ export default function ExploreCard({
             onChange={onToggle}
             className="h-6 w-6 cursor-pointer accent-navy disabled:cursor-not-allowed"
           />
-          <span className="sr-only">Add {place} to my trip</span>
+          <span className="sr-only">Compare {place}</span>
         </label>
       </div>
 

@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { generateItinerary } from "@/app/actions/Itinerary";
-import { requestFromParams } from "@/lib/trip-helpers";
+import ChooseDates from "./ChooseDates";
+import { checkTripDates, requestFromParams } from "@/lib/trip-helpers";
+import { MAX_TRIP_DAYS, type TripRequest } from "@/lib/trip-types";
 import { saveLocalTrip } from "@/lib/trip-store";
 import { buttonOutline, ErrorMessage, PageTitle } from "@/components/ui/ui";
 
@@ -18,10 +20,32 @@ const STEPS = [
   "Packing your bags",
 ];
 
+// Decides what to show: no place yet, dates still needed, or planning.
 export default function PlanTrip() {
-  const router = useRouter();
   const params = useSearchParams();
   const request = requestFromParams(new URLSearchParams(params.toString()));
+
+  if (request.destinations.length === 0) {
+    return (
+      <ErrorMessage message="No destination was chosen. Search for a place to start planning.">
+        <Link href="/" className={buttonOutline}>
+          Back to search
+        </Link>
+      </ErrorMessage>
+    );
+  }
+
+  if (checkTripDates(request.startDate ?? "", request.endDate ?? "", MAX_TRIP_DAYS)) {
+    const days = Number(params.get("days"));
+    const idealDays = Number.isInteger(days) && days >= 1 && days <= MAX_TRIP_DAYS ? days : undefined;
+    return <ChooseDates key={request.destinations.join()} request={request} idealDays={idealDays} />;
+  }
+  return <Planning key={params.toString()} request={request} />;
+}
+
+/** Asks the AI for the trip and shows progress while it works. */
+function Planning({ request }: { request: TripRequest }) {
+  const router = useRouter();
   const place = request.destinations.join(", ");
 
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +63,7 @@ export default function PlanTrip() {
     // replace (not push) so the Back button skips this loading screen
     router.replace(`/trip/local/${id}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.toString()]);
+  }, []); // the key above starts this afresh for each request
 
   useEffect(() => {
     if (started.current) return;
@@ -52,16 +76,6 @@ export default function PlanTrip() {
     const timer = setInterval(() => setStep((s) => (s + 1) % STEPS.length), 2500);
     return () => clearInterval(timer);
   }, [error]);
-
-  if (request.destinations.length === 0) {
-    return (
-      <ErrorMessage message="No destination was chosen. Search for a place to start planning.">
-        <Link href="/" className={buttonOutline}>
-          Back to search
-        </Link>
-      </ErrorMessage>
-    );
-  }
 
   if (error) {
     return (

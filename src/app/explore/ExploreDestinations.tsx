@@ -1,28 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { getExploreDestinations } from "@/app/actions/explore";
 import { getPhotos } from "@/app/actions/photos";
-import { Date as DateInputs } from "@/components/Date";
+import CompareDialog from "@/components/explore/CompareDialog";
 import ExploreCard from "@/components/explore/ExploreCard";
 import InsightsDialog from "@/components/explore/InsightsDialog";
-import { buttonAccent, buttonOutline, buttonPrimary, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
+import { buttonAccent, buttonOutline, ErrorMessage, PageTitle, Spinner } from "@/components/ui/ui";
 import { loadExplore, placeName, saveExplore } from "@/lib/explore-store";
+import { useWorkingPhotos } from "@/hooks/useWorkingPhotos";
 import { THEMES } from "@/lib/themes";
-import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
 import type { PhotoMap } from "@/lib/trip-store";
-import { MAX_DESTINATIONS, MAX_TRIP_DAYS, type ExploreDestination } from "@/lib/trip-types";
+import { MAX_COMPARE, type ExploreDestination } from "@/lib/trip-types";
 
 const MAX_SHOWN = 30; // stop offering "View More" after this many places
-const FORM_ERROR_ID = "explore-error";
 
 // Figma Explore and Beaches pages. Shows AI-picked destinations for a theme;
-// tick the checkboxes to plan one trip through several of them, or click a
-// card for its best time to visit, weather and budget.
+// tick the checkboxes to compare a few of them side by side, or click a card
+// for its best time to visit and budget. Each place is planned as its own trip.
 export default function ExploreDestinations() {
-  const router = useRouter();
   const tag = (useSearchParams().get("tag") ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
 
   const [destinations, setDestinations] = useState<ExploreDestination[]>([]);
@@ -33,17 +31,16 @@ export default function ExploreDestinations() {
   const [photosLoading, setPhotosLoading] = useState(false);
 
   const [selected, setSelected] = useState<string[]>([]);
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
-  const [formError, setFormError] = useState("");
+  const { hasPhoto, markBroken } = useWorkingPhotos(photos, photosLoading);
 
   const [open, setOpen] = useState<ExploreDestination | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const compareDialog = useRef<HTMLDialogElement>(null);
   const requestedTag = useRef<string | null>(null); // stops a double request in development
 
   /** Fetches photos for places that don't have one yet. */
   const loadPhotos = useCallback(async (list: ExploreDestination[], known: PhotoMap) => {
-    const missing = [...new Set(list.map((d) => d.imageQuery))].filter((q) => !(q in known));
+    const missing = [...new Set(list.map((d) => d.imageQuery))].filter((q) => !known[q]);
     if (missing.length === 0) return;
     setPhotosLoading(true);
     try {
@@ -54,7 +51,7 @@ export default function ExploreDestinations() {
         return next;
       });
     } catch {
-      // Grey placeholders stay; photos are a nice-to-have.
+      // Those places stay hidden; the page offers to try again.
     } finally {
       setPhotosLoading(false);
     }
@@ -79,7 +76,6 @@ export default function ExploreDestinations() {
     if (requestedTag.current === tag) return;
     requestedTag.current = tag;
     setSelected([]);
-    setFormError("");
     setMore({ loading: false, message: "" });
     const cached = loadExplore(tag);
     if (cached && cached.destinations.length > 0) {
@@ -113,12 +109,11 @@ export default function ExploreDestinations() {
       loading: false,
       message: fresh.length ? `${fresh.length} more destinations added.` : "No new places this time. Try another theme.",
     });
-    void loadPhotos(fresh, photos);
+    void loadPhotos([...destinations, ...fresh], photos);
   }
 
   function toggle(d: ExploreDestination) {
     const name = placeName(d);
-    setFormError("");
     setSelected((s) => (s.includes(name) ? s.filter((x) => x !== name) : [...s, name]));
   }
 
@@ -127,23 +122,16 @@ export default function ExploreDestinations() {
     dialog.current?.showModal();
   }
 
-  function planSelected(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const problem =
-      selected.length === 0
-        ? "Tick the box on one or more destinations to plan a trip."
-        : checkTripDates(from, to, MAX_TRIP_DAYS);
-    setFormError(problem ?? "");
-    if (problem) return;
-    router.push(planUrl({ destinations: selected, tag: tag || undefined, startDate: from || undefined, endDate: to || undefined }));
-  }
+  // Ticked places whose photo turned out not to load are no longer on screen.
+  const shown = destinations.filter((d) => hasPhoto(d.imageQuery));
+  const picked = shown.filter((d) => selected.includes(placeName(d)));
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-8">
       <PageTitle>{tag || "Explore"}</PageTitle>
       <p className="mt-3 text-center font-lato text-lg text-muted">
-        {tag ? `Places we think you'll love for ${tag.toLowerCase()}.` : "Popular places travellers love."} Tick the
-        ones you want to visit, or click a card to learn more.
+        {tag ? `Places we think you'll love for ${tag.toLowerCase()}.` : "Popular places travellers love."} Tick a
+        few to compare them, or click a card to learn more.
       </p>
 
       {/* Switch theme */}
@@ -169,43 +157,6 @@ export default function ExploreDestinations() {
         </ul>
       </nav>
 
-      {/* Dates and Let's go! (Figma) */}
-      <form
-        onSubmit={planSelected}
-        noValidate
-        aria-label="Plan a trip to the ticked destinations"
-        className="mt-8 flex flex-wrap items-end justify-center gap-4 font-montserrat md:gap-6"
-      >
-        <div className="flex w-full gap-4 sm:w-auto md:gap-6">
-          <DateInputs
-            from={from}
-            to={to}
-            min={todayIso()}
-            onFromChange={(v) => {
-              setFrom(v);
-              setFormError("");
-            }}
-            onToChange={(v) => {
-              setTo(v);
-              setFormError("");
-            }}
-            invalid={!!formError && selected.length > 0}
-            errorId={FORM_ERROR_ID}
-          />
-        </div>
-        <button type="submit" className={buttonAccent}>
-          Let’s go!
-        </button>
-        <p className="w-full text-center font-lato text-muted" aria-live="polite">
-          {selected.length === 0
-            ? `Tick up to ${MAX_DESTINATIONS} places for one trip.`
-            : `${selected.length} of ${MAX_DESTINATIONS} picked: ${selected.join("; ")}`}
-        </p>
-        <p id={FORM_ERROR_ID} role="alert" className="w-full text-center font-lato text-red-700 empty:hidden">
-          {formError}
-        </p>
-      </form>
-
       {/* Results */}
       <section aria-label="Destinations" aria-busy={status === "loading"} className="mt-10">
         {status === "loading" && (
@@ -227,10 +178,17 @@ export default function ExploreDestinations() {
           </ErrorMessage>
         )}
 
-        {status === "ready" && (
+        {status === "ready" && shown.length === 0 && (
+          <ErrorMessage
+            message="The photos for these places aren't loading right now. Please try again in a little while."
+            onRetry={() => void loadPhotos(destinations, {})}
+          />
+        )}
+
+        {status === "ready" && shown.length > 0 && (
           <>
             <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {destinations.map((d) => {
+              {shown.map((d) => {
                 const name = placeName(d);
                 const isSelected = selected.includes(name);
                 return (
@@ -238,9 +196,10 @@ export default function ExploreDestinations() {
                     key={name}
                     destination={d}
                     photo={photos[d.imageQuery]}
-                    photoLoading={photosLoading && !(d.imageQuery in photos)}
+                    photoLoading={photosLoading && !photos[d.imageQuery]}
+                    onPhotoError={markBroken}
                     selected={isSelected}
-                    selectDisabled={!isSelected && selected.length >= MAX_DESTINATIONS}
+                    selectDisabled={!isSelected && picked.length >= MAX_COMPARE}
                     onToggle={() => toggle(d)}
                     onOpen={() => openInsights(d)}
                   />
@@ -262,7 +221,41 @@ export default function ExploreDestinations() {
         )}
       </section>
 
-      <InsightsDialog ref={dialog} destination={open} tag={tag || undefined} dates={{ from, to }} />
+      {/* Compare bar: stays in view while you scroll through the places */}
+      {picked.length > 0 && (
+        <section
+          aria-label="Places to compare"
+          className="sticky bottom-4 z-10 mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-3xl border border-line bg-white p-4 shadow-[0_12px_32px_rgba(6,36,92,0.18)] sm:justify-between sm:px-6"
+        >
+          <p aria-live="polite" className="min-w-0 flex-1 basis-60 text-center font-lato text-navy sm:text-left">
+            <span className="font-semibold">
+              {picked.length} of {MAX_COMPARE} picked:
+            </span>{" "}
+            {picked.map((d) => d.name).join(", ")}
+            {picked.length === 1 && ". Pick at least one more to compare."}
+          </p>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setSelected([])}
+              className="cursor-pointer font-montserrat font-medium text-navy underline underline-offset-4"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              disabled={picked.length < 2}
+              onClick={() => compareDialog.current?.showModal()}
+              className={buttonAccent}
+            >
+              Compare
+            </button>
+          </div>
+        </section>
+      )}
+
+      <CompareDialog ref={compareDialog} destinations={picked} photos={photos} tag={tag || undefined} />
+      <InsightsDialog ref={dialog} destination={open} tag={tag || undefined} />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 "use server";
 // Server Action for the Explore and tag pages: asks Gemini for destination
 // ideas, each with the insights shown in the card pop-up
-// (best time to visit, weather and budget).
+// and the comparison (best time to visit, ideal length, budget and currency).
 
 import { askGeminiForJson, UserFacingError } from "@/lib/gemini";
 import {
@@ -20,8 +20,9 @@ Rules:
 - "name" is the place (city, island, park or region) and "country" is its country.
 - "summary" is one inviting sentence about why it fits the theme.
 - "imageQuery" is 2 to 5 English words for a photo search of the place's most famous view, always including the place name, e.g. "Moraine Lake Banff".
+- "idealDays" is the ideal number of days for a first visit, from 1 to 14.
 - Weather: typical average daily high in Celsius for all 12 months, January to December.
-- Budget: a realistic low and high estimate for a 7 day trip per person, excluding international flights, in the requested currency.
+- Budget: a realistic low and high estimate for a trip of "idealDays" days per person, excluding international flights, in the requested currency.
 - Never use em dashes. Use commas, hyphens or full stops instead.`;
 
 export async function getExploreDestinations(options: {

@@ -12,8 +12,8 @@ import { planUrl } from "@/lib/trip-helpers";
 // <dialog> keeps keyboard focus inside and closes with Escape.
 const InsightsDialog = forwardRef<
   HTMLDialogElement,
-  { destination: ExploreDestination | null; tag?: string; dates: { from: string; to: string } }
->(function InsightsDialog({ destination, tag, dates }, ref) {
+  { destination: ExploreDestination | null; tag?: string }
+>(function InsightsDialog({ destination, tag }, ref) {
   function closeOnBackdrop(e: MouseEvent<HTMLDialogElement>) {
     if (e.target === e.currentTarget) e.currentTarget.close();
   }
@@ -40,17 +40,18 @@ const InsightsDialog = forwardRef<
             key={place}
             insights={destination}
             place={place}
-            budgetNote="for a 7 day trip"
+            budgetNote={`for a ${destination.idealDays} day trip`}
             className=""
           />
-          <div className="-mt-4 flex justify-center rounded-b-xl bg-sky pb-8">
+          <div className="-mt-4 flex flex-col items-center gap-4 rounded-b-xl bg-sky px-4 pb-8 text-center">
+            <p className="font-montserrat text-navy">
+              Recommended length:{" "}
+              <strong className="font-semibold">
+                {destination.idealDays} day{destination.idealDays === 1 ? "" : "s"}
+              </strong>
+            </p>
             <Link
-              href={planUrl({
-                destinations: [place],
-                tag,
-                startDate: dates.from || undefined,
-                endDate: dates.to || undefined,
-              })}
+              href={planUrl({ destinations: [place], tag }, destination.idealDays)}
               className={buttonPrimary}
             >
               Plan a trip to {destination.name}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import DestinationInput from "../DestinationsInput";
 import { Date } from "../Date";
@@ -11,7 +12,7 @@ import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
 const ERROR_ID = "search-error";
 /**
  * Checks the search before leaving the page, so mistakes show right here.
- * Dates are optional (the AI then plans a week). The server checks again.
+ * The dates are required. The server checks again.
  */
 function checkSearch(destination: string, from: string, to: string) {
   if (!destination.trim()) return { field: "destination", message: "Please enter a city or country." } as const;
@@ -36,7 +37,7 @@ export default function DestinationDates() {
       return;
     }
     router.push(
-      planUrl({ destinations: [destination.trim()], startDate: from || undefined, endDate: to || undefined }),
+      planUrl({ destinations: [destination.trim()], startDate: from, endDate: to }),
     );
   }
 
@@ -90,6 +91,17 @@ export default function DestinationDates() {
         <p id={ERROR_ID} role="alert" className="w-full text-center font-lato text-base text-red-700 empty:hidden">
           {error?.message ?? ""}
         </p>
+        {error?.field === "dates" && !from && !to && (
+          <p className="w-full text-center font-lato text-base text-muted">
+            Not sure how long to go for?{" "}
+            <Link
+              href={planUrl({ destinations: [destination.trim()] })}
+              className="font-semibold text-navy underline underline-offset-4"
+            >
+              See the ideal length for {destination.trim()}
+            </Link>
+          </p>
+        )}
       </form>
     </div>
   );

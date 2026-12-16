@@ -69,6 +69,7 @@ export type ExploreDestination = TripInsights & {
   country: string; // "Italy"
   summary: string;
   imageQuery: string;
+  idealDays: number; // recommended trip length, also what the budget covers
 };
 
 // Every server action returns one of these, so pages can show
@@ -78,8 +79,8 @@ export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string
 /* ----------------------------- Limits ----------------------------- */
 
 export const MAX_TRIP_DAYS = 14;
-export const DEFAULT_TRIP_DAYS = 7; // from the note in the Figma file
 export const MAX_DESTINATIONS = 5;
+export const MAX_COMPARE = 4; // places side by side on Explore
 export const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
@@ -216,8 +217,8 @@ export const exploreJsonSchema = {
       type: "array",
       items: {
         type: "object",
-        properties: { name: str, country: str, summary: str, imageQuery: str, ...insightsProperties },
-        required: ["name", "country", "summary", "imageQuery", "bestTime", "weather", "budget"],
+        properties: { name: str, country: str, summary: str, imageQuery: str, idealDays: { type: "integer", description: "Ideal number of days for a first visit" }, ...insightsProperties },
+        required: ["name", "country", "summary", "imageQuery", "idealDays", "bestTime", "weather", "budget"],
       },
     },
   },
@@ -254,6 +255,11 @@ function obj(v: unknown, field: string): Record<string, unknown> {
 // App rule: no em dashes anywhere in the app's text, including AI text.
 export function cleanText(s: string): string {
   return s.replace(/\s*—\s*/g, ", ").trim();
+}
+
+/** A trip length we can plan: a whole number from 1 to the longest trip. */
+export function parseIdealDays(v: unknown): number {
+  return Math.max(1, Math.min(MAX_TRIP_DAYS, Math.round(number(v, "trip length"))));
 }
 
 function lat(v: unknown) {
@@ -376,6 +382,7 @@ export function parseExplore(raw: unknown): ExploreDestination[] {
       country: text(dest.country, "country", 60),
       summary: text(dest.summary, "summary", 300),
       imageQuery: text(dest.imageQuery, "image query", 80),
+      idealDays: parseIdealDays(dest.idealDays),
       ...parseInsights(dest),
     };
   });

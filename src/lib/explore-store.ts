@@ -6,7 +6,7 @@ import type { PhotoMap } from "./trip-store";
 
 export type ExploreCache = { destinations: ExploreDestination[]; photos: PhotoMap };
 
-const key = (tag: string) => `gg-explore-${tag.toLowerCase() || "all"}`;
+const key = (tag: string) => `gg-explore-2-${tag.toLowerCase() || "all"}`;
 
 export function loadExplore(tag: string): ExploreCache | null {
   try {
