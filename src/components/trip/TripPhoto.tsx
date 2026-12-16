@@ -1,13 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PhotoIcon } from "@heroicons/react/24/outline";
 import type { Photo } from "@/app/actions/photos";
 import PhotoCredit from "@/components/PhotoCredit";
 
-// A photo from Unsplash, or the grey placeholder from the Figma Explore page
-// while it loads or when none was found. The className sets size and shape.
+// A photo from Unsplash, or a placeholder while it loads. When there is no
+// photo, or it fails to load, nothing is shown. The className sets size and shape.
 // With `link`, the image itself is clickable; the photographer credit stays
 // outside the link (a link can't contain other links).
 export default function TripPhoto({
@@ -17,6 +18,7 @@ export default function TripPhoto({
   overlayText,
   sizes = "(max-width: 768px) 100vw, 400px",
   link,
+  onBroken,
 }: {
   photo: Photo | null | undefined;
   loading?: boolean;
@@ -24,18 +26,34 @@ export default function TripPhoto({
   overlayText?: string;
   sizes?: string;
   link?: { href: string; label: string };
+  /** told the photo's address when it fails to load */
+  onBroken?: (url: string) => void;
 }) {
+  const [brokenUrl, setBrokenUrl] = useState("");
+  if (photo ? photo.url === brokenUrl : !loading) return null;
+
   const box = (
     <div className={`relative overflow-hidden bg-sky ${className}`}>
       {photo ? (
         // unoptimized: Unsplash already serves a resized image, and this
         // avoids using up Vercel's free image optimisation allowance.
-        <Image src={photo.url} alt={link ? "" : photo.alt} fill unoptimized sizes={sizes} className="object-cover" />
+        <Image
+          src={photo.url}
+          alt={link ? "" : photo.alt}
+          fill
+          unoptimized
+          sizes={sizes}
+          className="object-cover"
+          onError={() => {
+            setBrokenUrl(photo.url);
+            onBroken?.(photo.url);
+          }}
+        />
       ) : (
         <div
-          className={`flex h-full w-full items-center justify-center ${loading ? "motion-safe:animate-pulse" : ""}`}
+          className="flex h-full w-full items-center justify-center motion-safe:animate-pulse"
           role={link ? undefined : "img"}
-          aria-label={link ? undefined : loading ? "Photo loading" : "No photo available"}
+          aria-label={link ? undefined : "Photo loading"}
         >
           <PhotoIcon className="h-12 w-12 text-field" aria-hidden="true" />
         </div>

@@ -5,6 +5,7 @@ import { useTrip } from "@/components/trip/TripContext";
 import TripPhoto from "@/components/trip/TripPhoto";
 import { buttonOutline, buttonPrimary, PageTitle, SectionTitle } from "@/components/ui/ui";
 import { THEMES } from "@/lib/themes";
+import { useWorkingPhotos } from "@/hooks/useWorkingPhotos";
 import { planUrl } from "@/lib/trip-helpers";
 
 // "Explore More" in the trip menu. Figma has the link but no screen, so this
@@ -13,18 +14,20 @@ import { planUrl } from "@/lib/trip-helpers";
 export default function TripExplorePage() {
   const { stored, photosLoading } = useTrip();
   const { trip, photos } = stored;
+  const { hasPhoto, markBroken } = useWorkingPhotos(photos, photosLoading);
+  const nearby = trip.nearby.filter((place) => hasPhoto(`${place.name} ${place.country}`));
 
   return (
     <article className="mx-auto max-w-6xl">
       <PageTitle>Explore More</PageTitle>
       <h2 className="mt-4 text-center font-montserrat text-2xl font-semibold text-navy md:text-3xl">{trip.title}</h2>
 
-      {trip.nearby.length > 0 && (
+      {nearby.length > 0 && (
         <section className="mt-10">
           <SectionTitle>Nearby Destinations</SectionTitle>
           <p className="mt-1 font-lato text-muted">Places near {trip.destinations.join(", ")} to visit next.</p>
           <ul className="mt-6 grid gap-6 xl:grid-cols-2">
-            {trip.nearby.map((place) => {
+            {nearby.map((place) => {
               const name = `${place.name}, ${place.country}`;
               return (
                 <li
@@ -34,6 +37,7 @@ export default function TripExplorePage() {
                   <TripPhoto
                     photo={photos[`${place.name} ${place.country}`]}
                     loading={photosLoading}
+                    onBroken={markBroken}
                     className="aspect-[4/3] w-full rounded-2xl ring-1 ring-line sm:aspect-square"
                     sizes="(max-width: 640px) 100vw, 180px"
                   />

@@ -59,10 +59,11 @@ export default function TripShell({ children }: { children: ReactNode }) {
     void load();
   }, [load]);
 
-  // Fetch any photos the trip does not have yet (new trips have none).
+  // Fetch any photos the trip does not have yet (new trips have none, and
+  // ones that couldn't be found last time are worth another try).
   useEffect(() => {
     if (!stored) return;
-    const missing = photoQueriesFor(stored.trip).filter((q) => !(q in stored.photos));
+    const missing = photoQueriesFor(stored.trip).filter((q) => !stored.photos[q]);
     if (missing.length === 0) return;
     let cancelled = false;
     setPhotosLoading(true);
@@ -75,7 +76,7 @@ export default function TripShell({ children }: { children: ReactNode }) {
         if (source.kind === "local") updateLocalTrip(source.id, { photos });
       })
       .catch(() => {
-        // Placeholders stay; photos are a nice-to-have.
+        // The trip works without them; cards that need a photo stay hidden.
       })
       .finally(() => !cancelled && setPhotosLoading(false));
     return () => {

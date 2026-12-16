@@ -9,12 +9,15 @@ import ShareTripButton from "@/components/trip/ShareTripButton";
 import TripInsightsPanel from "@/components/trip/TripInsightsPanel";
 import Tags from "@/components/Tags";
 import { PageTitle, SectionTitle } from "@/components/ui/ui";
+import { useWorkingPhotos } from "@/hooks/useWorkingPhotos";
 import { formatRange, planUrl } from "@/lib/trip-helpers";
 
 // Figma OverviewPage-1: "Your Journey At A Glance"
 export default function TripOverviewPage() {
   const { stored, basePath, photosLoading } = useTrip();
   const { trip, photos, request } = stored;
+  const { hasPhoto, markBroken } = useWorkingPhotos(photos, photosLoading);
+  const nearby = trip.nearby.filter((place) => hasPhoto(`${place.name} ${place.country}`));
   const dates = formatRange(trip.days[0]?.date, trip.days[trip.days.length - 1]?.date);
 
   return (
@@ -24,7 +27,7 @@ export default function TripOverviewPage() {
       {dates && <p className="mt-1 text-center text-muted">{dates}</p>}
 
       {/* Summary and hero photo */}
-      <section className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_280px]">
+      <section className={`mt-8 grid items-center gap-8 ${hasPhoto(trip.heroImageQuery) ? "md:grid-cols-[1fr_280px]" : ""}`}>
         <div>
           <Tags tags={trip.tags} />
           <p className="mt-4 font-montserrat text-lg leading-relaxed text-navy">{trip.summary}</p>
@@ -41,6 +44,7 @@ export default function TripOverviewPage() {
         </div>
         <TripPhoto
           photo={photos[trip.heroImageQuery]}
+          onBroken={markBroken}
           loading={photosLoading}
           className="aspect-[4/5] w-full rounded-2xl ring-1 ring-line"
           sizes="280px"
@@ -68,7 +72,7 @@ export default function TripOverviewPage() {
         </div>
       </section>
 
-      {/* Best time, weather and budget */}
+      {/* Best time, currency and budget */}
       <section className="mt-14" aria-labelledby="insights-title">
         <SectionTitle>
           <span id="insights-title">Trip Insights</span>
@@ -77,15 +81,16 @@ export default function TripOverviewPage() {
       </section>
 
       {/* Nearby places to plan next */}
-      {trip.nearby.length > 0 && (
+      {nearby.length > 0 && (
         <section className="mt-14">
           <SectionTitle>Destinations to Explore</SectionTitle>
           <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {trip.nearby.map((place) => (
+            {nearby.map((place) => (
               <li key={place.name}>
                 <TripPhoto
                   photo={photos[`${place.name} ${place.country}`]}
                   loading={photosLoading}
+                  onBroken={markBroken}
                   overlayText={place.name}
                   link={{
                     href: planUrl({ destinations: [`${place.name}, ${place.country}`] }),

@@ -8,6 +8,7 @@ import { useTrip } from "@/components/trip/TripContext";
 import type { PickedHighlight } from "@/components/trip/InteractiveLeafletMap";
 import PhotoCredit from "@/components/PhotoCredit";
 import { PageTitle, SectionTitle } from "@/components/ui/ui";
+import { useWorkingPhotos } from "@/hooks/useWorkingPhotos";
 import type { Highlight } from "@/lib/trip-types";
 
 // Leaflet needs the browser's `window`, so the map only loads in the browser.
@@ -21,6 +22,8 @@ const InteractiveLeafletMap = dynamic(() => import("@/components/trip/Interactiv
 export default function TripMapPage() {
   const { stored, photosLoading } = useTrip();
   const { trip, photos } = stored;
+  const { hasPhoto, markBroken } = useWorkingPhotos(photos, photosLoading);
+  const highlights = trip.highlights.filter((h) => hasPhoto(h.imageQuery));
   const [day, setDay] = useState<number | null>(null);
   const [picked, setPicked] = useState<PickedHighlight | null>(null);
   const mapBox = useRef<HTMLDivElement>(null);
@@ -69,12 +72,12 @@ export default function TripMapPage() {
         Choose a numbered stop to see what&apos;s planned there.
       </p>
 
-      {trip.highlights.length > 0 && (
+      {highlights.length > 0 && (
         <section className="mt-12">
           <SectionTitle>Highlights</SectionTitle>
           <p className="mt-1 font-lato text-muted">Choose a place to find it on the map.</p>
           <ul className="mt-5 grid grid-cols-2 gap-6 sm:grid-cols-3 xl:grid-cols-6">
-            {trip.highlights.map((h) => {
+            {highlights.map((h) => {
               const photo = photos[h.imageQuery];
               return (
                 <li key={h.name}>
@@ -87,6 +90,7 @@ export default function TripMapPage() {
                       {photo ? (
                         <Image
                           src={photo.url}
+                          onError={() => markBroken(photo.url)}
                           alt=""
                           fill
                           unoptimized
