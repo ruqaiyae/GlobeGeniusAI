@@ -45,12 +45,13 @@ export function Footer() {
               >
                 Explore
               </Link>
+              {/* Hidden until this page exists:
               <Link
                 href="/weather"
                 className="hover:underline block text-[#F7F9FC] font-montserrat text-sm"
               >
-                RouteBot
-              </Link>
+                Weather
+              </Link> */}
             </div>
 
             <div
@@ -93,12 +94,13 @@ export function Footer() {
                 >
                   Itineraries
                 </Link>
+                {/* Hidden until this page exists:
                 <Link
                   href="/travel-book"
                   className="hover:underline block text-[#F7F9FC] font-montserrat text-sm"
                 >
                   Travel Book
-                </Link>
+                </Link> */}
                 <Link
                   href="/favorites"
                   className="hover:underline block text-[#F7F9FC] font-montserrat text-sm"
@@ -118,12 +120,13 @@ export function Footer() {
           >
             Privacy Policy
           </Link>
+          {/* Hidden until this page exists:
           <Link
             href="/terms-conditions"
             className="text-gray-400 text-[10px] hover:text-black/20 font-montserrat"
           >
             Terms & Conditions
-          </Link>
+          </Link> */}
         </div>
         <p className="text-gray-400 text-[10px] font-montserrat font-semibold">
           @2025 GlobeGenius
