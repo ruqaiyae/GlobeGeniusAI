@@ -24,23 +24,33 @@ export default function DayPlan({ day, idPrefix = "day" }: { day: TripDay; idPre
         <p className="mt-2 font-lato text-sm italic text-muted">{day.title}</p>
       </header>
 
-      {/* Stops, each with its activities */}
-      <div className="border-l-2 border-line pl-5">
-        {day.stops.length === 0 && <p className="font-lato text-muted">Nothing planned yet.</p>}
-        {day.stops.map((stop, i) => (
-          <div key={`${stop.place}-${i}`} className={i > 0 ? "mt-4" : ""}>
-            <h4 className="font-lato font-bold text-navy">{stop.place}</h4>
-            <ul className="mt-1 space-y-1">
-              {stop.activities.map((a, j) => (
-                <li key={j} className="grid grid-cols-[3.5rem_1fr] gap-2 font-lato text-muted">
-                  <time className="tabular-nums">{a.time}</time>
-                  <span>{a.description}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <DayStops day={day} />
     </section>
+  );
+}
+
+/** A day's stops, each with its activities. `activeStop` marks the one picked on the map. */
+export function DayStops({ day, activeStop }: { day: TripDay; activeStop?: number }) {
+  return (
+    <div className="border-l-2 border-line pl-5">
+      {day.stops.length === 0 && <p className="font-lato text-muted">Nothing planned yet.</p>}
+      {day.stops.map((stop, i) => (
+        <div
+          key={`${stop.place}-${i}`}
+          aria-current={i === activeStop ? "true" : undefined}
+          className={`${i > 0 ? "mt-4" : ""} ${i === activeStop ? "-ml-5 rounded-r-xl border-l-4 border-coral bg-sky py-3 pl-4 pr-3" : ""}`}
+        >
+          <h4 className="font-lato font-bold text-navy">{stop.place}</h4>
+          <ul className="mt-1 space-y-1">
+            {stop.activities.map((a, j) => (
+              <li key={j} className="grid grid-cols-[3.5rem_1fr] gap-2 font-lato text-muted">
+                <time className="tabular-nums">{a.time}</time>
+                <span>{a.description}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
