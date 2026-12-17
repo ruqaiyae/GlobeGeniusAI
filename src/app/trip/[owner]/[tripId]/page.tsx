@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTrip } from "@/components/trip/TripContext";
 import TripPhoto from "@/components/trip/TripPhoto";
-import TripMap from "@/components/trip/TripMap";
+import MapAndDays from "@/components/trip/MapAndDays";
 import SaveTripButton from "@/components/trip/SaveTripButton";
 import ShareTripButton from "@/components/trip/ShareTripButton";
 import TripInsightsPanel from "@/components/trip/TripInsightsPanel";
@@ -52,26 +52,7 @@ export default function TripOverviewPage() {
         />
       </section>
 
-      {/* Map and daily highlights */}
-      <section className="mt-14 grid gap-10 lg:grid-cols-[3fr_2fr]">
-        <div>
-          <SectionTitle>Map Your Journey</SectionTitle>
-          <TripMap trip={trip} className="mt-4 h-80 md:h-96" />
-        </div>
-        <div>
-          <SectionTitle>Daily Highlights</SectionTitle>
-          <ol className="mt-4 space-y-4">
-            {trip.days.map((day) => (
-              <li key={day.dayNumber}>
-                <h3 className="font-montserrat text-xl font-semibold text-navy">
-                  Day {day.dayNumber}: {day.title}
-                </h3>
-                <p className="mt-1 font-montserrat leading-relaxed text-navy">{day.summary}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <MapAndDays trip={trip} />
 
       {/* Best time, currency and budget */}
       <section className="mt-14" aria-labelledby="insights-title">
