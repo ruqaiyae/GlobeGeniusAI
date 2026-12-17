@@ -13,14 +13,8 @@ import { buttonPrimary, SectionTitle } from "@/components/ui/ui";
 
 export const metadata: Metadata = {
   title: "About Us | Globe Genius",
-  description: "Why we built Globe Genius, who made it, and what it can do for your next trip.",
+  description: "Why we built Globe Genius, and what it can do for your next trip.",
 };
-
-const TEAM = [
-  { name: "Ruqaiya Electricwala", initials: "RE", href: "https://github.com/ruqaiyae" },
-  { name: "GCarolyne", initials: "GC", href: "https://github.com/GCarolyne" },
-  { name: "allygreven", initials: "AG", href: "https://github.com/allygreven" },
-];
 
 const OFFERS = [
   { icon: SparklesIcon, title: "Itineraries made for you", text: "Pick a place and dates, and AI plans each day with real stops and times." },
@@ -54,35 +48,6 @@ export default function AboutPage() {
             className="object-cover"
           />
         </div>
-      </section>
-
-      <section className="mt-20">
-        <SectionTitle className="text-center">Our Team</SectionTitle>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-          {TEAM.map((person) => (
-            <li key={person.name} className="flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-line">
-              <span
-                aria-hidden="true"
-                className="flex h-24 w-24 items-center justify-center rounded-full bg-ocean font-montserrat text-3xl font-semibold text-white"
-              >
-                {person.initials}
-              </span>
-              <h3 className="mt-5 font-montserrat text-lg font-semibold text-navy">{person.name}</h3>
-              <a
-                href={person.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${person.name} on GitHub (opens in a new tab)`}
-                className="mt-2 font-lato text-navy underline"
-              >
-                GitHub
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-center font-lato text-lg text-muted">
-          Started as a team project with GCarolyne and allygreven; completed solo by Ruqaiya Electricwala.
-        </p>
       </section>
 
       <section className="mt-20">
