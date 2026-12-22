@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getIdealTripLength, type TripLength } from "@/app/actions/tripLength";
 import { Date as DateInputs } from "@/components/Date";
 import { buttonAccent, buttonOutline, PageTitle } from "@/components/ui/ui";
-import { addDays, checkTripDates, countDays, planUrl, todayIso } from "@/lib/trip-helpers";
+import { useTripLength } from "@/hooks/useTripLength";
+import { addDays, checkTripDates, countDays, dayCount, planUrl, todayIso } from "@/lib/trip-helpers";
 import { MAX_TRIP_DAYS, type TripRequest } from "@/lib/trip-types";
 
 const ERROR_ID = "dates-error";
-const days = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
 
 // Shown before planning when a trip has no dates yet, for example after
 // choosing a trending card. Dates are required; the length is only suggested.
@@ -24,23 +23,8 @@ export default function ChooseDates({ request, idealDays }: { request: TripReque
     request.startDate || request.endDate ? (checkTripDates(from, to, MAX_TRIP_DAYS) ?? "") : "",
   );
   // Explore already knows the ideal length, so only ask when it's missing.
-  const [ideal, setIdeal] = useState<TripLength | null>(idealDays ? { days: idealDays, reason: "" } : null);
-  const [idealError, setIdealError] = useState("");
-
-  useEffect(() => {
-    if (idealDays) return;
-    let cancelled = false;
-    getIdealTripLength(place)
-      .then((result) => {
-        if (cancelled) return;
-        if (result.ok) setIdeal(result.data);
-        else setIdealError(result.error);
-      })
-      .catch(() => !cancelled && setIdealError("We can't suggest a trip length right now, but you can still choose your dates."));
-    return () => {
-      cancelled = true;
-    };
-  }, [place, idealDays]);
+  const { ideal: suggested, error: idealError } = useTripLength(idealDays ? "" : place);
+  const ideal = idealDays ? { days: idealDays, reason: "" } : suggested;
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,7 +47,7 @@ export default function ChooseDates({ request, idealDays }: { request: TripReque
       <div aria-live="polite" className="mt-8 rounded-2xl border border-line bg-sky p-5 text-center">
         {ideal ? (
           <>
-            <p className="font-montserrat text-lg font-semibold text-navy">We recommend {days(ideal.days)}</p>
+            <p className="font-montserrat text-lg font-semibold text-navy">We recommend {dayCount(ideal.days)}</p>
             {ideal.reason && <p className="mt-1 font-lato text-muted">{ideal.reason}</p>}
             {from && (
               <button
@@ -74,7 +58,7 @@ export default function ChooseDates({ request, idealDays }: { request: TripReque
                 }}
                 className={`${buttonOutline} mt-4`}
               >
-                Make it {days(ideal.days)}
+                Make it {dayCount(ideal.days)}
               </button>
             )}
           </>
@@ -109,7 +93,7 @@ export default function ChooseDates({ request, idealDays }: { request: TripReque
           />
         </div>
         <p aria-live="polite" className="text-center font-lato text-muted empty:hidden">
-          {valid ? `Your trip is ${days(countDays(from, to))} long.` : ""}
+          {valid ? `Your trip is ${dayCount(countDays(from, to))} long.` : ""}
         </p>
         <p id={ERROR_ID} role="alert" className="text-center font-lato text-red-700 empty:hidden">
           {error}

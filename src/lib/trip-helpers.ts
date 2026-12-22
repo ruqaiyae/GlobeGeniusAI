@@ -97,6 +97,9 @@ export function countDays(from: string, to: string) {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1;
 }
 
+/** 1 -> "1 day", 4 -> "4 days" */
+export const dayCount = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
+
 /** "2026-03-14" plus 2 days -> "2026-03-16" */
 export function addDays(isoDate: string, days: number) {
   return new Date(Date.parse(isoDate) + days * 86_400_000).toISOString().slice(0, 10);
