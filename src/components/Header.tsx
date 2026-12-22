@@ -2,12 +2,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { isDemoUser } from "@/lib/demo";
 import {
-  faHeart,
   faUser,
   faBars,
   faTimes,
 } from "@fortawesome/free-solid-svg-icons";
-import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import Link from "next/link";
 import { Logo } from "@/components/UI components/Logo";
 import { useState } from "react";
@@ -15,15 +13,18 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/firebase/config";
 import { usePathname } from "next/navigation";
 
+// Pages in the account menu, shown only when signed in.
+const ACCOUNT_LINKS = [
+  { href: "/favorites", label: "Favorites" },
+  { href: "/itineraries", label: "Itineraries" },
+];
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user] = useAuthState(auth);
 
   const pathname = usePathname();
-
-  const isFavoritesPage = pathname === "/favorites";
-  const heartIcon = isFavoritesPage ? faHeart : faHeartRegular;
 
   const handleSignOut = async () => {
     try {
@@ -61,20 +62,6 @@ export function Header() {
               About us
             </Link>
           </div>
-          {user && (
-            <Link
-              href="/favorites"
-              className="p-2 rounded-full transition-colors"
-              title="Favorites"
-              aria-label="Favorites"
-            >
-              <FontAwesomeIcon
-                icon={heartIcon}
-                className="text-navy ml-4 lg:ml-8 xl:ml-12"
-                size="lg"
-              />
-            </Link>
-          )}
           <button
             aria-label="Account menu"
             aria-expanded={isMenuOpen}
@@ -90,19 +77,6 @@ export function Header() {
         </div>
 
         <div className="md:hidden flex items-center space-x-2">
-          {user && (
-            <Link
-              href="/favorites"
-              className="p-2 rounded-full transition-colors"
-              title="Favorites"
-              aria-label="Favorites"
-            >
-              <FontAwesomeIcon
-                icon={heartIcon}
-                className="text-navy h-8 w-8"
-              />
-            </Link>
-          )}
           <button
             aria-label="Account menu"
             aria-expanded={isMenuOpen}
@@ -172,13 +146,26 @@ export function Header() {
       )}
 
       {isMenuOpen && (
-        <div className="absolute top-20 right-4 md:top-24 rounded-xl border border-line bg-white shadow-lg p-4 z-50 w-32">
+        <div className="absolute top-20 right-4 md:top-24 rounded-xl border border-line bg-white shadow-lg p-4 z-50 w-44">
           <div className="flex flex-col space-y-2">
             {user ? (
               <div className="flex flex-col">
                 <span className="text-left font-montserrat text-sm font-bold text-muted mb-1 p-2">
                   {isDemoUser(user) ? "Guest" : user.displayName || "User"}
                 </span>
+                {ACCOUNT_LINKS.map(({ href, label }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={pathname === href ? "page" : undefined}
+                    className={`rounded p-2 text-left font-montserrat text-sm font-medium text-navy transition-colors hover:bg-sky ${
+                      pathname === href ? "bg-sky" : ""
+                    }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                ))}
                 <button
                   onClick={handleSignOut}
                   className="text-left text-navy p-2 hover:bg-sky rounded font-medium transition-colors"
