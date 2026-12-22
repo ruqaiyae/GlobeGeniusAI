@@ -7,9 +7,12 @@ import DestinationInput from "../DestinationsInput";
 import { Date } from "../Date";
 import { buttonAccent } from "@/components/ui/ui";
 import { MAX_TRIP_DAYS } from "@/lib/trip-types";
-import { checkTripDates, planUrl, todayIso } from "@/lib/trip-helpers";
+import { useTripLength } from "@/hooks/useTripLength";
+import { addDays, checkTripDates, countDays, dayCount, planUrl, todayIso } from "@/lib/trip-helpers";
 
 const ERROR_ID = "search-error";
+const TYPING_PAUSE = 900; // milliseconds
+
 /**
  * Checks the search before leaving the page, so mistakes show right here.
  * The dates are required. The server checks again.
@@ -26,6 +29,8 @@ export default function DestinationDates() {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [error, setError] = useState<{ field: "destination" | "dates"; message: string } | null>(null);
+  const { ideal, error: idealError, loading } = useTripLength(destination, TYPING_PAUSE);
+  const isIdealLength = !!ideal && !!from && !!to && countDays(from, to) === ideal.days;
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -91,7 +96,37 @@ export default function DestinationDates() {
         <p id={ERROR_ID} role="alert" className="w-full text-center font-lato text-base text-red-700 empty:hidden">
           {error?.message ?? ""}
         </p>
-        {error?.field === "dates" && !from && !to && (
+        {/* Recommended trip length. Only a suggestion: the dates stay up to the visitor. */}
+        <div
+          aria-live="polite"
+          className="flex w-full flex-col items-center justify-center gap-3 rounded-xl bg-sky px-4 py-3 text-center font-lato text-base text-muted empty:hidden sm:flex-row sm:text-left"
+        >
+          {loading && <p className="motion-safe:animate-pulse">Working out the ideal trip length...</p>}
+          {idealError && <p>{idealError}</p>}
+          {ideal && (
+            <>
+              <p>
+                <strong className="font-montserrat font-semibold text-navy">
+                  We recommend {dayCount(ideal.days)} for {destination.trim()}.
+                </strong>{" "}
+                {ideal.reason}
+              </p>
+              {from && !isIdealLength && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTo(addDays(from, ideal.days - 1));
+                    if (error?.field === "dates") setError(null);
+                  }}
+                  className="shrink-0 cursor-pointer rounded-full border border-navy bg-white px-4 py-1.5 font-montserrat text-sm font-medium text-navy hover:bg-sky"
+                >
+                  Make it {dayCount(ideal.days)}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+        {error?.field === "dates" && !from && !to && !ideal && !loading && (
           <p className="w-full text-center font-lato text-base text-muted">
             Not sure how long to go for?{" "}
             <Link
