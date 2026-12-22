@@ -13,19 +13,19 @@ export function Footer() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-2">
             <div
-              className={`flex items-center justify-center h-full order-4 sm:order-4 md:order-4 ${
+              className={`flex items-start justify-center order-4 sm:order-4 md:order-4 ${
                 user ? "md:col-span-3" : "md:col-span-4"
               }`}
             >
               <Link
                 href="/"
-                className={`cursor-pointer p-4 ${user ? "md:p-0" : ""}`}
+                className="cursor-pointer p-4 md:p-0"
               >
                 <Logo />
               </Link>
             </div>
             <div
-              className={`text-center order-2 sm:order-1 md:order-1 my-auto ${
+              className={`text-center order-2 sm:order-1 md:order-1 ${
                 user ? "md:col-span-3" : "md:col-span-4"
               }`}
             >
@@ -54,7 +54,7 @@ export function Footer() {
             </div>
 
             <div
-              className={`text-center order-3 sm:order-2 md:order-2 my-auto ${
+              className={`text-center order-3 sm:order-2 md:order-2 ${
                 user ? "md:col-span-3" : "md:col-span-4"
               }`}
             >
@@ -83,7 +83,7 @@ export function Footer() {
               </div>
             </div>
             {user && (
-              <div className="text-center order-3 sm:order-3 md:order-3 md:col-span-3 my-auto">
+              <div className="text-center order-3 sm:order-3 md:order-3 md:col-span-3">
                 <h2 className="font-semibold block mb-2 text-navy font-montserrat ">
                   Your Journey
                 </h2>
