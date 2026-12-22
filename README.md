@@ -2,6 +2,8 @@
 
 An AI travel planner. Choose a destination and your dates, and GlobeGenius builds a day by day trip with photos, a map, a budget and the local currency.
 
+**Try it live: [globe-genius-ai-beta.vercel.app](https://globe-genius-ai-beta.vercel.app)**. Choose "Continue as Guest" on the sign-in page to explore without an account.
+
 Started as a team project with GCarolyne and allygreven; completed solo by Ruqaiya Electricwala.
 
 ![The GlobeGenius home page, with a search box for a destination and travel dates](docs/home.jpg)
@@ -12,7 +14,7 @@ Started as a team project with GCarolyne and allygreven; completed solo by Ruqai
 
 - **Plans a trip with AI.** Enter a place and your travel dates to get a plan for each day. Not sure how long to go for? It can suggest an ideal number of days.
 - **Helps you choose.** Browse destinations by theme on the Explore page, then pick a few to compare side by side.
-- **Shows the trip on a map.** See each day's stops on an interactive map.
+- **Shows the trip on a map.** See every stop on an interactive map. On the trip overview, choose a stop to read that day's full plan beside the map.
 - **Covers the practical side.** Find the best time to visit, a typical budget, and today's exchange rate for the local currency.
 - **Lets you change the plan.** Edit a saved trip by hand, or tell the AI what to change and review its suggestion before saving.
 - **Saves, shares and exports.** Keep trips in your account, share a single trip by link, or save it as a PDF.
@@ -84,6 +86,15 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run build` | Makes the production version |
 | `npm start` | Runs the production version |
 | `npm run lint` | Checks the code for common mistakes |
+
+## Deploy it
+
+The live site runs on [Vercel](https://vercel.com), which publishes a new version each time something is merged into `main`. To deploy your own copy:
+
+1. Import the repository into Vercel. It recognizes Next.js by itself.
+2. Before the first deploy, add the variables from your `.env.local` under **Environment Variables**. Leave out `GEMINI_MODEL` if it is empty, and don't put quote marks around `DEMO_SIGNER_PRIVATE_KEY`.
+3. Deploy, then copy your site's address.
+4. In the Firebase console, open **Authentication > Settings > Authorized domains** and add that address without `https://`. Google sign-in needs this.
 
 ## How it works
 
